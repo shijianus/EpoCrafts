@@ -15,7 +15,7 @@
     }
   ],
   "evidence": [
-    "deep-delvers-v2.7.1/source/tests/structures-v24.test.mjs"
+    "tests/structures-v24.test.mjs"
   ],
   "historicalTagKind": "archive-commit"
 }

@@ -22,8 +22,8 @@
     }
   ],
   "evidence": [
-    "deep-delvers-site/comparison-report.txt",
-    "deep-delvers-site/cdp-report.json"
+    "archives/v2.5.1/evidence/comparison-report.txt",
+    "archives/v2.5.1/evidence/cdp-report.json"
   ],
   "historicalTagKind": "archive-commit"
 }

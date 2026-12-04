@@ -15,11 +15,11 @@
     }
   ],
   "evidence": [
-    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/archive-record.json",
-    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/publication.json",
-    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/acceptance.json",
-    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/browser-acceptance.json",
-    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/SHA256SUMS.txt"
+    "public/release-archive/2.6.3/archive-record.json",
+    "public/release-archive/2.6.3/publication.json",
+    "public/release-archive/2.6.3/acceptance.json",
+    "public/release-archive/2.6.3/browser-acceptance.json",
+    "public/release-archive/2.6.3/SHA256SUMS.txt"
   ],
   "historicalTagKind": "archive-commit",
   "originalSourceCommit": "c6d46e19f459cbec6e23eb1920bfe866a957970b"

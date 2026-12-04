@@ -7,7 +7,7 @@
   "nextTag": "v2.6.1",
   "artifacts": [],
   "evidence": [
-    "deep-delvers-v2.7.1/source/tests/ACCEPTANCE.md"
+    "tests/ACCEPTANCE.md"
   ],
   "historicalTagKind": "archive-commit"
 }

@@ -7,7 +7,7 @@
   "nextTag": "v2.4.0",
   "artifacts": [],
   "evidence": [
-    "deep-delvers-v2.7.1/source/tests/interaction-v23.test.mjs"
+    "tests/interaction-v23.test.mjs"
   ],
   "historicalTagKind": "archive-commit"
 }

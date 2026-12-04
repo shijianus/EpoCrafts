@@ -15,7 +15,7 @@
     }
   ],
   "evidence": [
-    "deep-delvers-v2.7.1/source/tests/browser-v262-report.json"
+    "tests/browser-v262-report.json"
   ],
   "historicalTagKind": "archive-commit"
 }

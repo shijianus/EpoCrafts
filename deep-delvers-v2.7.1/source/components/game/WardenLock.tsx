@@ -1,5 +1,0 @@
-'use client';
-import {MinecraftEntity} from './MinecraftVisuals';
-export function WardenLock({monster,armed=false,pending=false,onAttack,onRetreat}:{monster:{id:string,hp:number,maxHp:number},armed?:boolean,pending?:boolean,onAttack:()=>void,onRetreat:()=>void}){
- return <div className="warden-region-lock" role="status"><div className="warden-sculk-waves"/><section className="warden-lock-content"><span className="warden-lock-label">别出声。</span><button className="warden-lock-entity" onClick={onAttack} disabled={pending} aria-label={armed?'攻击监守者，击杀后解封矿区':'监守者封锁矿区'}><MinecraftEntity type="warden" width={180} height={210} hitKey={monster.hp}/></button><strong>黑暗苏醒</strong><div className="warden-hp" role="meter" aria-label="监守者生命" aria-valuenow={monster.hp} aria-valuemax={monster.maxHp}><i style={{width:`${Math.max(0,monster.hp/Math.max(1,monster.maxHp)*100)}%`}}/></div><small>幽匿封锁</small><div><button onClick={onRetreat}>离开这里</button>{armed&&<button onClick={onAttack} disabled={pending}>迎战</button>}</div></section></div>;
-}

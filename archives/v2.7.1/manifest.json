@@ -15,9 +15,9 @@
     }
   ],
   "evidence": [
-    "deep-delvers-v2.7.1/original-release/manifest.json",
-    "deep-delvers-v2.7.1/local-verification.json",
-    "deep-delvers-v2.7.1/source/tests/browser-v271-report.json"
+    "archives/v2.7.1/original-release/manifest.json",
+    "archives/v2.7.1/local-verification/local-verification.json",
+    "tests/browser-v271-report.json"
   ],
   "historicalTagKind": "archive-commit",
   "existingLocalTag": "v2.7.1-local"

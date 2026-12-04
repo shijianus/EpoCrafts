@@ -22,3 +22,5 @@ GitHub Release 附有版本記錄 ZIP 和 SHA‑256 清單。可取得的完整�
 | [`minecraft-audio-library-archive`](https://github.com/shijianus/EpoCrafts/releases/tag/minecraft-audio-library-archive) · [記錄](minecraft-audio-library-archive/) | 方塊聲音庫 · Minecraft Audio Library | 獨立工具歸檔 | Release 附件 |
 
 v2.6.2 和 v2.6.3 的 Release 提供完整原包的分片、分片清單和 [還原程式](restore-release.py)。各版頁面列有還原指令。
+
+v2.5.1 的完整原始碼與舊站鏡像可從歷史標籤查看。[v2.5.1 舊版目錄](https://github.com/shijianus/EpoCrafts/tree/v2.5.1/deep-delvers-site)

@@ -1,9 +1,57 @@
-# Browser QA state and temporary downloads
-/.playwright-mcp/
-/deep-delvers-site/tmp/
-/deep-delvers-v2.7.1/tmp/
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+# Keep authored Yarn tooling if the project adopts Yarn.
+/.yarn/*
+!/.yarn/patches/
+!/.yarn/plugins/
+!/.yarn/releases/
+!/.yarn/versions/
 
-# Local logs, game saves, dependencies and build state
+# Generated builds and framework state
+/public/downloads/
+/dist/
+/.next/
+/.vinext/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test output
+/coverage/
+
+# Package-manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Local environment and keys
+.env*
+.dev.vars*
+*.pem
+
+# Checkout-local tool state
+/.wrangler/
+/.sites-runtime/
+__pycache__/
+*.pyc
+
+# Workspace scaffolding and publication archives
+/.agents/
+/.codex/
+/outputs/
+/work/
+
+# OS metadata
+.DS_Store
+
+# Browser checks and local archive downloads
+/.playwright-mcp/
+/archives/downloads/
+/archives/v2.7.1/deep-delvers-source.zip
+/logs/
 *.log
 *.db
 *.db-journal
@@ -13,37 +61,7 @@
 *.sqlite3
 *.sqlite-shm
 *.sqlite-wal
-node_modules/
-.wrangler/
-.sites-runtime/
-.next/
-.vinext/
-__pycache__/
-*.pyc
-
-# Local environment and keys
-.env*
-!.env.example
-.dev.vars*
-*.pem
-*.pfx
 *.key
-
-# Operating system metadata
-.DS_Store
+*.pfx
 Thumbs.db
 desktop.ini
-
-# Reconstructed copy of the upstream release archive
-/deep-delvers-v2.7.1/deep-delvers-source.zip
-
-# Downloaded originals and generated release attachments
-/archives/downloads/
-/deep-delvers-source.zip
-/deep-delvers-source (1).zip
-/deep-delvers-source (2).zip
-/deep-delvers-source(3).zip
-/deep-delvers-v2.6.2-complete.zip
-/deep-delvers-v2.7.2-rail-preview.zip
-/minecraft_audio_site.zip
-/version27.zip

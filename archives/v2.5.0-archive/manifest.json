@@ -7,8 +7,8 @@
   "nextTag": "v2.5.1",
   "artifacts": [],
   "evidence": [
-    "deep-delvers-v2.7.1/source/tests/balance-report.json",
-    "deep-delvers-v2.7.1/source/tests/gameplay-v25.test.mjs"
+    "tests/balance-report.json",
+    "tests/gameplay-v25.test.mjs"
   ],
   "historicalTagKind": "archive-commit"
 }
