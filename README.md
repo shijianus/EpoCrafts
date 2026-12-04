@@ -5,7 +5,7 @@
 | 路径 | 内容 |
 | --- | --- |
 | [deep-delvers-v2.7.1/source](deep-delvers-v2.7.1/source/) | 当前版前端、游戏服务、数据库迁移、素材和回归测试 |
-| [deep-delvers-v2.7.1/deep-delvers-source.zip](deep-delvers-v2.7.1/deep-delvers-source.zip) | 线上原始 v2.7.1 发布包，由 Git LFS 保存 |
+| [deep-delvers-v2.7.1/original-release](deep-delvers-v2.7.1/original-release/) | 线上原始 v2.7.1 发布包的 Git LFS 分片与校验清单 |
 | [deep-delvers-v2.7.1/local-verification.json](deep-delvers-v2.7.1/local-verification.json) | Windows 部署、素材校验、线上对照和浏览器玩法记录 |
 | [deep-delvers-site](deep-delvers-site/) | v2.5.1 源码、旧站镜像及当时的测试记录 |
 | [deep-delvers-source.zip](deep-delvers-source.zip) | v2.4.0 历史发布包 |
@@ -14,12 +14,11 @@ v2.6.3 的冻结发布归档随当前源码保存在 [public/release-archive/2.6
 
 ## 本地运行
 
-安装 Node.js 22.13 或更新版本、npm、Python 3 和 Git LFS。在 Windows PowerShell 中执行：
+安装 Node.js 22.13 或更新版本、npm、Python 3 和 Git LFS。以下命令适用于 Windows PowerShell。
 
 ```powershell
 git clone https://github.com/shijianus/EpoCrafts.git
 cd EpoCrafts
-git lfs pull
 cd deep-delvers-v2.7.1/source
 npm.cmd ci
 npm.cmd run setup:local
@@ -28,6 +27,14 @@ npm.cmd start -- --port 4173
 
 打开 [本地游戏](http://127.0.0.1:4173/play)。macOS 和 Linux 使用 `npm` 执行同样的命令。部署细节见 [当前版 README](deep-delvers-v2.7.1/source/README.md)。
 
+## 还原线上原始 ZIP
+
+在仓库根目录运行以下命令。还原脚本逐段校验长度和 SHA‑256，再核对拼接后的完整 ZIP。
+
+```powershell
+git lfs pull --include="deep-delvers-v2.7.1/original-release/*"
+python deep-delvers-v2.7.1/tools/restore-original-release.py
+```
 ## 分支与发布
 
 - `main` 保存可构建的版本。日常改动在短期分支完成，合入前运行 `npm test`。

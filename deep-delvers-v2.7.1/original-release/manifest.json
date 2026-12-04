@@ -1,0 +1,309 @@
+{
+  "version": "2.7.1",
+  "file": "deep-delvers-source.zip",
+  "bytes": 250168139,
+  "sha256": "e2631309afdb7fa1cf247d39f9ed90923ede156333c6dfa8022a6382b4625ca2",
+  "parts": [
+    {
+      "file": "deep-delvers-source.part-01",
+      "bytes": 4194304,
+      "sha256": "7ec274f467bb32c6767aa91732945b72a15ba668ef3cd2a4ead507c6a8cae305"
+    },
+    {
+      "file": "deep-delvers-source.part-02",
+      "bytes": 4194304,
+      "sha256": "1329b4adc7a3f1fe6b8dcf74b4d8abc8e9243888a29ff3bdc298ccadf53e1f42"
+    },
+    {
+      "file": "deep-delvers-source.part-03",
+      "bytes": 4194304,
+      "sha256": "7d15b2159802d2085b28f72ba05a52d9c3e6e93cbb352a51e5adb5f88560765b"
+    },
+    {
+      "file": "deep-delvers-source.part-04",
+      "bytes": 4194304,
+      "sha256": "67bc26f6397c1722756b031e376ea250b5ab93bc4d1373dc6d1e5466e92332e2"
+    },
+    {
+      "file": "deep-delvers-source.part-05",
+      "bytes": 4194304,
+      "sha256": "21d40352bc3e140d607491df4fe631b3692d1a5b2f91228bbd499adc68d09020"
+    },
+    {
+      "file": "deep-delvers-source.part-06",
+      "bytes": 4194304,
+      "sha256": "c987b477772e823361187f3c77cced9e46a0faa8ba862df68eda12913e9604d7"
+    },
+    {
+      "file": "deep-delvers-source.part-07",
+      "bytes": 4194304,
+      "sha256": "66a27637f3126cb179c5d348c71f2e41a4488582c2430adf957852323e717f25"
+    },
+    {
+      "file": "deep-delvers-source.part-08",
+      "bytes": 4194304,
+      "sha256": "1e34ecbe0522e2a60444742444af2b12c2729ce65ad484d371e3737de6739058"
+    },
+    {
+      "file": "deep-delvers-source.part-09",
+      "bytes": 4194304,
+      "sha256": "31b7031ef874ecdfb12449f3a4e18853ae9622b00bdb2ff46318a43572c99975"
+    },
+    {
+      "file": "deep-delvers-source.part-10",
+      "bytes": 4194304,
+      "sha256": "2afeb7552d6f81d5efac2d85bf60b0f4690ef65effe4d59a0616a877ba6dd620"
+    },
+    {
+      "file": "deep-delvers-source.part-11",
+      "bytes": 4194304,
+      "sha256": "b8b03b7d70fa25d138bb47899dff0c8b80baa4e65340a1cd41478f0dd876a342"
+    },
+    {
+      "file": "deep-delvers-source.part-12",
+      "bytes": 4194304,
+      "sha256": "deb4b7e226012e6b977500da3df1f34afc8dbbbd4c338b47135e0cfd0f410684"
+    },
+    {
+      "file": "deep-delvers-source.part-13",
+      "bytes": 4194304,
+      "sha256": "f0bbec78685adf6a9963221d7ddaf55541fd3cfeec4a220a55ed20d3495e05b8"
+    },
+    {
+      "file": "deep-delvers-source.part-14",
+      "bytes": 4194304,
+      "sha256": "1e9f6e769a36e0c0a4cc4182b64d9fd4555ae8b844a48d5e12bb54334b744663"
+    },
+    {
+      "file": "deep-delvers-source.part-15",
+      "bytes": 4194304,
+      "sha256": "1df7c00ab740bdc232e5cf2b84b8bf3bff689dfbb1b2c59013d5d813bbeba130"
+    },
+    {
+      "file": "deep-delvers-source.part-16",
+      "bytes": 4194304,
+      "sha256": "d6a9461d377f7ef86a1a32a65887573c0d0576d516787392238e1f7cc5b589fe"
+    },
+    {
+      "file": "deep-delvers-source.part-17",
+      "bytes": 4194304,
+      "sha256": "9b2f5f742bce7f7dbb05eae8815b7201435cc952ca76b9f1fb5ccaa1068eb001"
+    },
+    {
+      "file": "deep-delvers-source.part-18",
+      "bytes": 4194304,
+      "sha256": "ae180f1f2b6adceff0445eb4bb1b9b9e1d26a339a34e32cd968432ed9a377a9c"
+    },
+    {
+      "file": "deep-delvers-source.part-19",
+      "bytes": 4194304,
+      "sha256": "de6aeef57c088f6b9d5344579184a81f86beea0c9482d799e7914b78ed693962"
+    },
+    {
+      "file": "deep-delvers-source.part-20",
+      "bytes": 4194304,
+      "sha256": "474263d2c04fa78aa73f80e25ae3099b1bd4991051ce353e59a41745691adeeb"
+    },
+    {
+      "file": "deep-delvers-source.part-21",
+      "bytes": 4194304,
+      "sha256": "1723df01559221b513535fafdca83fe3e7ee2eb6d885aa1316873b4020aeee02"
+    },
+    {
+      "file": "deep-delvers-source.part-22",
+      "bytes": 4194304,
+      "sha256": "c8d83f560fadf160775970efc90b01fb71b7c50e13e15c2f3742823c6dda7118"
+    },
+    {
+      "file": "deep-delvers-source.part-23",
+      "bytes": 4194304,
+      "sha256": "bf0f0e41408c0569deec08656ee6bab20abe8476403c3e16a97a0bcccd2e2683"
+    },
+    {
+      "file": "deep-delvers-source.part-24",
+      "bytes": 4194304,
+      "sha256": "3d969a5e8cdac9711b845b7f61b46e9a65e826201c8b394559bd6520e866f057"
+    },
+    {
+      "file": "deep-delvers-source.part-25",
+      "bytes": 4194304,
+      "sha256": "374c7d16ba6b37bc5bbf098f9cbb0cdb9a05c7ed3bccba010344451b8ab362dd"
+    },
+    {
+      "file": "deep-delvers-source.part-26",
+      "bytes": 4194304,
+      "sha256": "f0ba38d67280448038e73742ae895fa3814d56a04dd68303c3946ee2aa032119"
+    },
+    {
+      "file": "deep-delvers-source.part-27",
+      "bytes": 4194304,
+      "sha256": "aa15e0adbbef4062ee0b370499af75a0914ab2801b6b68dfd6b664f647f62fc5"
+    },
+    {
+      "file": "deep-delvers-source.part-28",
+      "bytes": 4194304,
+      "sha256": "b3ac01ed53dc459ae1c6131e033d8c64dc2fa221992519071c4177d284739c6e"
+    },
+    {
+      "file": "deep-delvers-source.part-29",
+      "bytes": 4194304,
+      "sha256": "f2bc58e91b66786191ab730dba3487f1df56a6fd8c7065e4e433a2f24b551d2f"
+    },
+    {
+      "file": "deep-delvers-source.part-30",
+      "bytes": 4194304,
+      "sha256": "93c43982cf0badfb525e2fc7de268f8a38a7485e202cab68b7d73214c05b43af"
+    },
+    {
+      "file": "deep-delvers-source.part-31",
+      "bytes": 4194304,
+      "sha256": "07818e2432a0079f50a5b58382862f686cab9502cea0fc889e21fccc4bfac610"
+    },
+    {
+      "file": "deep-delvers-source.part-32",
+      "bytes": 4194304,
+      "sha256": "957de1453bd8b48ca7c1defc91bef044eb2c38f466c7a326e795aa35d0a03165"
+    },
+    {
+      "file": "deep-delvers-source.part-33",
+      "bytes": 4194304,
+      "sha256": "479b7ee6055996c5e74978e4bc4410042ee10a36adafdc781379f0e4293a9199"
+    },
+    {
+      "file": "deep-delvers-source.part-34",
+      "bytes": 4194304,
+      "sha256": "195ae6b683d96df5b59ea40340d97b5e2f39da22d94acca9013f8a799cc9a16c"
+    },
+    {
+      "file": "deep-delvers-source.part-35",
+      "bytes": 4194304,
+      "sha256": "2345e6c4401b7c8e00fd5a753a9561385c550ebcb9348bb29dd14a216a94cdf1"
+    },
+    {
+      "file": "deep-delvers-source.part-36",
+      "bytes": 4194304,
+      "sha256": "1d972fdc606258788beefb7bf2aec27714567321e1375e22b65b46217743cd7c"
+    },
+    {
+      "file": "deep-delvers-source.part-37",
+      "bytes": 4194304,
+      "sha256": "3eb37facb19733af6a9e1472ae14363eebe2262218eb2acfa5c7ff11f0de7aa9"
+    },
+    {
+      "file": "deep-delvers-source.part-38",
+      "bytes": 4194304,
+      "sha256": "f89302478440afc3d2f7c9fb82e59ea2debab6e4da62c7b8292635237c6e040a"
+    },
+    {
+      "file": "deep-delvers-source.part-39",
+      "bytes": 4194304,
+      "sha256": "ac4a8409a21d1dd058a093e38bd3c219931dceb2402d3fcfe7545f7af3af4f7c"
+    },
+    {
+      "file": "deep-delvers-source.part-40",
+      "bytes": 4194304,
+      "sha256": "4fa41b0a177b809ec887e504c433650d24fbc649941abd5340a8e304981bddf9"
+    },
+    {
+      "file": "deep-delvers-source.part-41",
+      "bytes": 4194304,
+      "sha256": "f1ff12ddab49d50cfb3180efbd6bb8dd4e59ee1152a6eba463c889920b65c146"
+    },
+    {
+      "file": "deep-delvers-source.part-42",
+      "bytes": 4194304,
+      "sha256": "05ea9f2d12ec749c9f1162e35e291c9e8cdd969b5cb5a9483f7bea310bc84dcd"
+    },
+    {
+      "file": "deep-delvers-source.part-43",
+      "bytes": 4194304,
+      "sha256": "d64fab8432e3d09e76a9b29cd9e66afa863b65fef9c55a76dcd939c286bfb651"
+    },
+    {
+      "file": "deep-delvers-source.part-44",
+      "bytes": 4194304,
+      "sha256": "659fff5425a6d6095c234d0e56dadb4b3cfee670a511a565a56bcf8c44cc7a70"
+    },
+    {
+      "file": "deep-delvers-source.part-45",
+      "bytes": 4194304,
+      "sha256": "b061663485d3c882086308ee03aecf1a11ec2ed994b5315a6ce71e1896f04f15"
+    },
+    {
+      "file": "deep-delvers-source.part-46",
+      "bytes": 4194304,
+      "sha256": "a3badd77e7e225975144ce17c7436bfab3d75017100a9000bc02e587a6fbc9bb"
+    },
+    {
+      "file": "deep-delvers-source.part-47",
+      "bytes": 4194304,
+      "sha256": "8ac0d46798d9b0e4590bff68058460e5134262c6976ec2484fc4545c3116f97e"
+    },
+    {
+      "file": "deep-delvers-source.part-48",
+      "bytes": 4194304,
+      "sha256": "5a7367d35c078b2c8763680d9a458a09881c04cbc905d5b8b1adb3f351429d7a"
+    },
+    {
+      "file": "deep-delvers-source.part-49",
+      "bytes": 4194304,
+      "sha256": "489fe14e74dbd1c2e73ecd0763685426be84d6636fb6585e7c1df009b3560e00"
+    },
+    {
+      "file": "deep-delvers-source.part-50",
+      "bytes": 4194304,
+      "sha256": "d1657da37000174c0fc80e4347c49c9b40d688b97caece2a41abd40358d72969"
+    },
+    {
+      "file": "deep-delvers-source.part-51",
+      "bytes": 4194304,
+      "sha256": "88cae4a0f0d6919ce424642cb101b3d7467031c7051aea9dcc3aeed6f838a79b"
+    },
+    {
+      "file": "deep-delvers-source.part-52",
+      "bytes": 4194304,
+      "sha256": "3fc7c7de8c431a0235f95a5d5707a340380cca5eadb87edc2a2afbbbe237db00"
+    },
+    {
+      "file": "deep-delvers-source.part-53",
+      "bytes": 4194304,
+      "sha256": "f2fab62a544a3fd82431ed7a9f8803d9f6bc991b267ed004106f2327aff48d2f"
+    },
+    {
+      "file": "deep-delvers-source.part-54",
+      "bytes": 4194304,
+      "sha256": "96726f591093c9542381701b06c37cddc2969b3a364dd7db06474824a8c53ccd"
+    },
+    {
+      "file": "deep-delvers-source.part-55",
+      "bytes": 4194304,
+      "sha256": "c25f83e5b1938ad92066089d100a01e72418efd75951b2d6a1cd8ce705057485"
+    },
+    {
+      "file": "deep-delvers-source.part-56",
+      "bytes": 4194304,
+      "sha256": "95ffc394f244c0ea39d5fd450a9b1d4be3cc8ae017fff74c44c877ef47aef974"
+    },
+    {
+      "file": "deep-delvers-source.part-57",
+      "bytes": 4194304,
+      "sha256": "d9d2d90e70af7cae17327fa187e71bda277d2422f43d393b1b297d642ade5f38"
+    },
+    {
+      "file": "deep-delvers-source.part-58",
+      "bytes": 4194304,
+      "sha256": "61ff1c5c6037c04cb3e815a17a1acef96b74df088f4aaa38f04b589c6105dea9"
+    },
+    {
+      "file": "deep-delvers-source.part-59",
+      "bytes": 4194304,
+      "sha256": "293fb57b6e25379bce0372117f4fcfe7d6553cea1ce21c2bff540077b0e600fe"
+    },
+    {
+      "file": "deep-delvers-source.part-60",
+      "bytes": 2704203,
+      "sha256": "eb699b3e88fbec49a3e1bee8c2c6671361146924a6bc2a9d7ba5f0ebf6342299"
+    }
+  ],
+  "sourceUrl": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site/downloads/deep-delvers-source.zip"
+}
