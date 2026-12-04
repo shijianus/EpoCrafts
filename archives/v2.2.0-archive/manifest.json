@@ -1,0 +1,14 @@
+{
+  "tag": "v2.2.0-archive",
+  "version": "2.2.0",
+  "title": "交互与风险规则早期记录",
+  "status": "源码历史记录",
+  "previousTag": null,
+  "nextTag": "v2.3.0-archive",
+  "artifacts": [],
+  "evidence": [
+    "deep-delvers-v2.7.1/source/tests/interaction-v22.test.mjs",
+    "deep-delvers-v2.7.1/source/tests/risk-v22.test.mjs"
+  ],
+  "historicalTagKind": "archive-commit"
+}
