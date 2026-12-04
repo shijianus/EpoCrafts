@@ -1,0 +1,29 @@
+{
+  "tag": "v2.5.1",
+  "version": "2.5.1",
+  "title": "绿宝石远征 · 本地部署历史",
+  "status": "已校验源码包",
+  "previousTag": "v2.5.0-archive",
+  "nextTag": "v2.5.2",
+  "artifacts": [
+    {
+      "file": "deep-delvers-v2.5.1-source.zip",
+      "bytes": 1468363,
+      "sha256": "d1e92e5516fe1f687a7887113b14cedbff462b6b636ba737d19e8ed9a37a429f",
+      "entries": 501,
+      "delivery": "release-asset"
+    },
+    {
+      "file": "deep-delvers-v2.5.1-mirror-source.zip",
+      "bytes": 1468615,
+      "sha256": "8d6b3a1c95dfe9634375fc352125519062109e76e89e9114aaa212715ee0b7e6",
+      "entries": 501,
+      "delivery": "release-asset"
+    }
+  ],
+  "evidence": [
+    "deep-delvers-site/comparison-report.txt",
+    "deep-delvers-site/cdp-report.json"
+  ],
+  "historicalTagKind": "archive-commit"
+}
