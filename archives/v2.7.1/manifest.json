@@ -1,0 +1,24 @@
+{
+  "tag": "v2.7.1",
+  "version": "2.7.1",
+  "title": "矿脉交响 · 原声、补给与渐进远征",
+  "status": "当前正式版",
+  "previousTag": "v2.6.4-archive",
+  "nextTag": "v2.7.2-rail-preview",
+  "artifacts": [
+    {
+      "file": "deep-delvers-v2.7.1-source.zip",
+      "bytes": 250168139,
+      "sha256": "e2631309afdb7fa1cf247d39f9ed90923ede156333c6dfa8022a6382b4625ca2",
+      "entries": 682,
+      "delivery": "git-lfs"
+    }
+  ],
+  "evidence": [
+    "deep-delvers-v2.7.1/original-release/manifest.json",
+    "deep-delvers-v2.7.1/local-verification.json",
+    "deep-delvers-v2.7.1/source/tests/browser-v271-report.json"
+  ],
+  "historicalTagKind": "archive-commit",
+  "existingLocalTag": "v2.7.1-local"
+}
