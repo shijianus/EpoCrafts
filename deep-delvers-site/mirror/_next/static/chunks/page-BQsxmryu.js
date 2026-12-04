@@ -1,0 +1,1 @@
+import{r as e}from"./framework-D_rUT4EX.js";import{t}from"./PracticeMine-D4uyPvQQ.js";var n=e();function r(){return(0,n.jsx)(t,{standalone:!0,onClose:()=>{window.location.href=`/play`}})}export{r as default};

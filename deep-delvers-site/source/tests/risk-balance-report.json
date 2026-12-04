@@ -1,0 +1,66 @@
+{
+  "version": "2.5.1",
+  "generatedAt": "2026-11-23T19:41:45.898Z",
+  "scenario": "Each layer independently starts blind mining with 36.73 emeralds, real hazard resolution and no initial shields; naturally discovered shields are permitted. One durable netherite tool is supplied free, and its acquisition cost is excluded. No travel, crafting or purchases are simulated. Achievement awards are explicitly suppressed. Up to 20 opportunities; bankruptcy ends the run. This is an underprepared stress scenario, not a progression strategy, a measured human cohort or a guarantee of net earnings.",
+  "achievementsSuppressed": true,
+  "toolCostIncluded": false,
+  "travelSimulated": false,
+  "tntMinimum": 6,
+  "rows": [
+    {
+      "layer": "shallow",
+      "samples": 512,
+      "startingBalance": 36.73,
+      "opportunities": 20,
+      "medianFinalBalance": 38.775,
+      "medianGrossIncome": 45.785,
+      "medianLoss": 44.505,
+      "medianCompleted": 20,
+      "bankruptcyRate": 0.068359375
+    },
+    {
+      "layer": "middle",
+      "samples": 512,
+      "startingBalance": 36.73,
+      "opportunities": 20,
+      "medianFinalBalance": 22.445,
+      "medianGrossIncome": 46.515,
+      "medianLoss": 57.705,
+      "medianCompleted": 20,
+      "bankruptcyRate": 0.2734375
+    },
+    {
+      "layer": "deep",
+      "samples": 512,
+      "startingBalance": 36.73,
+      "opportunities": 20,
+      "medianFinalBalance": 8.8,
+      "medianGrossIncome": 50.475,
+      "medianLoss": 67.925,
+      "medianCompleted": 20,
+      "bankruptcyRate": 0.4375
+    },
+    {
+      "layer": "nether",
+      "samples": 512,
+      "startingBalance": 36.73,
+      "opportunities": 20,
+      "medianFinalBalance": 0,
+      "medianGrossIncome": 11.6,
+      "medianLoss": 48.33,
+      "medianCompleted": 5,
+      "bankruptcyRate": 0.9765625
+    },
+    {
+      "layer": "end",
+      "samples": 512,
+      "startingBalance": 36.73,
+      "opportunities": 20,
+      "medianFinalBalance": 23.595,
+      "medianGrossIncome": 64.905,
+      "medianLoss": 76.115,
+      "medianCompleted": 20,
+      "bankruptcyRate": 0.18359375
+    }
+  ]
+}

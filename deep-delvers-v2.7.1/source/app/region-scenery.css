@@ -1,0 +1,23 @@
+/* Local geology surrounds every grid and moves with it as one continuous world. */
+.region-scenery{position:absolute;inset:-16.6667%;z-index:-1;pointer-events:none;user-select:none;opacity:.95;filter:drop-shadow(0 6px 0 #0006)}
+.region-scenery>svg{display:block;width:100%;height:100%;overflow:visible;image-rendering:pixelated}
+.world-region.is-secondary .region-scenery{opacity:.78}
+.world-region.is-secondary .scenery-fine{display:none}
+.world-region:has(.region-scenery)>.region-strata{display:none}
+.world-region:has(.region-scenery)>.region-ambient{inset:-10%;z-index:0}
+.world-region:has(.region-scenery)>.region-nameplate{z-index:5;top:-42px;left:11px;right:11px;align-items:center;padding:7px 10px;background:#101b18ed;border:1px solid #77877b80;box-shadow:2px 3px #050d0aaa;line-height:1.3}
+.world-region:has(.region-scenery)>.region-nameplate>span{font-size:14px;letter-spacing:.5px;color:#e0e8d5;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.world-region:has(.region-scenery)>.region-nameplate>small{font-size:12px;color:#b8cab2}
+.world-region:has(.scenery-lush)>.region-nameplate{border-color:#8ba866;background:#203b2def}
+.world-region:has(.scenery-amethyst_geode)>.region-nameplate{border-color:#af9bc4;background:#30273eec}
+.world-region:has(.scenery-trial_chamber)>.region-nameplate{border-color:#c19368;background:#233d38ed}
+.world-region:has(.scenery-ancient_city)>.region-nameplate{border-color:#5a9a9e;background:#142d37ee}
+.world-region:has(.scenery-nether)>.region-nameplate,.world-region:has(.scenery-crimson)>.region-nameplate{border-color:#bd7a64;background:#3a252aee}
+.world-region:has(.scenery-end)>.region-nameplate{border-color:#a58dbd;background:#29233bee}
+@media(max-width:760px){
+ .region-scenery{opacity:.96;filter:none}
+ .region-scenery .scenery-fine{display:none}
+ .world-region:has(.region-scenery)>.region-nameplate{top:-35px;left:4px;right:4px;padding:5px 7px;gap:5px}
+ .world-region:has(.region-scenery)>.region-nameplate>span{font-size:14px;letter-spacing:0}
+ .world-region:has(.region-scenery)>.region-nameplate>small{font-size:10px}
+}

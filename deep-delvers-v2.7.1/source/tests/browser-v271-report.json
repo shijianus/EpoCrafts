@@ -1,0 +1,474 @@
+{
+  "reportType": "interactive_local_and_published_production_browser_observations",
+  "applicationVersion": "2.7.1",
+  "gameplayVersion": "2.7.1",
+  "worldSchemaVersion": 10,
+  "title": "深矿小队 V2.7.1 实际浏览器操作记录",
+  "siteUrl": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+  "testedPreviewUrl": "http://127.0.0.1:4173",
+  "environment": {
+    "browser": "Chrome CDP",
+    "server": "Local Wrangler production build and published Sites production deployment; observation scopes are recorded separately",
+    "timezone": "America/Los_Angeles",
+    "physicalMobileDevice": false,
+    "mobileMethod": "同源iframe CSS viewport；不是实体手机或触屏硬件测试",
+    "localRooms": [
+      "qa-v271",
+      "qa-v271-visual",
+      "v271-public"
+    ],
+    "productionRoom": "v271-public"
+  },
+  "provenance": {
+    "localRuntimeBeforeFinalRiskCalibration": {
+      "game/engine.mjs": "c65c19fd271860b9752edf8ecf19e676b1745c0ceaa7364dc9fab8266254ad7c",
+      "game/economy.mjs": "90b3480618aa2bef5e2017fb92213139f8ddd54a65d70177c9925913cc89edfa",
+      "game/progression.mjs": "b7e634daead5dc3a827b0867b81be750d0fb24e8f270494ab342431e62a4d86e",
+      "lib/audio-manager.ts": "6b96b81d60a566776aec3bedd64146e30909de072817fa8dce3938b03d24beb5",
+      "game/audio-scene.mjs": "053fc0a031a634a80aeddb92f99ddbe064d2cefd19618010eaa94de5a36cbeb2",
+      "components/game/DeepDelvers.tsx": "8b81308ba930b01adfa071a85b178fac913c8983450ca718c1dc3c736b6462c5",
+      "components/game/RecyclingSupply.tsx": "b6b4bd046f07eef9cc84b14d7fc6983e2cb74d643fe63b2ab9a8475212d13b56",
+      "app/progression-v271.css": "da90be9bdc659b023f645ad387d93dde9ba07ecec30d03ceb5bbf6f48352cfe6"
+    },
+    "fixtures": "qa-v271及v271-public均正常加入、挖矿、回收与补给，无资源注入。qa-v271-visual明确使用scripts/seed-local-qa.mjs的本地测试夹具准备地形、物资及门；其金钱、12眼与装备不计为自然游玩收益。末地及远端珍珠最后一击仍由真实UI/HTTP操作。",
+    "scope": "每项均为实际观察。音乐技术验证以播放状态和实际进度推进为据，不代表逐首主观听完。经济分布另见对应独立模拟报告。",
+    "finalUIBeforeRiskCalibration": {
+      "components/game/DeepDelvers.tsx": "8b81308ba930b01adfa071a85b178fac913c8983450ca718c1dc3c736b6462c5",
+      "components/game/room-selection.mjs": "42fc4c28e6088c47613abf9692fecd4c68a4c6119c29577f0f04d0e0ae387f82",
+      "components/game/RecyclingSupply.tsx": "b6b4bd046f07eef9cc84b14d7fc6983e2cb74d643fe63b2ab9a8475212d13b56",
+      "app/progression-v271.css": "da90be9bdc659b023f645ad387d93dde9ba07ecec30d03ceb5bbf6f48352cfe6"
+    },
+    "frozenFinalEconomySources": {
+      "game/engine.mjs": "90cfc69672351bedb5903a7aacf0aba5543a16574e319acb866af4c23720004b",
+      "game/economy.mjs": "90b3480618aa2bef5e2017fb92213139f8ddd54a65d70177c9925913cc89edfa",
+      "game/config.mjs": "81074ccde03426ede6e9452eadb0a77823b6c73e76a1b312be45ff84f7d2d8cf",
+      "game/progression.mjs": "b7e634daead5dc3a827b0867b81be750d0fb24e8f270494ab342431e62a4d86e",
+      "scripts/lib/v271-simulation.mjs": "a4829cce104c51da69d80721b3e87138fcfcb883abd30c78ff37604ac1ded734"
+    },
+    "finalCalibrationScope": "Final calibration changes generation-8 fixed hazard bands only; earlier local advanced-area fixtures were observed before that final density change. Formal-site checks are recorded separately after publication. UI/audio behavior was not changed by the density calibration.",
+    "publishedProduction": {
+      "sourceCommit": "56809167b116d9533a81db752d7630f94a92f884",
+      "deploymentId": "appgdep_6b11e9bb94a48191b290911915e3c5b0",
+      "deploymentBuild": "native4",
+      "deploymentSucceededAt": "2026-12-03T22:14:55.739695+00:00",
+      "scope": "正式站正常新账号操作，无物资注入。以下 publishedProductionPlay 检查对应此发布；既有本地夹具和风险校准前记录保持独立。"
+    }
+  },
+  "checks": {
+    "naturalRecycleLoop": {
+      "status": "observed",
+      "room": "v271-public",
+      "nickname": "新版完整流程验收",
+      "steps": [
+        "通过新版默认公共矿局入口正常加入，未注入物资",
+        "实际点击第一行3格，消耗独立镐耐久，得到3石头",
+        "回收3石头获得3张浅层补给券",
+        "用3券购买1把木镐，补给券归零，现金不变"
+      ],
+      "walletDuringRecycleAndSupply": 46.4,
+      "cashUnchangedByCouponOperations": true,
+      "initialRecipesShown": [
+        "木镐",
+        "石镐",
+        "火把"
+      ],
+      "lockedRecipeCountInitially": 17,
+      "desktopBackpack": {
+        "width": 660,
+        "height": 828
+      },
+      "environment": "local_production_build_before_publication"
+    },
+    "fixedRegionMusic": {
+      "status": "observed",
+      "pairs": {
+        "浅层树根": "Blind Spots",
+        "紫水晶晶洞": "Aria Math",
+        "废弃矿井": "Blocks",
+        "深板岩矿层": "Taswell",
+        "下界荒地": "Dead Voxel",
+        "诡异森林": "Concrete Halls",
+        "绯红森林": "Warmth",
+        "地下要塞": "Dreiton",
+        "末地浮岛": "The End"
+      },
+      "tnt": "本地夹具1,1格实际触发TNT并发生扣款；前后仍为Blind Spots，不进入战斗曲。",
+      "transition": "UI状态可见前往目标提示，末地到达后data-snapping=false、data-transition=none，能够继续旅行与回程。"
+    },
+    "originalMusicPlayer": {
+      "status": "observed",
+      "originalFilterCount": 30,
+      "retainedFilterCount": 21,
+      "totalCatalogueCount": 51,
+      "ariaMath": {
+        "actualProgressSeconds": 14.9,
+        "durationSeconds": 310,
+        "pageUpSeekAndPausedAtSeconds": 46.7,
+        "pausedLabel": "已暂停，随时继续"
+      },
+      "theEnd": {
+        "durationSeconds": 904.528322,
+        "observedPlayingProgressSeconds": 6.9,
+        "seekEnabled": true
+      },
+      "applicationConsoleErrorsObserved": []
+    },
+    "dimensionTravel": {
+      "status": "observed_with_explicit_local_fixture",
+      "route": [
+        "第4层深板岩施工区",
+        "下界荒地",
+        "诡异森林",
+        "绯红森林",
+        "返回同一第4层施工区",
+        "第4层要塞",
+        "末地荒岛",
+        "珍珠生成的外岛-1,0",
+        "由外岛回到要塞"
+      ],
+      "geologicalGateTests": "server-side progression-v271.test.mjs；夹具门不是自然开荒成本证据"
+    },
+    "endOuterIsland": {
+      "status": "observed_with_explicit_local_fixture",
+      "sourceRegion": "e-66",
+      "destinationRegion": "e-74",
+      "destinationCoordinates": [
+        -1,
+        0
+      ],
+      "eventId": "86fa5282-2bb0-4e67-b09c-7c00b5216d24:pearl:e-74",
+      "miningReceiptContainsBonusPearl": true,
+      "mapCountBefore": 1,
+      "mapCountAfter": 2,
+      "arrivalNotice": "新区域已显现 · 全矿局共享",
+      "travelAndReturn": true
+    },
+    "sharedPearl": {
+      "status": "observed_live_second_HTTP_session",
+      "observerRoom": "qa-v271-visual",
+      "actor": "远端验收矿工",
+      "eventId": "86fa5282-2bb0-4e67-b09c-7c00b5216d24:pearl:r-91",
+      "sourceRegion": "r-1",
+      "targetRegion": "r-91",
+      "sourceTile": [
+        1,
+        0
+      ],
+      "observedPhase": "flight",
+      "observedDeliveryMode": "flight",
+      "observedNotice": "珍珠正在开辟矿脉 · 远端验收矿工 · 抛出末影珍珠 · 全矿局共享",
+      "independentCookieSession": true,
+      "onlineCountObserved": 2
+    },
+    "layout": {
+      "desktop": {
+        "viewport": [
+          1364,
+          940
+        ],
+        "backpackWidth": 660,
+        "backpackGrid": "9 columns × 3 rows + 9 internal hotbar slots",
+        "outerHotbar": "9 item slots + equally wide square chest slot"
+      },
+      "mobileBeforeCompactHint": {
+        "390": {
+          "bodyWidth": 390,
+          "scrollWidth": 390,
+          "backpackWidth": 374
+        },
+        "320": {
+          "bodyWidth": 320,
+          "scrollWidth": 320,
+          "backpackWidth": 304,
+          "inventorySlots": 27,
+          "internalHotbarSlots": 9,
+          "gridWidth": 265,
+          "slotWidthRange": [
+            26.765625,
+            26.78125
+          ]
+        }
+      },
+      "visualSceneryObserved": [
+        "晶洞的外壳与矿格外晶簇",
+        "下界熔岩沟与矿物露头",
+        "末地浮岛厚度与远处黑曜石柱"
+      ],
+      "mobileAfterCompactHint": {
+        "390": {
+          "bodyWidth": 390,
+          "scrollWidth": 390,
+          "backpackWidth": 374,
+          "backpackHeight": 571.1875,
+          "hintHeight": 52.796875,
+          "inventorySlots": 27,
+          "internalHotbarSlots": 9,
+          "gridWidth": 335,
+          "slotWidth": 34.546875,
+          "slotHeight": 34.546875
+        },
+        "320": {
+          "bodyWidth": 320,
+          "scrollWidth": 320,
+          "backpackWidth": 304,
+          "backpackHeight": 571.1875,
+          "hintHeight": 52.796875,
+          "inventorySlots": 27,
+          "internalHotbarSlots": 9,
+          "gridWidth": 265,
+          "slotWidth": 26.765625,
+          "slotHeight": 26.765625
+        },
+        "visualResult": "Three bag rows visible together at 390 CSS px; compact next-step hint preserves one action while hiding longer detail. No horizontal document overflow at either width."
+      }
+    },
+    "priorDevelopmentRecycleLoop": {
+      "status": "observed",
+      "room": "qa-v271",
+      "steps": [
+        "正常昵称进局，初始12把木镐和4火把",
+        "通过UI开采3个普通格，消耗实际耐久并得到3石头",
+        "回收3石头获得3张浅层补给券",
+        "用3券购买1木镐，补给券归零，库存增加一把独立工具"
+      ],
+      "walletDuringRecycleAndSupply": 44.59,
+      "cashUnchangedByCouponOperations": true,
+      "initialRecipesShown": [
+        "木镐",
+        "石镐",
+        "火把"
+      ],
+      "lockedRecipeCountInitially": 17,
+      "phase": "Earlier development build; retained as a dated observation, not final risk calibration evidence."
+    },
+    "newPublicLobby": {
+      "status": "observed",
+      "defaultRoom": "v271-public",
+      "heading": "新版公共矿局",
+      "normalJoinAndMine": true,
+      "legacyRoomPolicy": "Explicit room=world and saved custom rooms preserved; room-selection regression tests cover defaults and old-room banner."
+    },
+    "automatedRegressionBeforePackaging": {
+      "status": "passed",
+      "tests": 431,
+      "failed": 0,
+      "skipped": 0,
+      "typeScriptNoEmit": "passed",
+      "note": "Final packaging re-runs the actual test reporter and snapshots all source/report inputs."
+    },
+    "publishedProductionPlay": {
+      "status": "observed_on_published_site",
+      "url": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site/play?room=v271-public",
+      "room": "v271-public",
+      "nickname": "正式公测验收",
+      "normalNewAccount": true,
+      "resourceInjection": false,
+      "initial": {
+        "wallet": 36.73,
+        "woodenPickaxes": 12,
+        "unlockedRecipesShown": 3,
+        "lockedRecipeCount": 17
+      },
+      "mining": {
+        "displayedCellsClicked": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "coordinateConvention": "1-based displayed column and row",
+        "thirdCell": "先确认风险，再实际触发 TNT。",
+        "naturalDiscovery": "实际开采后自然出现古迹废墟第 2 区，非注入区域。",
+        "regionCountAfter": 2
+      },
+      "recyclingAndSupply": {
+        "stoneRecycled": 3,
+        "shallowVouchersReceived": 3,
+        "woodenPickaxesPurchased": 1,
+        "vouchersSpent": 3,
+        "finalVouchers": 0,
+        "finalWoodenPickaxes": 12,
+        "walletAtCompletion": 26.54,
+        "cashBeforeAndAfterCouponOperationsIndependentlyRecorded": false,
+        "observationBoundary": "操作期间金额存在动画过渡；未逐时记录动画结束后的回收前余额，因此本次正式站观察不单独证明回收前后现金相等。"
+      },
+      "refreshPersistence": {
+        "sameUrlReloaded": true,
+        "onlinePlayers": 1,
+        "wallet": 26.54,
+        "sameIdentity": true,
+        "regionCount": 2
+      },
+      "desktopLayout": {
+        "backpackDrawerWidth": 660,
+        "backpackDrawerHeight": 828,
+        "outerHotbarPhysicalSlots": 10,
+        "chestIncludedInEqualSlots": true,
+        "outerHotbarSlotWidth": 58.59,
+        "outerHotbarSlotHeight": 58.61,
+        "inventorySlots": 27,
+        "internalHotbarSlots": 9,
+        "internalGridWidth": 610
+      },
+      "console": {
+        "applicationErrorsObserved": [],
+        "nonApplicationErrors": "Chrome 中只见浏览器扩展来源错误；未观察到应用来源错误。"
+      }
+    },
+    "publishedProductionMusic": {
+      "status": "observed_on_published_site",
+      "observedAtApprox": "2026-12-03T22:21:00Z",
+      "url": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site/music",
+      "originalFilterCount": 30,
+      "retainedFilterCount": 21,
+      "totalCatalogueCount": 51,
+      "bothCatalogueFiltersOperated": true,
+      "ariaMath": {
+        "fullRecordingPlaybackStarted": true,
+        "pageUpSeekObservedSeconds": 33.1,
+        "laterPlaybackProgressSeconds": 36.8,
+        "progressAdvancedAfterSeek": true
+      },
+      "theEnd": {
+        "observedPlayingProgressSeconds": 2.9,
+        "durationSeconds": 904.528322,
+        "seekDisabled": false,
+        "playerLabel": "正在播放完整版"
+      },
+      "returnToGame": {
+        "url": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site/play?room=v271-public",
+        "region": "浅层树根",
+        "playingTrackDisplayed": "Blind Spots"
+      },
+      "applicationOriginConsoleErrorsObserved": [],
+      "observationBoundary": "记录浏览器播放器状态、媒体时长、解码播放进度推进和实际 seek 操作；未使用音频监听设备验证主观听感，也未逐首听完全部曲目。"
+    },
+    "publishedProductionDownloadPage": {
+      "status": "observed_on_published_site",
+      "observedAtApprox": "2026-12-03T22:21:00Z",
+      "url": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site/downloads",
+      "currentVersionDisplayed": "2.7.1",
+      "completeZipLinkDisplayed": "/downloads/deep-delvers-source.zip",
+      "frozenV263Displayed": {
+        "fileCount": 579,
+        "sizeLabel": "55.17 MB"
+      },
+      "localRunInstructionsDisplayed": [
+        "npm ci",
+        "npm run setup:local",
+        "npm start"
+      ],
+      "observationBoundary": "已检查公开下载页的版本、链接、历史归档标识和运行说明；这项页面观察不等于最终完整 ZIP 下载字节、SHA-256 或 CRC 验证。"
+    },
+    "productionSourceZipNative4": {
+      "applicationVersion": "2.7.1",
+      "phase": "native-4-public-byte-verification",
+      "checkedAt": "2026-12-03T22:22:05.389239+00:00",
+      "sourceCommit": "56809167b116d9533a81db752d7630f94a92f884",
+      "url": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site/downloads/deep-delvers-source.zip",
+      "httpStatus": 200,
+      "bytes": 250153313,
+      "sha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+      "fileCount": 677,
+      "crcAllEntries": true,
+      "originalC418RecordingsVerified": 30,
+      "elapsedSeconds": 33.96
+    },
+    "productionAudioAndArchiveFiles": {
+      "report": "tests/public-static-v271-native4.json",
+      "audioHeadPassed": 30,
+      "audioHeadContentType": "audio/mpeg",
+      "contentLengthConfirmed": 0,
+      "contentLengthNotSupplied": 30,
+      "scope": "All 30 audio URLs responded to standard curl HEAD. HEAD did not confirm lengths because the server omitted Content-Length; actual browser playback and original-file ZIP checks are separate evidence.",
+      "immutableV263FullGet": {
+        "status": 200,
+        "bytes": 55170258,
+        "fileCount": 579,
+        "sha256": "a38ee6908693d95277e9bea67477f176a4129a1f6e3e00582662224f5fdf10be",
+        "crcAllEntries": true
+      }
+    },
+    "independentNative4PortablePackage": {
+      "archiveSha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+      "archiveBytes": 250153313,
+      "archiveFileCount": 677,
+      "crcPassed": true,
+      "setupLocalPassed": true,
+      "setupLocalSeconds": 31.463,
+      "dependencyLockUnchanged": true,
+      "reusedPreviouslyInstalledDependencies": true,
+      "emptyLocalR2ObjectCount": 0,
+      "uploadTokenProvided": false,
+      "staticPartCountInPublicAndDist": 10,
+      "fullZipGet": {
+        "client": "standard curl",
+        "httpStatus": 200,
+        "bytes": 250153313,
+        "sha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+        "elapsedSeconds": 27.1
+      },
+      "normalLocalSession": {
+        "join": true,
+        "buyMaterials": true,
+        "recycleIdempotency": true,
+        "buyPickWithCredits": true,
+        "craft": true,
+        "mine": true,
+        "refreshPersistence": true
+      },
+      "initialProbe": {
+        "client": "Node fetch",
+        "deadlineSeconds": 120,
+        "result": "timeout",
+        "rootCause": "unconfirmed; no intermediate byte progress was captured",
+        "codeChangedForSuccessfulCurlDownload": false
+      },
+      "reports": [
+        "tests/zip-reproduction-v271-native4.json",
+        "tests/zip-http-smoke-v271-native4.json",
+        "tests/zip-http-diagnostic-v271-native4.json"
+      ],
+      "scope": "Native4 runtime and package tested independently; final packaging adds these evidence files and the curl maintenance CLI without changing gameplay, audio, rendering, or download-stream code."
+    }
+  },
+  "publication": {
+    "status": "deployed_and_formal_gameplay_observed",
+    "note": "Sites native4 正式发布成功；正常新账号完成实际开采、TNT风险确认、自然发现第二区、回收补给、桌面布局及刷新持久化。正式站另已观察音乐室 30/21 筛选、Aria Math 播放推进与 seek、The End 完整时长与播放推进、回到游戏的 Blind Spots，以及公开下载页。native4 完整 ZIP 已实际公开下载，250,153,313 字节、677 文件、完整 SHA-256 与所有 CRC 通过，包内30首原录音逐项 SHA-256 通过。后续仅补充报告与维护 CLI 的最终源码包将单独给出最终校验记录。",
+    "prePublicationPackagingIssue": {
+      "status": "resolved_and_production_deployment_succeeded",
+      "reportedLimitMiB": 256,
+      "rejectedArtifactBytes": 499266298,
+      "reason": "Duplicating the full source ZIP alongside all playable original recordings exceeded the platform deployment input size.",
+      "solution": "Current source ZIP parts use the Site-managed R2 bucket; original music and immutable v2.6.3 remain static. Pruning only duplicate current ZIP parts from dist brought the hosted artifact within the deployment input limit and native4 was published successfully. Portable setup retains all local ZIP parts. Final complete-download verification is recorded separately.",
+      "resolutionDeploymentId": "appgdep_6b11e9bb94a48191b290911915e3c5b0"
+    },
+    "sourceCommit": "56809167b116d9533a81db752d7630f94a92f884",
+    "deploymentId": "appgdep_6b11e9bb94a48191b290911915e3c5b0",
+    "deploymentSucceededAt": "2026-12-03T22:14:55.739695+00:00",
+    "siteUrl": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+    "sourceZipUpload": {
+      "status": "completed-and-public-get-verified",
+      "storage": "Site-managed R2 BUCKET",
+      "parts": 10,
+      "bytes": 250153313,
+      "sha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+      "uploadElapsedSeconds": 122.82,
+      "verificationReport": "tests/public-download-v271-native4.json"
+    }
+  },
+  "limitations": [
+    "没有进行真实24小时等待；服务端时钟边界另由自动化回归验证。",
+    "没有进行生产规模并发压力测试；真实D1请求幂等/争用与共享世界顺序回放分别提供证据。",
+    "外部兑换服务未连接，游戏内200钻石资格不是已经发放现实奖励。"
+  ],
+  "testedProductionUrl": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site/play?room=v271-public"
+}

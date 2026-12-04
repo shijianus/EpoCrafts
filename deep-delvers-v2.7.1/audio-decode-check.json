@@ -1,0 +1,412 @@
+{
+  "total": 80,
+  "passed": 80,
+  "byType": {
+    ".mp3": 53,
+    ".ogg": 24,
+    ".wav": 3
+  },
+  "failures": [],
+  "records": [
+    {
+      "path": "public/assets/minecraft/audio/amethyst-harvest.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/amethyst-resonate.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/attack.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/bogged-ambient.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/breeze-charge.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/calcite-break.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/cave-air.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/chest-open.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/copper-break.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/creeper-fuse.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/debris-break.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/enchant-table.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/explosion.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/item-pickup.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/lava.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/minecart-roll.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/portal-eye.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/portal-open.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/sculk-sensor.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/stone-break.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/torch-place.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/trial-ambient.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/tuff-break.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/minecraft/audio/water.ogg",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/battle-theme-a.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-alpha.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-aria-math.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-ballad-of-the-cats.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-beginning-2.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-biome-fest.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-blind-spots.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-blocks.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-chirp.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-concrete-halls.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-dead-voxel.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-dreiton.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-eleven.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-far.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-flake.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-floating-trees.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-haunt-muskie.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-intro.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-ki.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-kyoto.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-mall.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-mellohi.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-moog-city-2.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-mutation.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-stal.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-strad.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-taswell.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-the-end.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-wait.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-ward.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/c418-beta/c418-beta-warmth.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/cave-theme.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/epic-boss-battle.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/fireplace.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/footstep-01.wav",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/footstep-02.wav",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/footstep-03.wav",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/forgotten-tombs.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/medieval-exploration.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/old-tower-inn.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-ancient.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-basalt.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-crimson.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-deep.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-dripstone.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-dungeon.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-end.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-geode.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-lush.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-mineshaft.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-nether.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-soul.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-stronghold.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-trail.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-trial.mp3",
+      "ok": true,
+      "error": ""
+    },
+    {
+      "path": "public/assets/soundtrack/original-warped.mp3",
+      "ok": true,
+      "error": ""
+    }
+  ]
+}

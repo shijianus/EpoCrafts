@@ -1,0 +1,463 @@
+{
+  "reportType": "interactive_local_production_build_browser_observations",
+  "title": "深矿小队 v2.6.3 生产构建浏览器实测记录",
+  "applicationVersion": "2.6.3",
+  "gameplayVersion": "2.5.2",
+  "worldSchemaVersion": 9,
+  "siteUrl": "https://deep-delvers-echoes-v260.myteam-2246.chatgpt.site",
+  "testedPreviewUrl": "http://127.0.0.1:4173",
+  "testedSourceCommit": null,
+  "environment": {
+    "deployment": "本地生产构建；未发布原站",
+    "server": "Vinext 生产产物，由 Sites 管理的本地 Wrangler 预览提供",
+    "storage": "仅当前工程的本地 D1",
+    "browser": "Chrome CDP",
+    "timezone": "America/Los_Angeles",
+    "physicalMobileDevice": false,
+    "method": "通过实际页面按钮、矿格、站内链接、小地图、传送门和官方嵌入播放器操作；只读DOM用于测量尺寸和读取结果。"
+  },
+  "provenance": {
+    "sourceArchive": "此前交付的完整 v2.6.2 工程",
+    "sourceArchiveSha256": "f5de63bbac7f2a5f09f04d24426804d8368baabddf1dd38563e7d57cb0fee4b4",
+    "sourceCommitNote": "原站源码写入凭据接口返回404，未取得可验证源提交；不编造Git来源。",
+    "fixtures": "先自然入局、挖矿、火把、合成与刷新；后仅本地qa-v263房间补充材料和预设遗迹/传送门。夹具进度和余额不作为自然游玩收益。源码包不含本地数据库、Cookie或测试会话。",
+    "automatedTestRelationship": "浏览器观察与Node自动化分别记录，不把下列手工步骤算入自动化cases。"
+  },
+  "summary": {
+    "result": "本报告所列本地生产构建操作已实际执行；原站发布和线上验收未完成",
+    "sceneryProfilesImplemented": 20,
+    "bundledMusicTracks": 21,
+    "bundledMusicDurationSeconds": 2469.68914,
+    "officialAlbumCatalogueTracks": 54,
+    "officialTracksIntegratedAsRegionBgm": 0,
+    "universalSuccessClaim": false,
+    "independentRoutesObserved": 9
+  },
+  "observations": {
+    "naturalPlay": {
+      "room": "qa-v263",
+      "nickname": "矿境验收矿工",
+      "joinBalance": 36.73,
+      "mine": {
+        "tile": "1,1",
+        "balance": 38.3,
+        "woodPickDurability": [
+          2,
+          1
+        ],
+        "drop": "木棍"
+      },
+      "invalidTorchOnUnminedTile": {
+        "tile": "2,1",
+        "rejected": true,
+        "message": "火把只能放在已经挖空的普通方格。"
+      },
+      "torchPlaced": {
+        "tile": "1,1",
+        "quantity": [
+          4,
+          3
+        ],
+        "risk": "黄色"
+      },
+      "craftTorch": {
+        "quantity": [
+          3,
+          4
+        ]
+      },
+      "reload": {
+        "balance": 38.3,
+        "torchQuantity": 4,
+        "placedTorchRetained": true
+      }
+    },
+    "scenery": {
+      "outsideGridVerified": true,
+      "actualRegionsObserved": [
+        "surface",
+        "trail_ruins",
+        "mineshaft",
+        "trial_chamber",
+        "dungeon",
+        "amethyst_geode",
+        "stronghold",
+        "ancient_city",
+        "lush",
+        "dripstone",
+        "deep",
+        "nether",
+        "crimson",
+        "warped",
+        "soul",
+        "basalt",
+        "end"
+      ],
+      "coverageBoundary": "20类外景由代码与自动化映射检查；本轮逐项浏览器进入上列17种，未把剩余三种当作已截图实测。",
+      "featuresObserved": [
+        "矿井木支架、外延轨道与矿车",
+        "晶洞外层方解石壳和紫晶簇",
+        "繁茂洞穴藤蔓、植被和水池",
+        "深板岩矿层外部断层与碎石",
+        "玄武岩柱与熔岩裂隙",
+        "末地浮岛"
+      ],
+      "sceneryUsesHiddenOutcomes": false,
+      "settledCamera": {
+        "region": "r-21",
+        "camera": [
+          1,
+          1
+        ],
+        "boardSize": 502.48,
+        "boardCenter": [
+          681.5,
+          427
+        ]
+      },
+      "transitionObservation": "实际用小地图访问相邻、远距和不同维度区域，确认服务器区域与停止后的镜头一致。未将工具等待耗时作为渲染帧率或网络延迟基准。"
+    },
+    "layout": {
+      "desktop": {
+        "viewport": [
+          1363,
+          936
+        ],
+        "hotbarClosed": {
+          "cells": 10,
+          "widthRange": [
+            69.59375,
+            69.609375
+          ],
+          "height": 69.609375
+        },
+        "hotbarBagOpen": {
+          "cells": 10,
+          "widthRange": [
+            58.59375,
+            58.609375
+          ],
+          "height": 58.609375
+        },
+        "drawerWidth": 660,
+        "inventory": {
+          "columns": 9,
+          "rows": 3,
+          "internalHotbar": 9
+        }
+      },
+      "mobile390": {
+        "viewport": [
+          390,
+          844
+        ],
+        "method": "同源iframe CSS视口",
+        "externalCells": 10,
+        "cellSize": [
+          33,
+          33
+        ],
+        "documentWidth": 390,
+        "drawer": {
+          "width": 374,
+          "left": 8,
+          "right": 382,
+          "height": 573.90625,
+          "bottom": 836
+        },
+        "inventoryGridWidth": 335,
+        "inventoryColumns": 9,
+        "internalCellWidth": 34.55,
+        "externalHotbarHiddenWhileDrawerOpen": true
+      },
+      "mobile320": {
+        "viewport": [
+          320,
+          844
+        ],
+        "method": "同源iframe CSS视口",
+        "externalCells": 10,
+        "cellSize": [
+          26,
+          26
+        ],
+        "documentWidth": 320
+      },
+      "tablet960": {
+        "viewport": [
+          960,
+          844
+        ],
+        "method": "同源iframe CSS视口",
+        "drawerWidth": 660,
+        "externalCellSizeWhenBagOpen": [
+          71.4,
+          71.4
+        ],
+        "documentWidth": 960
+      },
+      "defectsFoundAndFixed": [
+        "外部E箱子此前使用独立48/35/30px窄列；改为10等宽方形列。",
+        "打开背包时高优先级height:46px仍覆盖正方形，实测58.59×46；移除旧高度后复测58.59×58.61。",
+        "共享珍珠通知与手机音频浮条重叠；通知移到浮条下方，实测通知y180，音频浮条底部y163.30。",
+        "桌面背包打开后音频浮条覆盖快捷栏前两格；封包前单独修复并复测，结果见finalHudCheck。"
+      ],
+      "finalHudCheck": {
+        "productionRebuilt": true,
+        "desktopBagOpenDockVisible": false,
+        "desktopBagOpenTenSlotsUncovered": true,
+        "desktopBagCloseRestoresDock": true,
+        "tablet960": {
+          "dockRect": {
+            "x": 706,
+            "y": 112,
+            "width": 242,
+            "height": 51.296875,
+            "bottom": 163.296875
+          },
+          "hotbarRect": {
+            "x": 100,
+            "y": 682.40625,
+            "width": 760,
+            "height": 145.59375,
+            "bottom": 828
+          },
+          "overlap": false,
+          "drawerWidth": 660,
+          "bagOpenDockVisible": false,
+          "documentWidth": 960
+        },
+        "implementation": "1360px及以下使用紧凑上方播放器；781px及以上打开背包时隐藏浮条和已展开混音面板，播放状态不变。"
+      }
+    },
+    "ownPearl": {
+      "localFixturePreparedOneCell": true,
+      "actualMineButtonClicked": true,
+      "sourceRegion": "r-21",
+      "sourceTileZeroBased": [
+        1,
+        0
+      ],
+      "targetRegion": "r-73",
+      "targetCoordinates": [
+        1,
+        4
+      ],
+      "observedPhases": [
+        "emerge",
+        "flight",
+        "reveal"
+      ],
+      "sourceMatchedMinedTile": true,
+      "targetInitiallyHidden": true,
+      "targetEventuallyVisible": true,
+      "targetRetainedAfterAnimation": true,
+      "noticesAndProjectilesCleaned": true,
+      "regionalMusicAfterwards": "铁轨尽头的灯"
+    },
+    "remotePearl": {
+      "method": "另一独立HttpOnly会话通过正式handleGameRequest与本地D1挖掘；实际Chrome玩家通过正常2.5秒轮询观察，不向浏览器注入状态。",
+      "actorName": "远端验收矿工",
+      "actorIsDifferentFromBrowserPlayer": true,
+      "sourceRegion": "r-1",
+      "sourceTileZeroBased": [
+        1,
+        0
+      ],
+      "targetRegion": "r-91",
+      "targetCoordinates": [
+        0,
+        1
+      ],
+      "targetName": "中层 · 岩石矿带",
+      "observerRegion": "r-28",
+      "observerViewport": [
+        390,
+        844
+      ],
+      "observedPhases": [
+        "flight",
+        "reveal"
+      ],
+      "flightMessage": "珍珠正在开辟矿脉 · 远端验收矿工 · 抛出末影珍珠",
+      "arrivalMessage": "新区域已显现 · 远端验收矿工 · 中层 · 岩石矿带",
+      "noticeRect": {
+        "x": 93,
+        "y": 180,
+        "width": 285,
+        "height": 74.078
+      },
+      "observerStayedInOwnRegion": true,
+      "targetOpacityAfterReveal": 1,
+      "noticeCleaned": true,
+      "reloadRetainedTarget": true,
+      "reloadReplayedOldEvent": false,
+      "boundary": "独立HTTP身份到实际浏览器的共享功能验证；不是两台物理设备或生产压力测试。"
+    },
+    "combatAndDimensions": {
+      "zombie": {
+        "attacks": 2,
+        "hpBarAfterFirstPercent": 37.931,
+        "killed": true,
+        "combatTrack": "危险正在靠近",
+        "restoredTrack": "深处的回响"
+      },
+      "breeze": {
+        "region": "r-22",
+        "initialHp": 104,
+        "attacks": 4,
+        "observedHpBarPercent": [
+          100,
+          70.1923,
+          39.4231,
+          5.76923
+        ],
+        "killed": true,
+        "combatTrack": "危险正在靠近",
+        "restoredTrack": "铜墙回廊"
+      },
+      "dragon": {
+        "enteredEndThroughPortal": true,
+        "scenery": "end",
+        "beforeAttackMusic": "end",
+        "hp": [
+          500,
+          467
+        ],
+        "afterActualAttackMusic": "boss",
+        "returnedToStronghold": true,
+        "fullKill": false
+      },
+      "nether": {
+        "enteredThroughPortal": true,
+        "biomesVisited": [
+          "nether",
+          "crimson",
+          "warped",
+          "soul",
+          "basalt"
+        ],
+        "musicMatchedEachBiome": true,
+        "returnedThroughEntrance": true
+      },
+      "nonCombatHazardBoundary": "本轮保留并运行普通陷阱/TNT/爆炸不切曲的自动化回归。v2.6.2浏览器曾实际触发TNT；该旧观察不冒充v2.6.3新操作。"
+    },
+    "officialMusic": {
+      "source": "C418官方Bandcamp可见嵌入播放器",
+      "alpha": {
+        "albumId": "1349219244",
+        "catalogueTracks": 24,
+        "actualSelectedTrack": "Minecraft",
+        "duration": "04:14",
+        "observedPlayingProgress": "02:24",
+        "nativePlayingClass": true,
+        "localMusicState": "已暂停，随时继续"
+      },
+      "switchingAlbumUnloadedPreviousIframe": true,
+      "beta": {
+        "albumId": "551760206",
+        "visibleTrackRows": 30,
+        "actualTrack": "Ki",
+        "progress": [
+          "00:00",
+          "00:03"
+        ],
+        "nativePlayingClass": true,
+        "localMusicState": "已暂停，随时继续"
+      },
+      "maxObservedOfficialIframes": 1,
+      "localPlayRemovedOfficialIframe": true,
+      "leavingMusicPageOfficialIframeCount": 0,
+      "gameMusicResumedAfterNavigation": true,
+      "scope": "实际播放和互斥已验证；未逐首试听54首，未把官方播放器作为自动区域BGM或可控交叉淡化音源。21首内置音乐仍承担固定区域与真实战斗配乐。"
+    },
+    "consoleWindow": {
+      "retrieved": 150,
+      "levels": [
+        "error",
+        "warn"
+      ],
+      "earliest": "2026-12-03T02:00:51.044Z",
+      "latest": "2026-12-03T02:20:39.348Z",
+      "applicationErrorsObserved": 0,
+      "excluded": "实际取得的150条均来自chrome-extension浏览器扩展的metadata发送错误。",
+      "scope": "仅限此标签页、实际取得的150条记录与所列时间窗，不表示全设备或全历史无错误。"
+    },
+    "completeSourceDownload": {
+      "finalArchiveRecord": "最终封包后再从生产预览下载完整ZIP并核对SHA/CRC；结果写入独立交付文件deep-delvers-v2.6.3-verification.json，避免把归档自身SHA写回归档导致自引用。",
+      "historicalV262DownloadIsNotCurrentEvidence": true
+    },
+    "settlement": {
+      "actualConfirmClicked": true,
+      "balance": 8949.88,
+      "reason": "主动提前退出",
+      "reloadRetainedArchive": true,
+      "archiveNickname": "矿境验收矿工",
+      "oneSettledMinerObserved": true,
+      "inventoryCleared": true,
+      "naturalProgress": false,
+      "note": "余额包含明示本地QA准备，不能作为自然游玩收益。"
+    },
+    "navigation": {
+      "routes": [
+        "/",
+        "/play",
+        "/structures",
+        "/atlas",
+        "/music",
+        "/guide",
+        "/rules",
+        "/versions",
+        "/downloads"
+      ],
+      "siteLinksActuallyClicked": true,
+      "visibleContentVerified": true,
+      "independentRoutesObserved": 9
+    }
+  },
+  "deployment": {
+    "published": false,
+    "originalSiteVersionAtInspection": "2.6.1",
+    "originalSiteId": "appgprj_6b0d6f5e6c50819192c63dff3240f312",
+    "sourceWriteCredential": "404: Sites could not find the requested resource. Check its ID.",
+    "currentUserRoleAtInspection": null,
+    "blocker": "当前连接无法取得原项目的源码写入/发布路径；不能仅凭404区分账号权限与项目关联异常。",
+    "productionDataModified": false,
+    "replacementSiteCreated": false,
+    "remainingStep": "恢复原Site所属账号/工作区的编辑或管理关联，再发布同一项目并完成实际线上烟雾验证。"
+  },
+  "limitations": [
+    "原站没有更新，不能称为已完成线上公测发布。",
+    "游戏内区域BGM尚未主要替换为MC原版录音；官方聆听区与自动场景配乐是不同功能。",
+    "窄屏是Chrome同源iframe的CSS视口，不是物理手机或所有浏览器认证。",
+    "只在本地QA补充物资后访问高级区域；未从零手动走完整场高级进度或完整击杀末影龙。",
+    "未主观听完全部约41分钟内置音乐、54首官方目录曲目，也未测量专业音频输出波形。",
+    "未做真人多人生产压力、连续24小时实际运行及长期运营验证；对应规则边界使用可注入时钟与真实SQLite/HTTP测试。",
+    "异步页面和服务器动作需等待状态确认；本报告不承诺所有网络下固定延迟或每帧性能。"
+  ],
+  "observationWindow": {
+    "date": "2026-12-02",
+    "lastRecordedAt": "2026-12-03T02:21:07.453972+00:00",
+    "localLastRecordedAt": "2026-12-02T18:21:07.453972-08:00",
+    "precision": "按实际观察记录；不补造早期操作的精确秒数。"
+  },
+  "testedApplicationFingerprint": {
+    "algorithm": "SHA-256 over sorted relative path + NUL + file SHA-256 bytes",
+    "sha256": "95775eadcf50f52242efcc43f0b673f16f44fae25107d616020dbe5e207b5ade",
+    "fileCount": 535,
+    "directories": [
+      "app",
+      "components",
+      "game",
+      "db",
+      "drizzle",
+      "lib",
+      "hooks",
+      "vendor",
+      "worker",
+      "public/assets",
+      "scripts"
+    ],
+    "scope": "本地浏览器实际运行的最终应用/素材/配置及运行脚本；排除验收报告与文档，最终ZIP另以外部交付验收文件核对。"
+  }
+}

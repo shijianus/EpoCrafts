@@ -1,0 +1,207 @@
+/* Real item slots share server inventory; muted empty references are easy to rebind. */
+.configurable-hotbar.mc-hotbar{width:min(760px,calc(100% - 32px));padding:10px 12px 7px!important;bottom:16px!important;z-index:27!important;background:linear-gradient(#20251fe8,#141912f5)!important;border:2px solid #7b8063!important;box-shadow:0 0 0 3px #0b100c,0 10px 36px #000b!important}
+.physical-slots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.physical-slot{position:relative;min-width:0!important;height:58px;padding:8px 4px!important;display:flex;justify-content:center;align-items:center;background:#4b4c40!important;border:2px solid!important;border-color:#252a20 #808573 #808573 #252a20!important;border-radius:0!important;box-shadow:inset 2px 2px #11150e80!important;cursor:pointer}
+.physical-slot.selected{background:#69744d!important;border:2px solid #e5e6be!important;outline:2px solid #c4df8d;outline-offset:1px;z-index:2}
+.physical-slot:hover{filter:brightness(1.18)}.physical-slot:focus-visible,.backpack-cell:focus-visible{outline:3px solid #f1d590;outline-offset:2px}
+.physical-slot>.sprite{filter:drop-shadow(2px 3px #1119)}.physical-slot.depleted>.sprite{opacity:.27;filter:grayscale(.65)}
+.physical-slot kbd{position:absolute;top:2px;left:4px;background:none!important;box-shadow:none!important;padding:0;font:11px ui-monospace,monospace;color:#e3e4cf;opacity:.85}
+.physical-slot>b{position:absolute;right:3px;bottom:2px;font:700 14px ui-monospace,monospace;text-shadow:1px 2px #111;color:#fffce4}
+.empty-slot-mark{width:6px;height:6px;background:#8b907a48}.physical-slot.bag-slot{margin-left:0;background:#343d2b!important}
+.held-item-label{display:flex;align-items:center;gap:10px;margin:0 0 8px;min-height:21px;color:#e6e6cf;font-size:14px;white-space:nowrap}
+.held-item-label>b{color:#dcebaf;flex-shrink:0;font-weight:600}.held-item-label>span{overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#b7bcaa}.held-item-label>button{margin-left:auto;padding:2px 7px;font-size:12px;white-space:nowrap;background:#435439;color:#dce9bd}
+.hotbar-footnote{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#a6b095;padding-top:7px;white-space:nowrap;overflow:hidden}.hotbar-footnote>span{overflow:hidden;text-overflow:ellipsis}
+.slot-durability{position:absolute;height:3px;left:5px;right:5px;bottom:1px;background:#171b14}.slot-durability>em{display:block;height:100%;background:#a6cd65}
+.expedition-v23 .world-viewport{bottom:143px}.expedition-v23 .drawer-is-open .configurable-hotbar{width:min(670px,calc(100% - 412px))}
+.expedition-v23 .portal-panel{z-index:18;background:#172018ee;border:1px solid #646d50;overflow:auto;padding:10px 12px}.portal-panel .section-heading{margin-bottom:6px}.portal-panel .portal-row{padding:8px 0;font-size:13px}.portal-panel .portal-row small{font-size:11px}.portal-panel .portal-row button{font-size:13px;padding:6px 10px}.portal-panel .portal-row b{font-size:13px}
+.expedition-v23 .return-world{z-index:19;font-size:13px;background:#342d45e8;border:1px solid #9783b1;color:#e4d6f1;padding:8px 12px}
+.backpack-summary{display:flex;align-items:center;gap:12px;margin:0 0 14px}.backpack-summary>div{display:flex;flex-direction:column;gap:5px}.backpack-summary b{font-size:16px}.backpack-summary span{font-size:12px;color:#aab79e}.backpack-summary .equipped-shield{margin-left:auto;display:flex;align-items:center;gap:4px;color:#e3e7cd}
+.bag-filter{display:flex;gap:6px;margin-bottom:12px}.bag-filter button{font-size:13px;padding:7px 9px;background:#1d291f;color:#c4ceba;border:1px solid #5a684d}.bag-filter button.selected{border-color:#bad083;background:#465639;color:#eaf0ce}
+.backpack-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.backpack-cell{position:relative;min-width:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:72px;background:#3c4435!important;box-shadow:inset 2px 2px #1b2218,inset -2px -2px #68725d;border:1px solid #131a12!important;border-radius:0!important;padding:6px 3px 7px!important;cursor:grab}.backpack-cell.selected{outline:2px solid #d4e4a9;outline-offset:-2px;background:#50623d!important}.backpack-cell>span:last-of-type{font-size:10px;line-height:1.2;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;color:#d0d6bf}.backpack-cell>b{position:absolute;right:4px;top:4px;font:700 12px ui-monospace,monospace;text-shadow:1px 2px #000;color:#f0f2dd}.empty-bag-cell{min-height:50px;background:#252d20!important;cursor:default}.equipped-dot{position:absolute;width:6px;height:6px;left:5px;top:5px;background:#d9f3a7;box-shadow:0 0 6px #b9e480}
+.backpack-item-details{margin-top:14px;background:#111d13;padding:12px;border:1px solid #687555}.backpack-item-details>div:first-child{display:flex;gap:8px;align-items:center}.backpack-item-details>div:first-child>b{font-size:15px}.backpack-item-details>div:first-child>span{margin-left:auto;font-size:13px;color:#b8c0a8}.backpack-item-details p,.bag-empty-guide{font-size:13px;line-height:1.7;color:#b6c2a5;margin:10px 0}
+.bag-item-actions{display:flex;gap:5px;flex-wrap:wrap}.bag-item-actions button{font-size:12px;padding:7px 9px}.bag-item-actions .primary{background:#5c7440;color:#f1f5da}.assign-label{display:block;font-size:12px;color:#b5c49d;margin:12px 0 7px}.assign-slot-buttons{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.assign-slot-buttons>button{padding:7px 0;font:13px ui-monospace,monospace;background:#2b3826;position:relative;color:#d5dfc1;border:1px solid #627451}.assign-slot-buttons svg{position:absolute;bottom:1px;right:0;color:#d2f49c}
+.backpack-layout-actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}.backpack-layout-actions button{font-size:12px;color:#bcc7ac;background:none;border:1px solid #4b5d3e;padding:6px 8px}.bag-storage-note{font-size:12px;line-height:1.7;color:#8e9f82;margin:10px 0}.bag-shield-button{display:flex;align-items:center;gap:10px;width:100%;font-size:13px;padding:10px;background:#2d3a25;border:1px solid #788565;color:#dbe8bf}
+.cart-controls{background:#1c2518;border:1px solid #8b9069;padding:14px;font-size:14px}.cart-controls header{display:flex;align-items:center;gap:10px}.cart-controls header>div{display:flex;flex-direction:column;gap:4px}.cart-controls header span{font-size:12px;color:#bdc7a8}.cart-controls header>button{margin-left:auto;background:none;padding:5px}.cart-controls p{font-size:12px;line-height:1.7;color:#aabb96;margin:10px 0}.cart-motion{display:flex;gap:7px;margin-top:10px}.cart-motion button{flex:1;min-width:0;font-size:13px;padding:9px 7px;border:1px solid #71825a;background:#394b2e;color:#e8efd7}.cart-controls button:disabled{opacity:.4;cursor:not-allowed}.cart-directions{display:flex;gap:6px;align-items:center;margin:10px 0}.cart-directions>span{font-size:12px;margin-right:auto;color:#bcc9a7}.cart-directions button{padding:7px 9px;background:#293720;border:1px solid #536548;font-size:13px}.cart-cargo{display:flex;gap:8px;flex-wrap:wrap;padding:12px 8px;background:#10170e;min-height:50px;margin:12px 0;color:#b8c79f}.cart-cargo>span{display:flex;gap:6px;align-items:center;font-size:12px}.cargo-form{display:grid;grid-template-columns:minmax(0,1fr) 65px;gap:10px}.cargo-form label{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13px;color:#c4cdb4}.cargo-form select,.cargo-form input{width:100%;padding:8px 7px;border:1px solid #637151;background:#0e170c;color:#d7e1c4;font-size:13px}.recover-cart{width:100%;font-size:12px;background:none;color:#c5d0ac;border:1px solid #526345;padding:7px}
+.mine-tile .tile-item-cue{position:absolute;right:1px;bottom:1px;font-size:8px;padding:1px 3px;background:#0b140ada;color:#d7e6b6;pointer-events:none;z-index:15}.mine-tile[data-interactive='true']{cursor:pointer!important}.sound-volume{width:100%;accent-color:#bfd88f}
+@media(max-width:1100px){.expedition-v23 .drawer-is-open .configurable-hotbar{width:calc(100% - 372px)}.drawer-is-open .physical-slots{grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}.drawer-is-open .physical-slot{height:47px;padding:4px 1px!important}.drawer-is-open .physical-slot>.sprite{width:27px!important;height:27px!important}.drawer-is-open .hotbar-footnote>span:last-child{display:none}}
+@media(max-width:760px){.configurable-hotbar.mc-hotbar{width:calc(100% - 24px)!important;bottom:13px!important;padding:8px 7px 5px!important}.physical-slots{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}.physical-slot{height:48px;padding:5px 1px!important}.physical-slot>.sprite{width:28px!important;height:28px!important}.physical-slot kbd{font-size:9px}.physical-slot>b{font-size:11px}.hotbar-footnote{font-size:10px}.hotbar-footnote>span:last-child{display:none}.held-item-label{gap:7px;font-size:13px}.held-item-label>span{font-size:11px}.expedition-v23 .drawer-is-open .configurable-hotbar{display:none!important}.expedition-v23 .mc-inventory-drawer{z-index:45!important}.expedition-v23 .world-viewport{bottom:132px}.expedition-v23 .return-world{font-size:12px}}
+@media(max-width:420px){.physical-slot{height:42px}.physical-slot>.sprite{width:23px!important;height:23px!important}.physical-slots{gap:2px;grid-template-columns:repeat(10,minmax(0,1fr))}.physical-slot kbd{top:0;left:2px}.physical-slot>b{bottom:1px;right:1px}}
+@media(prefers-reduced-motion:reduce){.physical-slot,.backpack-cell{transition:none!important}}
+
+.expedition-v23 .drawer-is-open .mine-column>.configurable-hotbar{width:min(760px,calc(100% - 24px))!important}
+.expedition-v23 .mine-column>.configurable-hotbar{width:min(760px,calc(100% - 32px))}
+
+.bag-search{display:flex;align-items:center;gap:8px;margin:3px 0 10px;padding:7px 10px;background:#101b11;border:1px solid #566a47;color:#a7bd8e}.bag-search input{width:100%;min-width:0;background:transparent!important;border:0!important;padding:3px!important;outline:none;color:#e0ebd0;font-size:13px}.bag-filter{flex-wrap:wrap}.bag-filter button{flex:1;padding-inline:5px}
+.sound-mixer{display:grid;gap:12px;padding:15px 0}.sound-mixer label{display:grid;grid-template-columns:70px minmax(90px,1fr) 42px;align-items:center;gap:12px;color:#bdcbb1;font-size:13px}.sound-mixer input{width:100%;accent-color:#b6d17d}.sound-mixer output{text-align:right;font:12px ui-monospace,monospace}
+
+/* v2.6.2: a full nine-column inventory, with one shared nine-slot hotbar. */
+.expedition-v23{--inventory-width:660px}
+.expedition-v23 .mc-inventory-drawer{
+ width:var(--inventory-width);max-width:calc(100vw - 32px);right:16px;top:16px;bottom:16px;
+ height:auto;max-height:none;padding:12px;gap:0;display:flex;flex-direction:column;
+ background:#b9b9b9;border:3px solid #171717;backdrop-filter:none;
+ box-shadow:inset 3px 3px #f1f1f1,inset -3px -3px #646464,-12px 12px 45px #0009;
+ animation:inventory-open .18s ease-out;
+}
+.expedition-v23 .mc-inventory-drawer .panel.inventory-panel{height:auto;flex:1;min-height:0;max-height:none;background:transparent;border:0;box-shadow:none}
+.expedition-v23 .mc-inventory-drawer .mc-drawer-heading{min-height:36px;height:36px;padding:0 0 8px;font-size:16px;color:#222;text-shadow:none}
+.expedition-v23 .mc-inventory-drawer .mc-drawer-heading>button{width:36px;height:32px;color:#242424;background:#d2d2d2;border:2px solid!important;border-color:#f7f7f7 #656565 #656565 #f7f7f7!important}
+.expedition-v23 .mc-inventory-drawer .inventory-header{padding:7px 2px 10px}
+.expedition-v23 .mc-inventory-drawer .miner-ident b{font-size:15px;color:#252525;max-width:400px}
+.expedition-v23 .mc-inventory-drawer .miner-ident small{font-size:12px;color:#434343}
+.expedition-v23 .mc-inventory-drawer .miner-icon{background:#8e8e8e;border-color:#6c6c6c}
+.expedition-v23 .mc-inventory-drawer .level-badge{background:#697c42;border:1px solid #3f512b;color:#fff;font-size:12px}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs{gap:6px;padding:0 0 5px;margin:0;border:0}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs>button{height:42px;font-size:14px;color:#282828;background:#cbcbcb;border:2px solid;border-color:#f0f0f0 #6e6e6e #6e6e6e #f0f0f0;box-shadow:inset -1px -1px #8b8b8b}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs>button.active{background:#6c7759;color:#fff;border-color:#bbcba4 #3b452e #3b452e #bbcba4}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs>button.active:after{display:none}
+.expedition-v23 .mc-inventory-drawer .inventory-body{padding:12px 8px 12px 2px;overflow-x:hidden;overflow-y:auto;scrollbar-gutter:stable;scrollbar-color:#757575 #a3a3a3;flex:1;min-height:0;max-height:none}
+.expedition-v23 .mc-inventory-drawer .inventory-body:not(:has(.physical-backpack)){background:#202b1e;padding:14px;border:2px solid;border-color:#666 #e4e4e4 #e4e4e4 #666;color:#e4edd4}
+.expedition-v23 .mc-inventory-drawer .enchant-tab{margin-top:6px;padding:10px;font-size:14px;background:#70736a;border:2px solid;border-color:#e0e2d8 #484b42 #484b42 #e0e2d8;color:#fff}
+.physical-backpack,.mechanics-practice .physical-backpack{color:#242424;background:#b9b9b9;min-width:0}
+.mechanics-practice .physical-backpack{padding:16px;border:3px solid #222;box-shadow:inset 2px 2px #f4f4f4,inset -2px -2px #666}
+.physical-backpack .backpack-summary{gap:10px;margin-bottom:12px}
+.physical-backpack .backpack-summary>div{gap:4px;min-width:0}
+.physical-backpack .backpack-summary b{font-size:17px;color:#252525}
+.physical-backpack .backpack-summary span{font-size:13px;color:#414141;line-height:1.4}
+.physical-backpack .backpack-summary .equipped-shield{font-size:16px;color:#262626}
+.physical-backpack .bag-search{margin:0 0 9px;padding:5px 10px;background:#929292;border:2px solid;border-color:#616161 #ebebeb #ebebeb #616161;color:#292929}
+.physical-backpack .bag-search input{font-size:14px;line-height:24px;color:#191919}
+.physical-backpack .bag-search input::placeholder{color:#414141;opacity:1}
+.physical-backpack .bag-search:focus-within{outline:2px solid #4d6443;outline-offset:1px}
+.physical-backpack .bag-search button{display:grid;place-items:center;width:30px;height:30px;padding:0;flex-shrink:0;background:transparent;color:#262626}
+.physical-backpack .bag-filter{gap:5px;margin-bottom:12px;flex-wrap:nowrap}
+.physical-backpack .bag-filter button{font-size:14px;min-height:36px;padding:6px 4px;color:#333;background:#cacaca;border:2px solid;border-color:#ececec #6e6e6e #6e6e6e #ececec}
+.physical-backpack .bag-filter button.selected{background:#767f63;color:#fff;border-color:#515b3f #d2d8c6 #d2d8c6 #515b3f}
+.bag-grid-heading{display:flex;align-items:center;gap:10px;min-height:28px;margin-bottom:6px;color:#292929}
+.bag-grid-heading>b{font-size:14px;font-weight:600;flex-shrink:0}
+.bag-grid-heading>span{font-size:12px;color:#484848;line-height:1.4}
+.bag-pagination{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px;white-space:nowrap}
+.bag-pagination button{min-height:30px;padding:4px 7px;background:#d0d0d0;border:1px solid #747474;color:#282828;font-size:12px}
+.physical-backpack .backpack-slots,.mechanics-practice .physical-backpack .backpack-slots{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.physical-backpack .backpack-cell{aspect-ratio:1;min-height:0;height:auto;min-width:0;padding:5px!important;gap:0;background:#8b8b8b!important;border:2px solid!important;border-color:#424242 #eeeeee #eeeeee #424242!important;box-shadow:inset 1px 1px #646464;overflow:hidden;touch-action:manipulation}
+.physical-backpack .backpack-cell>.sprite{width:72%!important;height:auto!important;aspect-ratio:1;max-width:44px;max-height:44px;filter:drop-shadow(2px 2px #3c3c3c66);flex-shrink:0}
+.physical-backpack .backpack-cell>b{top:auto;bottom:3px;right:4px;font:700 15px ui-monospace,monospace;line-height:1;color:#fff;text-shadow:2px 2px #292929;z-index:2}
+.physical-backpack .backpack-cell>.inventory-slot-name{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.physical-backpack .backpack-cell.selected{background:#b8bcae!important;outline:2px solid #fdfdd7;outline-offset:-3px;box-shadow:inset 0 0 0 2px #5e6b43}
+.physical-backpack .backpack-cell:hover{background:#b1b1b1!important}
+.physical-backpack .backpack-cell.empty-bag-cell{background:#8b8b8b!important;cursor:default}
+.physical-backpack .backpack-cell:focus-visible,.physical-backpack .physical-slot:focus-visible{outline:3px solid #334b2d;outline-offset:1px;z-index:3}
+.physical-backpack .equipped-dot{top:5px;left:5px;background:#b3ee6e;box-shadow:0 0 0 1px #3c5027;width:6px;height:6px}
+.physical-backpack .slot-durability{height:3px;left:4px;right:4px;bottom:1px;background:#303030;z-index:3}
+.physical-backpack .slot-durability>em{background:#8fe145}
+.bag-hotbar-heading{margin-top:13px}
+.backpack-hotbar{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
+.physical-backpack .backpack-hotbar>.physical-slot{aspect-ratio:1;height:auto;min-height:0;padding:5px!important;border:2px solid!important;border-color:#424242 #eee #eee #424242!important;background:#8b8b8b!important;box-shadow:inset 1px 1px #646464!important;outline:none;overflow:visible;touch-action:manipulation}
+.physical-backpack .backpack-hotbar>.physical-slot.selected{background:#aeb4a1!important;border-color:#f7f7de!important;box-shadow:0 0 0 2px #5b6547,inset 0 0 0 1px #5b6547!important}
+.physical-backpack .backpack-hotbar>.physical-slot>.sprite{width:72%!important;height:auto!important;aspect-ratio:1;max-width:42px;max-height:42px}
+.physical-backpack .backpack-hotbar>.physical-slot kbd{font-size:11px;top:2px;left:3px;color:#fff;opacity:1;text-shadow:1px 1px #444}
+.physical-backpack .backpack-hotbar>.physical-slot>b{font-size:15px;bottom:3px;right:4px;line-height:1;color:#fff;text-shadow:2px 2px #292929}
+.physical-backpack .backpack-item-details{padding:12px;margin-top:14px;background:#d1d1d1;border:2px solid;border-color:#7e7e7e #f2f2f2 #f2f2f2 #7e7e7e;color:#242424}
+.physical-backpack .backpack-item-details>div:first-child{gap:9px;min-width:0}
+.physical-backpack .backpack-item-details>div:first-child>b{font-size:16px;min-width:0}
+.physical-backpack .backpack-item-details>div:first-child>span{font-size:14px;color:#414141;white-space:nowrap}
+.physical-backpack .backpack-item-details p,.physical-backpack .bag-empty-guide{font-size:14px;color:#3c3c3c;line-height:1.65;margin:10px 0}
+.physical-backpack .bag-item-actions{gap:7px}
+.physical-backpack .bag-item-actions button{font-size:14px;padding:8px 12px;min-height:38px;color:#2c2c2c;background:#bbb;border:2px solid;border-color:#f5f5f5 #707070 #707070 #f5f5f5}
+.physical-backpack .bag-item-actions .primary{background:#687c49;color:#fff;border-color:#a8bc8c #3e4b2c #3e4b2c #a8bc8c}
+.physical-backpack .assign-label{color:#3d3d3d;font-size:13px;margin:12px 0 7px}
+.physical-backpack .assign-slot-buttons{gap:4px}
+.physical-backpack .assign-slot-buttons>button{position:relative;min-height:36px;padding:7px 0;font-size:15px;background:#aaa;color:#262626;border:2px solid;border-color:#ededed #737373 #737373 #ededed}
+.physical-backpack .assign-slot-buttons>button[aria-pressed='true']{background:#788a59;color:#fff}
+.physical-backpack .assign-slot-buttons>button svg{position:absolute;right:2px;bottom:2px}
+.physical-backpack .backpack-layout-actions{gap:9px;flex-wrap:wrap}
+.physical-backpack .backpack-layout-actions button{font-size:13px;padding:8px 10px;min-height:36px;color:#333;border:1px solid #787878;background:#c8c8c8}
+.physical-backpack .bag-storage-note{color:#4b4b4b;font-size:12px;line-height:1.6;margin:10px 0 0}
+.physical-backpack .bag-shield-button{font-size:14px;min-height:42px;margin-top:12px;color:#2b3521;background:#a4b58a;border:2px solid;border-color:#d9e3ca #5d6c47 #5d6c47 #d9e3ca}
+.physical-backpack button:disabled{opacity:.45;cursor:not-allowed}
+.physical-backpack button:focus-visible{outline:2px solid #34572e;outline-offset:2px}
+@keyframes inventory-open{from{opacity:0;translate:10px 0}to{opacity:1;translate:0 0}}
+@media(min-width:1180px){
+ .expedition-v23 .drawer-is-open .mine-column{right:calc(var(--inventory-width) + 32px);width:auto;transition:none}
+ .expedition-v23 .drawer-is-open .mc-world-strip,.expedition-v23 .drawer-is-open .end-eye-progress{right:calc(var(--inventory-width) + 45px)}
+ .expedition-v23 .drawer-is-open .configurable-hotbar .physical-slots{gap:3px;grid-template-columns:repeat(10,minmax(0,1fr))}
+ .expedition-v23 .drawer-is-open .configurable-hotbar .physical-slot{aspect-ratio:1;height:auto;min-height:0;padding:5px 1px!important}
+ .expedition-v23 .drawer-is-open .configurable-hotbar .physical-slot>.sprite{width:68%!important;height:auto!important;aspect-ratio:1}
+ .expedition-v23 .drawer-is-open .configurable-hotbar .hotbar-footnote>span:last-child{display:none}
+}
+@media(min-width:781px) and (max-width:1179px){
+ .expedition-v23 .drawer-is-open .mine-column{inset:0;width:100%;transition:none}
+ .expedition-v23 .drawer-is-open .mc-world-strip,.expedition-v23 .drawer-is-open .end-eye-progress{right:24px}
+ .expedition-v23 .mc-inventory-drawer{top:12px;bottom:12px}
+}
+@media(max-width:780px){
+ .expedition-v23 .drawer-is-open .mc-inventory-drawer{top:auto;bottom:8px;right:8px;width:calc(100% - 16px);max-width:none;height:min(68dvh,680px);padding:10px;z-index:45}
+ .expedition-v23 .drawer-is-open .mine-column{inset:0;width:100%;transition:none}
+ .expedition-v23 .drawer-is-open .world-viewport{bottom:calc(min(68dvh,680px) + 22px)}
+ .expedition-v23 .drawer-is-open .mc-world-strip{right:13px}
+ .expedition-v23 .mc-inventory-drawer .inventory-body{padding:10px 3px 10px 0;scrollbar-gutter:auto}
+ .expedition-v23 .mc-inventory-drawer .mc-drawer-heading{min-height:40px;height:40px;font-size:16px}
+ .expedition-v23 .mc-inventory-drawer .mc-drawer-heading>button{width:40px;height:36px}
+ .expedition-v23 .mc-inventory-drawer .inventory-header{padding:3px 1px 9px}
+ .expedition-v23 .mc-inventory-drawer .inventory-tabs>button{height:42px;font-size:14px}
+ .physical-backpack .backpack-cell>.sprite,.physical-backpack .backpack-hotbar>.physical-slot>.sprite{width:75%!important;max-width:40px;max-height:40px}
+ .physical-backpack .backpack-cell>b,.physical-backpack .backpack-hotbar>.physical-slot>b{font-size:13px;bottom:2px;right:2px}
+ .physical-backpack .bag-item-actions button,.physical-backpack .backpack-layout-actions button{min-height:42px}
+ .physical-backpack .bag-filter button{min-height:40px}
+ .physical-backpack .bag-search input{font-size:16px;line-height:26px}
+ .bag-pagination button{min-height:36px}
+}
+@media(max-width:480px){
+ .physical-backpack .backpack-slots,.mechanics-practice .physical-backpack .backpack-slots,.backpack-hotbar{gap:3px}
+ .physical-backpack .backpack-cell,.physical-backpack .backpack-hotbar>.physical-slot{padding:3px!important}
+ .physical-backpack .backpack-hotbar>.physical-slot kbd{font-size:9px;top:0;left:1px}
+ .physical-backpack .backpack-cell>b,.physical-backpack .backpack-hotbar>.physical-slot>b{font-size:11px;bottom:2px;right:2px}
+ .physical-backpack .backpack-summary span{font-size:12px}
+ .physical-backpack .backpack-summary b{font-size:16px}
+ .physical-backpack .bag-filter{gap:3px}
+ .physical-backpack .bag-filter button{font-size:13px;padding:5px 2px}
+ .physical-backpack .assign-slot-buttons{gap:3px}
+ .physical-backpack .assign-slot-buttons>button{min-height:36px;font-size:14px}
+ .bag-grid-heading{gap:6px;flex-wrap:wrap}
+ .bag-grid-heading>span{font-size:12px}
+ .bag-pagination{gap:5px}
+ .bag-pagination button{padding:4px 5px}
+ .physical-backpack .backpack-item-details{padding:10px}
+ .mechanics-practice .physical-backpack{padding:10px}
+}
+@media(max-height:600px) and (min-width:781px){
+ .expedition-v23 .mc-inventory-drawer{top:6px;bottom:6px}
+ .expedition-v23 .mc-inventory-drawer .inventory-header{display:none}
+}
+@media(prefers-reduced-motion:reduce){.expedition-v23 .mc-inventory-drawer{animation:none}.expedition-v23 .drawer-is-open .mine-column{transition:none}}
+/* Long miner names must shrink inside the mobile header, not cover the level badge. */
+.expedition-v23 .mc-inventory-drawer .miner-ident{flex:1;min-width:0}
+.expedition-v23 .mc-inventory-drawer .miner-ident>span:last-child{min-width:0}
+.expedition-v23 .mc-inventory-drawer .miner-ident b{max-width:100%}
+.expedition-v23 .mc-inventory-drawer .level-badge{flex-shrink:0}
+/* Let the drawer's own layer cover sibling encounter HUDs without hiding combat. */
+.expedition-v23 .mc-stage.game-shell{z-index:auto}
+
+.expedition-v23 .mine-column>.return-world{line-height:1.4}
+@media(max-width:780px){.expedition-v23 .mine-column>.return-world{font-size:12px}}
+
+/* Portal actions occupy the lower-right utility area, clear of the minimap.
+   Keep positional ownership here: the old top-left anchors covered map buttons. */
+.expedition-v23 .mine-column>.portal-panel{position:absolute;inset:auto;top:auto;left:auto;right:24px;bottom:202px;width:270px;min-width:0;max-width:calc(100% - 48px);height:auto;max-height:170px;margin:0;overflow:auto;overscroll-behavior:contain}
+.expedition-v23 .mine-column>.return-world{position:absolute;inset:auto;top:auto;left:auto;right:24px;bottom:154px;width:max-content;max-width:calc(100% - 48px);height:auto;min-height:38px;max-height:none;margin:0;line-height:1.4}
+@media(max-width:780px){
+ .expedition-v23 .mine-column>.portal-panel{right:12px;bottom:204px;width:220px;max-width:calc(100% - 24px);max-height:120px}
+ .expedition-v23 .mine-column>.return-world{right:12px;bottom:154px;max-width:calc(100% - 24px);min-height:40px;font-size:12px}
+}
+@media(max-height:600px){
+ .expedition-v23 .mine-column>.portal-panel{max-height:76px}
+ .expedition-v23 .mine-column>.portal-panel .section-heading{display:none}
+ .expedition-v23 .mine-column>.portal-panel .portal-row{padding:5px 0}
+}
+
+/* v2.6.3: E is a real, equal-sized tenth cell, never a narrow utility strip.
+   These rules intentionally target only the external ten-cell bar: the
+   inventory keeps its familiar nine columns and nine-slot internal hotbar. */
+.configurable-hotbar .physical-slots,.drawer-is-open .configurable-hotbar .physical-slots{grid-template-columns:repeat(10,minmax(0,1fr));align-items:stretch}
+.configurable-hotbar .physical-slots>.physical-slot{box-sizing:border-box;aspect-ratio:1;min-height:0;height:auto;width:100%;padding:5px!important}
+.configurable-hotbar .physical-slots>.physical-slot.bag-slot{margin:0;min-width:0!important}
+.configurable-hotbar .physical-slots>.physical-slot>.sprite{width:68%!important;height:auto!important;aspect-ratio:1;max-width:44px;max-height:44px;flex-shrink:0;object-fit:contain}
+.configurable-hotbar .physical-slots>.physical-slot.bag-slot>.sprite{width:72%!important}
+@media(min-width:761px){.expedition-v23 .world-viewport{bottom:158px}}
+@media(max-width:760px){.configurable-hotbar .physical-slots>.physical-slot{padding:3px!important}.configurable-hotbar .physical-slots>.physical-slot kbd{font-size:9px;top:1px;left:2px}.configurable-hotbar .physical-slots>.physical-slot>b{font-size:11px;bottom:1px;right:2px}}

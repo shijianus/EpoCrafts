@@ -1,0 +1,28 @@
+/* v2.3: claimed objects keep their real colors; shape and cavity convey that they are taken. */
+.mining-visual .mining-claimed-item,.practice-grid .mining-claimed-item{opacity:1!important;filter:drop-shadow(0 2px 1px #000b)!important;inset:24%;width:52%;height:52%;max-width:none;max-height:none;animation:claimed-item-arrive .32s cubic-bezier(.2,1.7,.45,1) both}
+.mining-visual .mining-web{opacity:1!important;filter:drop-shadow(0 1px #000)}
+.mining-visual .mining-fragment{animation-duration:.35s}
+.mining-trap-memory{position:absolute;inset:23%;z-index:5;display:block;filter:drop-shadow(1px 2px 1px #000)}
+.mining-trap-memory>.mc-texture{width:100%!important;height:100%!important}
+.mining-obscured>.mining-cavity{opacity:1}
+.mining-discovery-spark{position:absolute;inset:5%;z-index:6;border:2px solid #85f9e7;box-shadow:0 0 13px #5ce4c5,inset 0 0 12px #5ce4c5;transform:rotate(45deg);pointer-events:none;animation:discovery-spark 1s ease-out both}
+.tile-tnt-fuse{position:absolute;z-index:10;inset:9%;display:block;transform-origin:50% 75%;animation:tile-fuse-swell .6s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #ff703b)}
+.tile-tnt-fuse>.mc-texture{width:100%!important;height:100%!important;image-rendering:pixelated}
+.tile-tnt-fuse>i{position:absolute;inset:0;background:#fff;animation:tile-fuse-white var(--fuse-speed,.25s) steps(1) infinite;mix-blend-mode:screen}
+.tile-tnt-spark{position:absolute;width:4px;height:5px;left:52%;top:-5px;background:#fff2aa;box-shadow:5px -3px #f99d33,-4px -6px #ff6e38;animation:tile-spark .17s steps(2) infinite}
+.tile-tnt-burst{position:absolute;inset:0;z-index:16;pointer-events:none}
+.tile-blast-core{position:absolute;inset:3%;background:#fff9dd;box-shadow:0 0 20px #ffb154;animation:tile-core .8s ease-out both}
+.tile-blast-ring{position:absolute;inset:2%;border:4px solid #ffe7a4;box-shadow:0 0 12px #fb7b32;animation:tile-ring .65s ease-out both}
+.tile-blast-particle{position:absolute;left:46%;top:45%;width:14%;height:14%;background:#efc18a;box-shadow:3px 3px #73614d;animation:tile-particle .8s var(--blast-delay) cubic-bezier(.1,.5,.4,1) both}
+@keyframes claimed-item-arrive{0%{opacity:0;transform:translateY(-8px) scale(.55)}65%{opacity:1;transform:translateY(1px) scale(1.16)}100%{opacity:1;transform:none}}
+@keyframes discovery-spark{0%{opacity:.8;transform:scale(.2) rotate(45deg)}80%,100%{opacity:0;transform:scale(1.6) rotate(90deg)}}
+@keyframes tile-fuse-swell{to{transform:scale(1.1) rotate(2deg)}}
+@keyframes tile-fuse-white{0%,55%{opacity:0}56%,100%{opacity:.95}}
+@keyframes tile-spark{to{transform:translate(2px,-3px);opacity:.4}}
+@keyframes tile-core{0%{opacity:1;transform:scale(.5)}16%{opacity:1;transform:scale(1.3)}60%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes tile-ring{0%{opacity:.9;transform:scale(.3) rotate(20deg)}100%{opacity:0;transform:scale(2.4) rotate(45deg)}}
+@keyframes tile-particle{0%{transform:rotate(var(--blast-angle)) translateX(0);opacity:1}100%{transform:rotate(var(--blast-angle)) translateX(var(--blast-distance)) rotate(80deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mining-visual *,.tile-tnt-fuse,.tile-tnt-fuse>i,.tile-tnt-burst *{animation:none!important}.tile-tnt-fuse>i{opacity:.22}.tile-tnt-burst{opacity:.3}.mining-discovery-spark{display:none}.mining-claimed-item{opacity:1!important}}
+/* Crop transparent source padding in CSS. Original Mojang pixels are unchanged.
+   The source's actual torch is only 2×10 pixels inside its 16×16 image. */
+.mc-texture.mc-torch-cropped{position:relative;display:inline-block;overflow:visible;vertical-align:middle;image-rendering:pixelated}.mc-torch-art{position:absolute;left:35%;top:3%;width:30%;height:94%;background-size:800% 160%;background-position:center bottom;background-repeat:no-repeat;image-rendering:pixelated;filter:drop-shadow(1px 1px #35200bcc)}.mc-torch-flame{position:absolute;left:32%;top:0;width:36%;height:25%;background:radial-gradient(ellipse,#ffe7a076,#ffc5432b 55%,transparent 75%);box-shadow:0 -3px 12px 3px var(--torch-glow,#ffba5555);animation:readable-torch-flame 1.9s steps(4) infinite;pointer-events:none}.tile-standing-torch{--torch-glow:#ffba5555;min-width:20px;min-height:28px}.torch-aura-green{--torch-glow:#8fe85699}.torch-aura-yellow{--torch-glow:#f5df5399}.torch-aura-orange{--torch-glow:#ef9a4299}.torch-aura-red{--torch-glow:#f25c5199}.torch-aura-black{--torch-glow:#c0a0d388}.structure-tour-cell .tile-standing-torch,.mine-tile.scene-cell .tile-standing-torch{left:23%;top:5%;width:54%;height:89%;min-width:0;min-height:0;z-index:9}.practice-grid .mc-torch-cropped,.practice-cell .mc-torch-cropped{filter:drop-shadow(0 0 6px #ffbf6566)}@keyframes readable-torch-flame{0%,100%{opacity:.75;transform:scale(.95)}40%{opacity:1;transform:scale(1.1)}70%{opacity:.85;transform:scale(1.02)}}@media(prefers-reduced-motion:reduce){.mc-torch-flame{animation:none!important}}

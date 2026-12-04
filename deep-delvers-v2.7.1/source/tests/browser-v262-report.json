@@ -1,0 +1,394 @@
+{
+  "reportType": "interactive_local_production_build_browser_observations",
+  "title": "深矿小队 v2.6.2 生产构建浏览器实测记录",
+  "applicationVersion": "2.6.2",
+  "gameplayVersion": "2.5.2",
+  "worldSchemaVersion": 9,
+  "siteUrl": "https://deep-delvers-echoes-v260.myteam-2246.chatgpt.site",
+  "testedPreviewUrl": "http://127.0.0.1:4173",
+  "testedSourceCommit": null,
+  "testedApplicationFingerprint": {
+    "algorithm": "SHA-256 over sorted relative path + NUL + file SHA-256 bytes",
+    "sha256": "740e03fd32f9acf94dfcecf52eccf1f575ab82060283ade437a08d7fa831beb7",
+    "fileCount": 521,
+    "directories": [
+      "app",
+      "components",
+      "game",
+      "db",
+      "drizzle",
+      "lib",
+      "hooks",
+      "vendor",
+      "worker",
+      "public/assets",
+      "scripts"
+    ],
+    "scope": "Application code, assets, runtime/build scripts and dependency/configuration files; excludes test reports and release documentation."
+  },
+  "environment": {
+    "deployment": "local production build; not published to the original Site",
+    "server": "Vinext production output served by local Wrangler",
+    "storage": "local D1 only",
+    "browser": "Chrome CDP",
+    "timezone": "America/Los_Angeles",
+    "physicalMobileDevice": false,
+    "method": "使用真实页面的按钮、键盘、滑块、站内链接和传送门操作；DOM只读测量布局及控件结果。"
+  },
+  "observationWindow": {
+    "date": "2026-12-02",
+    "lastRecordedAt": "2026-12-02T18:26:20Z",
+    "localLastRecordedAt": "2026-12-02T10:26:20-08:00",
+    "precision": "按实际观察记录，不补造早期操作的精确秒数。"
+  },
+  "provenance": {
+    "sourceArchive": "Public v2.6.1 complete source archive from the original Site",
+    "sourceArchiveSha256": "3cf30b4afe52d39b23a77f210053d4013bfec92b9a444cf3e93ef8503abc4b7f",
+    "sourceCommitNote": "原站源码仓库管理接口不可用；未取得可验证的源提交，不编造Git提交。",
+    "fingerprintNote": "玩法、音乐与界面的观察来自本轮v2.6.2候选的连续修复与复测。此指纹绑定最终应用、素材与运行/构建脚本；最终打包另加入同URL完整ZIP流式下载，未改动游戏和音乐行为。后续验收报告和文档不纳入此应用指纹。",
+    "automatedTestRelationship": "本报告是逐项浏览器观察，不计入Node测试数量；最终回归结果由tests/results.xml与tests/release-checks.json另行生成。",
+    "fixtures": "先自然入局、挖矿、合成、放火把、刷新；随后仅本地qa-*房间使用脚本补足物资并预设遗迹/门框，区分自然流程与夹具覆盖。"
+  },
+  "summary": {
+    "result": "所列操作和修复后的复测通过；原站未发布，线上验收未完成",
+    "independentRoutesObserved": 9,
+    "musicTracksIncluded": 21,
+    "newOriginalTracks": 16,
+    "totalMusicDurationSeconds": 2469.68914,
+    "universalSuccessClaim": false
+  },
+  "observations": {
+    "version": "2.6.2",
+    "productionPreview": "http://127.0.0.1:4173",
+    "naturalPlay": {
+      "room": "qa-v262",
+      "nickname": "公测验收矿工",
+      "joinBalance": 36.73,
+      "mine": {
+        "tile": "1,1",
+        "balance": 37.94,
+        "toolDurability": [
+          2,
+          1
+        ],
+        "drop": "木棍"
+      },
+      "torchPlaced": {
+        "tile": "1,1",
+        "quantity": [
+          4,
+          3
+        ],
+        "risk": "黄色"
+      },
+      "craftedTorch": [
+        3,
+        4
+      ],
+      "reload": {
+        "balance": 37.94,
+        "torchQuantity": 4,
+        "tileStillPlaced": true
+      }
+    },
+    "fixturePlay": {
+      "explicitLocalOnly": true,
+      "tnt": {
+        "tile": "2,1",
+        "balanceBefore": 10001.64,
+        "balanceAfter": 8201.34,
+        "musicBefore": "深处的回响",
+        "musicAfter": "深处的回响"
+      },
+      "monster": {
+        "name": "沼骸",
+        "initialHp": 82,
+        "observedHpBarPercent": [
+          59.7561,
+          17.0732
+        ],
+        "attacks": 3,
+        "reward": 10.71,
+        "battleTrack": "危险正在靠近",
+        "restoredTrack": "铜墙回廊"
+      },
+      "crystal": {
+        "tile": "4,4",
+        "drops": "紫水晶 ×2 · 晶簇 ×1",
+        "regrowthSeconds": 181
+      },
+      "end": {
+        "entered": true,
+        "attackHp": [
+          500,
+          463
+        ],
+        "explorationTrack": "岛屿之间的星海",
+        "battleTrack": "最后一道门",
+        "returnedTrack": "守门人的藏书"
+      },
+      "nether": {
+        "entered": true,
+        "returned": true,
+        "portalMarkedUsed": true
+      },
+      "inventory": {
+        "groups": 56,
+        "pages": 3,
+        "page2Observed": true,
+        "searchTorch": true,
+        "keyboard9SwappedWithMap": true,
+        "restoredDefault": true
+      },
+      "settlement": {
+        "balance": 8244.98,
+        "reason": "主动提前退出",
+        "selfStatusAfterReload": "settled",
+        "inventoryCleared": true,
+        "historyEntryObserved": true,
+        "naturalProgress": false,
+        "note": "余额包含明示本地夹具测试物资/余额，不能作为自然游玩收益。"
+      }
+    },
+    "regionsObserved": {
+      "古迹废墟": "陶片里的春天",
+      "废弃矿井": "铁轨尽头的灯",
+      "试炼密室": "铜墙回廊",
+      "地牢": "苔石之间",
+      "紫水晶晶洞": "紫晶的潮汐",
+      "远古城市": "沉睡之城",
+      "要塞": "守门人的藏书",
+      "下界荒地": "余烬长路",
+      "绯红森林": "绯红根脉",
+      "诡异森林": "诡谲的蓝光",
+      "灵魂沙峡谷": "灵魂沙上的风",
+      "玄武岩三角洲": "玄武岩的脉搏",
+      "繁茂洞穴": "地下花园",
+      "溶洞": "滴水的刻度",
+      "深板岩矿层": "岩层之下"
+    },
+    "layouts": {
+      "desktop": {
+        "viewport": [
+          1363,
+          936
+        ],
+        "drawerWidth": 660,
+        "columns": 9,
+        "slots": 27,
+        "internalHotbar": 9,
+        "documentWidth": 1363
+      },
+      "mobile": {
+        "viewport": [
+          390,
+          844
+        ],
+        "drawerWidth": 374,
+        "drawerLeft": 8,
+        "drawerHeight": 573.90625,
+        "slotWidth": 34.55,
+        "documentWidth": 390,
+        "craftBody": [
+          334,
+          334
+        ],
+        "tradeBody": [
+          334,
+          334
+        ]
+      },
+      "tablet": {
+        "viewport": [
+          960,
+          844
+        ],
+        "drawerWidth": 660,
+        "documentWidth": 960
+      }
+    },
+    "navigation": {
+      "routes": [
+        "/",
+        "/play",
+        "/structures",
+        "/atlas",
+        "/music",
+        "/guide?lesson=structures&structure=trial_chamber",
+        "/rules",
+        "/versions",
+        "/downloads"
+      ],
+      "linkNavigation": true,
+      "backForward": [
+        "/downloads",
+        "/versions",
+        "/downloads"
+      ],
+      "atlasSearch": {
+        "query": "紫水晶",
+        "count": 4
+      },
+      "manualAudioCrossPage": {
+        "track": "紫晶的潮汐",
+        "routeSequence": [
+          "/music",
+          "/atlas",
+          "/music"
+        ],
+        "progressSeconds": 7.9,
+        "durationSeconds": 98.461542
+      }
+    },
+    "finalCorrectionsVerified": {
+      "viewportClip": {
+        "scrollTop": 0,
+        "regionTop": 149.5,
+        "previousRegionTop": 10.5,
+        "previousScrollTop": 139
+      },
+      "minimap": {
+        "pointTopElement": "BUTTON.world-mini-region",
+        "trips": [
+          "deep→start",
+          "start→trail",
+          "trail→stronghold"
+        ],
+        "portalPanelRect": {
+          "x": 1069,
+          "y": 631.8125,
+          "width": 270,
+          "height": 102.1875
+        },
+        "passed": true
+      },
+      "endReturn": {
+        "desktopHeight": 38,
+        "mobileHeight": 40,
+        "mobileY": 650
+      },
+      "mobileInventoryAboveEnemy": true,
+      "mobileBossBanner": {
+        "viewport": [
+          390,
+          844
+        ],
+        "banner": {
+          "x": 93.1171875,
+          "y": 180,
+          "width": 203.765625,
+          "height": 54.59375,
+          "bottom": 234.59375
+        },
+        "audioDock": {
+          "x": 136,
+          "y": 112,
+          "width": 242,
+          "height": 51.296875,
+          "bottom": 163.296875
+        },
+        "gapPixels": 16.703125,
+        "overlap": false
+      },
+      "audioSeeking": {
+        "nativeHostDiagnosis": {
+          "durationSeconds": 98.461542,
+          "fullyBuffered": true,
+          "nativeSeekable": [
+            [
+              0,
+              0
+            ]
+          ],
+          "nativeSeek45Actual": 0,
+          "diagnosticBlobSeekActual": 45,
+          "diagnosticBlobPlaybackActual": 45.198506
+        },
+        "integratedPlayer": {
+          "track": "紫晶的潮汐",
+          "pausedSeekTarget": 45.1,
+          "pausedConfirmedPosition": 45.1,
+          "resumeObservedPosition": 45.4,
+          "crossPageObservedPosition": 50.2,
+          "routeSequence": [
+            "/music",
+            "/atlas",
+            "/music"
+          ],
+          "statusAfterSeek": "已暂停，随时继续",
+          "statusAfterResume": "正在播放完整版",
+          "errorVisible": false
+        },
+        "method": "通过真实页面的进度滑块键盘事件、播放按钮和站内链接操作；等待定位完成。续播后进度来自播放器真实媒体事件，不只记录滑块目标值。"
+      },
+      "roomSwitch": {
+        "from": "qa-v262",
+        "to": "qa-v262-ui",
+        "nickname": "界面验收矿工",
+        "newJoinBalance": 36.73,
+        "localFixtureAddedAfterJoin": true,
+        "oldRoomStateDidNotLeak": true
+      },
+      "completeSourceDownload": {
+        "testType": "真实页面下载按钮 + 本地生产Worker + 下载文件SHA/CRC检查",
+        "head": {
+          "status": 200,
+          "contentType": "application/zip",
+          "contentLength": 55120125,
+          "disposition": "attachment; filename=\"deep-delvers-source.zip\"",
+          "acceptRanges": "none"
+        },
+        "download": {
+          "bytes": 55120125,
+          "sha256": "f903ac3761bb6916a294f1e0fd64aa02a0a430cc923d8ed304bd303c81d47354",
+          "matchesReleaseManifest": true,
+          "zipCrcError": null,
+          "files": 567,
+          "version": "2.6.2"
+        },
+        "staticParts": [
+          25165824,
+          25165824,
+          4788477
+        ],
+        "defectsFoundAndFixed": [
+          "完整ZIP作为单一静态文件超过25 MiB上传限制",
+          "ASSETS HEAD/GET可省略Content-Length，不能把省略头部判为坏片",
+          "2026-05-15兼容日期不支持Request redirect:error，改用manual并拒绝非200，不跟随重定向"
+        ],
+        "integrity": "公开分片的SHA重组在打包时检查；运行时逐片累计实际正文长度，原生FixedLengthStream约束整包长度；真实浏览器完整下载再核对SHA及ZIP CRC。",
+        "artifactBoundary": "这里记录的是传输路径复测所使用的候选归档。最终归档随后补入本次观察记录和最终回归结果，所以最终ZIP字节数/SHA以最终release.json及独立交付验收文件为准。应用代码指纹对应已验证下载处理器。"
+      }
+    },
+    "consoleWindow": {
+      "retrieved": 150,
+      "levels": [
+        "error",
+        "warn"
+      ],
+      "earliest": "2026-12-02T17:53:02.387Z",
+      "latest": "2026-12-02T18:10:18.493Z",
+      "applicationCandidates": 0,
+      "excluded": "浏览器扩展和metadata噪声",
+      "scope": "此标签页实际取得的150条记录，仅限所列时间窗；不表示所有设备或全部历史日志为零"
+    }
+  },
+  "deployment": {
+    "published": false,
+    "originalSiteVersionAtInspection": "2.6.1",
+    "originalSiteId": "appgprj_6b0d6f5e6c50819192c63dff3240f312",
+    "blocker": "当前连接无法取得原Site的管理/源码写入路径：源码写入凭据接口404，版本接口project_not_found，公开查询current_user_role=null。不能仅凭404确定是权限缺失还是项目管理关联异常。",
+    "productionDataModified": false,
+    "replacementSiteCreated": false,
+    "remainingStep": "恢复原Site所属账号/工作区的编辑或管理关联，再发布同一项目并完成线上烟雾检查。"
+  },
+  "limitations": [
+    "不是原网址已部署版本的线上验收。",
+    "390×844、960×844是Chrome同源iframe的CSS视口，未在物理手机或所有浏览器实测。",
+    "未主观听完全部约41分钟音乐；自动化检查音频帧/时长/文件引用，浏览器验证真实媒体解码、定位与推进。",
+    "完成普通怪物击杀和末影龙一次实际攻击；未手动从零完成完整首领击杀。",
+    "未执行真人多人生产规模压力、连续24小时真实运行或长期运营观测；相关规则边界另有可注入时钟与真实SQLite/HTTP测试。",
+    "不把页面初次连接、异步载入或模态覆盖时的状态描述为每次点击均立即生效。",
+    "控制台零应用错误仅限本报告所列标签页、时间窗与实际取回的记录。"
+  ]
+}

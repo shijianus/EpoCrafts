@@ -1,0 +1,449 @@
+{
+  "origin": "http://127.0.0.1:5189",
+  "applicationVersion": "2.7.1",
+  "nativeVersion": 4,
+  "testedSourceArchiveSha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+  "testedSourceArchiveBytes": 250153313,
+  "testedSourceArchiveFileCount": 677,
+  "releaseUploadTokenProvided": false,
+  "scope": "Independent native 4 package with rebuilt Worker, fresh local D1 and an empty local R2 bucket. All downloads use static fallback; no upload secret or production API calls. This is HTTP reproduction, not browser visual acceptance.",
+  "pages": [
+    {
+      "path": "/",
+      "status": 200,
+      "htmlBytes": 35704,
+      "version": "2.7.1"
+    },
+    {
+      "path": "/structures",
+      "status": 200,
+      "htmlBytes": 44739,
+      "version": "2.7.1"
+    },
+    {
+      "path": "/atlas",
+      "status": 200,
+      "htmlBytes": 16737,
+      "version": "2.7.1"
+    },
+    {
+      "path": "/music",
+      "status": 200,
+      "htmlBytes": 71323,
+      "version": "2.7.1"
+    },
+    {
+      "path": "/guide",
+      "status": 200,
+      "htmlBytes": 35836,
+      "version": "2.7.1"
+    },
+    {
+      "path": "/rules",
+      "status": 200,
+      "htmlBytes": 154411,
+      "version": "2.7.1"
+    },
+    {
+      "path": "/versions",
+      "status": 200,
+      "htmlBytes": 55525,
+      "version": "2.7.1"
+    },
+    {
+      "path": "/downloads",
+      "status": 200,
+      "htmlBytes": 27597,
+      "version": "2.7.1"
+    },
+    {
+      "path": "/play",
+      "status": 200,
+      "htmlBytes": 28530,
+      "version": "2.7.1"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/_next/static/css/index.Cn-_84R9.css",
+      "status": 200,
+      "bytes": 373368
+    },
+    {
+      "path": "/_next/static/css/SoundProvider.DzGtanuJ.css",
+      "status": 200,
+      "bytes": 24412
+    },
+    {
+      "path": "/_next/static/css/SiteShell.DHAax1AI.css",
+      "status": 200,
+      "bytes": 46798
+    },
+    {
+      "path": "/_next/static/css/audio-scene.CwP-AZ7j.css",
+      "status": 200,
+      "bytes": 3189
+    },
+    {
+      "path": "/_next/static/chunks/index-C91-zR6P.js",
+      "status": 200,
+      "bytes": 235472
+    },
+    {
+      "path": "/_next/static/chunks/rolldown-runtime-C60lm6uB.js",
+      "status": 200,
+      "bytes": 694
+    },
+    {
+      "path": "/_next/static/chunks/framework-D_rUT4EX.js",
+      "status": 200,
+      "bytes": 190152
+    },
+    {
+      "path": "/_next/static/chunks/navigation-errors-DbijB8L_.js",
+      "status": 200,
+      "bytes": 4040
+    },
+    {
+      "path": "/_next/static/chunks/layout-segment-context-DbUjE0-x.js",
+      "status": 200,
+      "bytes": 534
+    },
+    {
+      "path": "/_next/static/chunks/SoundProvider-BeUL-yQA.js",
+      "status": 200,
+      "bytes": 44035
+    },
+    {
+      "path": "/_next/static/chunks/AudioGameBridge-CrkSX278.js",
+      "status": 200,
+      "bytes": 1014
+    },
+    {
+      "path": "/_next/static/chunks/MinecraftAudio-BAau1nyh.js",
+      "status": 200,
+      "bytes": 9719
+    },
+    {
+      "path": "/_next/static/chunks/AudioDock-8oI81KaA.js",
+      "status": 200,
+      "bytes": 3369
+    },
+    {
+      "path": "/_next/static/chunks/link-Dnlwf0S2.js",
+      "status": 200,
+      "bytes": 12520
+    },
+    {
+      "path": "/_next/static/chunks/AudioIcon-TgcyBc6i.js",
+      "status": 200,
+      "bytes": 2817
+    },
+    {
+      "path": "/_next/static/chunks/MaterialsHome-BXBiy2n-.js",
+      "status": 200,
+      "bytes": 26531
+    },
+    {
+      "path": "/_next/static/chunks/SiteShell-CtpDRrvd.js",
+      "status": 200,
+      "bytes": 2701
+    },
+    {
+      "path": "/_next/static/chunks/MinecraftVisuals-vpOCdkOq.js",
+      "status": 200,
+      "bytes": 12547
+    },
+    {
+      "path": "/_next/static/chunks/release-D01VUeyZ.js",
+      "status": 200,
+      "bytes": 65
+    },
+    {
+      "path": "/_next/static/chunks/audio-scene-qeT2EwNm.js",
+      "status": 200,
+      "bytes": 35302
+    },
+    {
+      "path": "/_next/static/css/SoundStudio.CebHCQms.css",
+      "status": 200,
+      "bytes": 5659
+    },
+    {
+      "path": "/_next/static/chunks/SoundStudio-D_Zr53g5.js",
+      "status": 200,
+      "bytes": 15625
+    },
+    {
+      "path": "/_next/static/css/PracticeMine.NeAvGZOR.css",
+      "status": 200,
+      "bytes": 14437
+    },
+    {
+      "path": "/_next/static/chunks/page-Dl4tJMZ2.js",
+      "status": 200,
+      "bytes": 435
+    },
+    {
+      "path": "/_next/static/chunks/PracticeMine-BauVScdy.js",
+      "status": 200,
+      "bytes": 230575
+    },
+    {
+      "path": "/_next/static/css/page.DATHKMQX.css",
+      "status": 200,
+      "bytes": 3481
+    },
+    {
+      "path": "/_next/static/css/DeepDelvers.BOAVA1i0.css",
+      "status": 200,
+      "bytes": 9042
+    },
+    {
+      "path": "/_next/static/chunks/DeepDelvers-Cuy9ni9B.js",
+      "status": 200,
+      "bytes": 119297
+    }
+  ],
+  "music": [
+    {
+      "file": "c418-beta-alpha.mp3",
+      "status": 200,
+      "expectedBytes": 9765750,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-aria-math.mp3",
+      "status": 200,
+      "expectedBytes": 5077920,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-ballad-of-the-cats.mp3",
+      "status": 200,
+      "expectedBytes": 4525796,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-beginning-2.mp3",
+      "status": 200,
+      "expectedBytes": 2933789,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-biome-fest.mp3",
+      "status": 200,
+      "expectedBytes": 6166704,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-blind-spots.mp3",
+      "status": 200,
+      "expectedBytes": 5437783,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-blocks.mp3",
+      "status": 200,
+      "expectedBytes": 5605803,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-chirp.mp3",
+      "status": 200,
+      "expectedBytes": 3109750,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-concrete-halls.mp3",
+      "status": 200,
+      "expectedBytes": 4184741,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-dead-voxel.mp3",
+      "status": 200,
+      "expectedBytes": 4853894,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-dreiton.mp3",
+      "status": 200,
+      "expectedBytes": 8069672,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-eleven.mp3",
+      "status": 200,
+      "expectedBytes": 1255683,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-far.mp3",
+      "status": 200,
+      "expectedBytes": 3189580,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-flake.mp3",
+      "status": 200,
+      "expectedBytes": 2843092,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-floating-trees.mp3",
+      "status": 200,
+      "expectedBytes": 4035948,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-haunt-muskie.mp3",
+      "status": 200,
+      "expectedBytes": 5904643,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-intro.mp3",
+      "status": 200,
+      "expectedBytes": 4536663,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-ki.mp3",
+      "status": 200,
+      "expectedBytes": 1589633,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-kyoto.mp3",
+      "status": 200,
+      "expectedBytes": 4101985,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-mall.mp3",
+      "status": 200,
+      "expectedBytes": 3285711,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-mellohi.mp3",
+      "status": 200,
+      "expectedBytes": 1685763,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-moog-city-2.mp3",
+      "status": 200,
+      "expectedBytes": 2997737,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-mutation.mp3",
+      "status": 200,
+      "expectedBytes": 3077985,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-stal.mp3",
+      "status": 200,
+      "expectedBytes": 2549685,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-strad.mp3",
+      "status": 200,
+      "expectedBytes": 3137754,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-taswell.mp3",
+      "status": 200,
+      "expectedBytes": 8365587,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-the-end.mp3",
+      "status": 200,
+      "expectedBytes": 14590253,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-wait.mp3",
+      "status": 200,
+      "expectedBytes": 3869600,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-ward.mp3",
+      "status": 200,
+      "expectedBytes": 4119958,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    },
+    {
+      "file": "c418-beta-warmth.mp3",
+      "status": 200,
+      "expectedBytes": 3947758,
+      "reportedBytes": null,
+      "contentType": "audio/mpeg"
+    }
+  ],
+  "game": {},
+  "health": {
+    "ok": true,
+    "version": "2.7.1",
+    "storage": "D1",
+    "authority": "server",
+    "now": 1796336613912
+  },
+  "startupSeconds": 3.747,
+  "range": {
+    "track": "c418-beta-the-end.mp3",
+    "status": 200,
+    "receivedBytes": 14590253,
+    "contentRange": null
+  },
+  "downloads": {
+    "current": {
+      "status": 200,
+      "bytes": 250153313,
+      "sha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036"
+    },
+    "v263": {
+      "status": 200,
+      "bytes": 55170258
+    }
+  },
+  "status": "failed",
+  "error": "TimeoutError: The operation was aborted due to timeout",
+  "seconds": 126.711
+}

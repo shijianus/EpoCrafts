@@ -1,0 +1,38 @@
+# Browser QA state and temporary downloads
+/.playwright-mcp/
+/deep-delvers-site/tmp/
+/deep-delvers-v2.7.1/tmp/
+
+# Local logs, game saves, dependencies and build state
+*.log
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+node_modules/
+.wrangler/
+.sites-runtime/
+.next/
+.vinext/
+__pycache__/
+*.pyc
+
+# Local environment and keys
+.env*
+!.env.example
+.dev.vars*
+*.pem
+*.pfx
+*.key
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Reconstructed copy of the upstream release archive
+/deep-delvers-v2.7.1/deep-delvers-source.zip

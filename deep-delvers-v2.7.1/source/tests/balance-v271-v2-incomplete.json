@@ -1,0 +1,8 @@
+{
+  "status": "incomplete_aborted",
+  "reason": "The screened verification agent regarded a wooden pick as usable when its only usable outcrops were already publicly marked hazardous, causing repeated region travel instead of crafting an affordable iron pick. This is a verification-agent bug, not a production-game deadlock. The completed rows are retained verbatim; no finished-run claim is made.",
+  "rowsFile": "balance-v271-v2-incomplete.ndjson",
+  "originalAgentSource": "fixtures/v271-risk-avoidance-v2-incomplete.source.txt",
+  "seedBase": 8271000,
+  "productionRulesChanged": false
+}

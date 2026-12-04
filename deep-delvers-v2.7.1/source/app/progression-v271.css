@@ -1,0 +1,181 @@
+/* v2.7.1 adds contextual progression and recovery without changing the
+   660px chest, its 9×3 slots, or the ten equal cells of the external hotbar. */
+.expedition-v23 .progression-guide {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  color: #f5f3eb;
+  background: #484848;
+  border: 2px solid;
+  border-color: #858585 #262626 #262626 #858585;
+  box-shadow: inset 1px 1px #a7a7a71a;
+  text-shadow: 1px 1px #242424;
+}
+.progression-heading { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #f0dfa0; }
+.progression-heading small { margin-left: auto; color: #d0d0d0; font-size: 11px; }
+.progression-content { display: flex; align-items: center; gap: 12px; margin-top: 7px; }
+.progression-content > div { flex: 1; min-width: 0; }
+.progression-content b { font-size: 14px; line-height: 1.5; }
+.progression-content p { margin: 4px 0 0; color: #dadada; font-size: 12px; line-height: 1.65; }
+.progression-content > button { display: flex; align-items: center; justify-content: center; gap: 4px; flex-shrink: 0; min-height: 36px; padding: 7px 9px; font-size: 12px; }
+.progression-progress { display: flex; align-items: center; gap: 9px; margin-top: 9px; }
+.progression-progress progress { height: 7px; width: 100%; flex: 1; accent-color: #a7c875; border: 0; background: #252525; }
+.progression-progress progress::-webkit-progress-bar { background: #252525; }
+.progression-progress progress::-webkit-progress-value { background: #a7c875; }
+.progression-progress span { font: 11px ui-monospace, monospace; color: #dadada; }
+.expedition-v23 .mine-column > .progression-guide.progression-compact {
+  position: absolute;
+  z-index: 14;
+  top: 52px;
+  right: 24px;
+  width: 300px;
+  max-width: calc(100% - 196px);
+  margin: 0;
+  padding: 10px 12px;
+  background: #393939ed;
+  box-shadow: 0 4px 14px #0004;
+}
+.progression-compact .progression-content { display: block; margin-top: 4px; }
+.progression-compact .progression-content b { font-size: 13px; }
+.progression-compact .progression-content p { font-size: 11px; }
+.progression-compact .progression-content > button { margin-top: 7px; min-height: 30px; padding: 4px 9px; }
+.expedition-v23 .recycling-entry {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  margin: 12px 0 0;
+  text-align: left;
+}
+.recycling-entry > span { flex: 1; }
+.recycling-entry b { display: block; font-size: 13px; }
+.recycling-entry small { display: block; margin-top: 3px; font-size: 11px; color: #e0e0e0; font-weight: 400; }
+.recipe-progress-summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; font-size: 12px; color: #d8d8d8; }
+.recipe-progress-summary > span:first-child { color: #e9e4b0; }
+.recipe-progress-summary > span:last-child { display: inline-flex; align-items: center; gap: 5px; }
+.crafting-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+.crafting-toolbar > span { font-size: 12px; color: #d2d2d2; }
+.crafting-toolbar > button { padding: 6px 10px; min-height: 34px; font-size: 12px; }
+.crafting-toolbar > button[aria-pressed="true"] { color: #fff4b3; background: #5a6350; }
+.crafting-empty { grid-column: 1 / -1; padding: 24px 14px; text-align: center; font-size: 13px; color: #d7d7d7; line-height: 1.8; }
+.crafting-empty > button { margin-top: 10px; padding: 8px 12px; }
+.recycling-title { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.recycling-title > div { flex: 1; min-width: 0; }
+.recycling-title h3 { margin: 0; font-size: 17px; color: #f3f3f3; }
+.recycling-title p { margin: 5px 0 0; font-size: 12px; line-height: 1.6; color: #d1d1d1; }
+.recycling-tiers { display: flex; gap: 7px; flex-wrap: wrap; }
+.recycling-tiers > button { flex: 1 1 82px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-height: 64px; padding: 8px 11px; }
+.recycling-tiers > button > span { font-size: 11px; color: #e0e0e0; }
+.recycling-tiers > button > b { font: 18px ui-monospace, monospace; color: #fff; }
+.recycling-tiers > button > b > small { font-size: 10px; }
+.recycling-tiers > button.selected { border-color: #efefcf #74745c #74745c #efefcf !important; background: #60664f !important; }
+.recycling-note { display: flex; gap: 7px; align-items: flex-start; margin: 12px 0 20px; font-size: 11px; line-height: 1.7; color: #bdbdbd; }
+.recycling-note > svg { flex-shrink: 0; margin-top: 2px; }
+.recycling-section-title { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px; align-items: center; margin: 20px 0 10px; padding-bottom: 8px; border-bottom: 1px solid #737373; }
+.recycling-section-title > b { color: #f1ecd2; font-size: 13px; }
+.recycling-section-title > span { font-size: 11px; color: #c8c8c8; }
+.recycling-materials, .recycling-offers { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.recycling-material, .recycling-offer { min-width: 0; padding: 12px; background: #454545; border: 2px solid; border-color: #676767 #242424 #242424 #676767; }
+.recycling-offer { background: #50514a; }
+.recycling-item { display: flex; gap: 9px; align-items: center; min-height: 40px; }
+.recycling-item > div { flex: 1; min-width: 0; }
+.recycling-item b { display: block; color: #f3f3f3; font-size: 13px; line-height: 1.5; }
+.recycling-item small { display: block; color: #d0d0d0; margin-top: 4px; font-size: 10px; line-height: 1.6; }
+.recycling-quantity { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin-top: 14px; }
+.recycling-quantity > div { display: flex; gap: 4px; }
+.recycling-quantity button { min-height: 31px; min-width: 29px; padding: 5px 6px; font-size: 11px; }
+.recycling-quantity button[aria-pressed="true"] { color: #fff4b0; background: #566344; }
+.recycling-quantity > label { display: flex; align-items: center; gap: 6px; color: #d2d2d2; font-size: 10px; }
+.recycling-quantity input { width: 48px; min-height: 31px; padding: 4px 5px; color: #f2f2f2; background: #282828; border: 1px solid #858585; border-radius: 0; font: 12px ui-monospace,monospace; }
+.recycling-exchange { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.recycling-exchange > span { color: #ddd; font-size: 11px; }
+.recycling-exchange > span > b { color: #f8ecc0; font: 14px ui-monospace,monospace; }
+.recycling-exchange > button { min-height: 34px; min-width: 76px; padding: 7px 9px; font-size: 11px; }
+.recycling-locked { display: flex; align-items: center; gap: 5px; margin: 9px 0 0; color: #c6c6c6; font-size: 11px; line-height: 1.6; }
+.recycling-empty { grid-column: 1 / -1; padding: 20px 14px; color: #c8c8c8; text-align: center; background: #292929; border: 1px solid #606060; }
+.recycling-empty > svg { margin: auto; color: #ded8af; }
+.recycling-empty p { margin: 8px 0 0; font-size: 12px; line-height: 1.8; }
+.recycling-empty > span { display: block; margin-top: 4px; font-size: 11px; line-height: 1.8; color: #aaa; }
+.recovery-options { display: flex; justify-content: center; gap: 9px; margin-top: 15px; }
+.recovery-options > button { padding: 9px 12px; min-height: 38px; border: 1px solid #999; background: #626262; color: #fff; font-size: 12px; }
+.end-eye-progress .end-survey-count { display: block; margin-top: 5px; color: #d8d3b0; font-size: 10px; }
+.history-policy { display: inline-block; padding: 3px 8px; margin: 0 0 12px; border: 1px solid #79866d; color: #d4e7bd; font-size: 11px; }
+.history-policy.legacy { border-color: #9b896d; color: #e0c79c; }
+.expedition-v23 .status-warning > button { pointer-events: auto; }
+.expedition-v23 .legacy-room-notice { position: absolute; z-index: 14; top: 52px; right: 24px; max-width: calc(100% - 196px); padding: 9px 12px; background: #393939ed; border: 1px solid #8c8874; color: #e5ddbc; font-size: 11px; line-height: 1.6; }
+.legacy-room-notice > span { display: block; }
+.legacy-room-notice > a { display: flex; align-items: center; gap: 4px; min-height: 30px; color: #fff0a7; text-decoration: underline; text-underline-offset: 3px; }
+.expedition-v23 :is(.progression-guide,.recycling-supply,.crafting-toolbar,.crafting-empty) button,
+.expedition-v23 .recycling-entry {
+  color: #f7f7f7;
+  background: #727272;
+  border: 2px solid;
+  border-color: #c7c7c7 #383838 #383838 #c7c7c7;
+  border-radius: 0;
+  text-shadow: 1px 1px #222;
+  box-shadow: inset -1px -1px #505050;
+}
+.expedition-v23 :is(.progression-guide,.recycling-supply,.crafting-toolbar,.crafting-empty) button:hover:not(:disabled),
+.expedition-v23 .recycling-entry:hover:not(:disabled) { background: #868686; color: #fff6b7; border-top-color: #eee; border-left-color: #eee; }
+.expedition-v23 :is(.progression-guide,.recycling-supply,.crafting-toolbar,.crafting-empty) button:disabled { cursor: not-allowed; opacity: .45; }
+@media (max-width: 700px) {
+  .expedition-v23 .legacy-room-notice { top: 43px; right: 12px; max-width: calc(100% - 142px); padding: 7px 9px; }
+  .expedition-v23 .mine-column > .progression-guide.progression-compact { top: 43px; right: 12px; max-width: calc(100% - 142px); width: 240px; padding: 8px 10px; }
+  .progression-compact .progression-heading small { display: none; }
+  .progression-compact .progression-content p { display: none; }
+  .progression-compact .progression-content b { font-size: 12px; }
+  .progression-compact .progression-content > button { font-size: 11px; }
+  .progression-content { flex-wrap: wrap; gap: 8px; }
+  .progression-content > div { flex-basis: 100%; }
+  .progression-content > button { width: 100%; }
+  .recycling-title h3 { font-size: 16px; }
+  .recycling-materials, .recycling-offers { grid-template-columns: 1fr; }
+  .recycling-quantity button { min-height: 36px; min-width: 36px; font-size: 12px; }
+  .recycling-quantity input { min-height: 36px; width: 62px; font-size: 13px; }
+  .recycling-exchange > button { min-height: 40px; font-size: 12px; padding: 8px 13px; }
+  .recycling-quantity > label, .recycling-item small, .recycling-exchange > span { font-size: 12px; }
+  .expedition-v23 .mc-inventory-drawer .inventory-tabs { gap: 4px; }
+  .expedition-v23 .mc-inventory-drawer .inventory-tabs > button { font-size: 12px; gap: 4px; min-width: 0; }
+  .expedition-v23 .mc-inventory-drawer .inventory-tabs > button > svg { width: 14px; }
+}
+/* Keep the mobile chest's first view for its three rows of inventory slots.
+   The map hint keeps its existing layout; the drawer keeps the next objective
+   and its action together in one compact, two-line strip. */
+@media (max-width: 600px) {
+  .expedition-v23 .mc-inventory-drawer .progression-guide {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) max-content;
+    gap: 2px 8px;
+    padding: 7px 10px;
+    margin-bottom: 8px;
+  }
+  .expedition-v23 .mc-inventory-drawer .progression-heading {
+    grid-column: 1;
+    grid-row: 1;
+    gap: 5px;
+    min-width: 0;
+    font-size: 10px;
+  }
+  .expedition-v23 .mc-inventory-drawer .progression-heading > svg { width: 13px; height: 13px; }
+  .expedition-v23 .mc-inventory-drawer .progression-heading small,
+  .expedition-v23 .mc-inventory-drawer .progression-content p,
+  .expedition-v23 .mc-inventory-drawer .progression-progress { display: none; }
+  .expedition-v23 .mc-inventory-drawer .progression-content { display: contents; }
+  .expedition-v23 .mc-inventory-drawer .progression-content > div { grid-column: 1; grid-row: 2; min-width: 0; }
+  .expedition-v23 .mc-inventory-drawer .progression-content b { display: block; font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+  .expedition-v23 .mc-inventory-drawer .progression-content > button {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: auto;
+    max-width: 112px;
+    min-height: 38px;
+    margin: 0;
+    padding: 6px 7px;
+    font-size: 11px;
+    white-space: normal;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progression-guide progress { transition: none; }
+}

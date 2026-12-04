@@ -1,0 +1,453 @@
+/*
+ * v2.6.4 — Minecraft-inspired interface finish.
+ * Surface styles only: the v2.6.3 inventory sizes, square slot grids, camera,
+ * responsive breakpoints, audio dock and shared-discovery positions stay owned
+ * by their existing stylesheets. Load this stylesheet after the base UI styles.
+ */
+
+.expedition-v23,
+.site-experience {
+  --mc-ui-text: #f3f3f3;
+  --mc-ui-muted: #c0c0c0;
+  --mc-ui-shadow: 1px 2px 0 #202020;
+  --mc-ui-stone: url('/assets/minecraft/blocks/stone.png');
+  --mc-ui-border: #161616;
+}
+
+/* Stone, metal and square edges keep the interface distinct from the world. */
+/* Match the real header with higher specificity than expedition.css's legacy
+ * .expedition-v23 .topbar.mc-topbar surface reset, regardless of chunk order. */
+.dd-app.expedition-v23 > .topbar.mc-topbar {
+  background-color: #292929;
+  background-image: linear-gradient(#171717e8, #242424ed), var(--mc-ui-stone);
+  background-size: auto, 64px 64px;
+  border-bottom-color: #0e0e0e;
+  box-shadow: inset 0 -2px #5e5e5e, 0 3px 0 #0808089c;
+}
+
+.expedition-v23 .mc-topbar .brand,
+.expedition-v23 .mc-region-button b,
+.expedition-v23 .mc-treasury > strong {
+  color: #f1f1f1;
+  text-shadow: 2px 2px 0 #161616;
+}
+
+.expedition-v23 .mc-region-button small,
+.expedition-v23 .mc-countdown {
+  color: #c6c6c6;
+  text-shadow: 1px 1px #111;
+}
+
+.expedition-v23 .mc-region-button:hover b { color: #fff6ac; }
+.expedition-v23 .mc-treasury > strong.wallet-hurt { color: #ffad99; }
+
+.expedition-v23 .mc-topbar :is(.icon-button, .mc-practice-link) {
+  border-radius: 0;
+  color: #dedede;
+  text-shadow: var(--mc-ui-shadow);
+  box-shadow: inset 1px 1px #ffffff14, inset -1px -1px #0005;
+}
+
+.expedition-v23 .mc-topbar :is(.icon-button, .mc-practice-link):hover {
+  background: #626262;
+  color: #fff;
+  box-shadow: inset 1px 1px #b5b5b5, inset -1px -1px #272727;
+}
+
+.expedition-v23 .mc-world-strip {
+  color: #e0e0e0;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #0008;
+}
+
+.expedition-v23 .mc-world-strip > button,
+.expedition-v23 .mc-world-strip > span:not(:first-child) { color: #d4d4d4; }
+.expedition-v23 .mc-world-strip > span:not(:first-child) { border-left-color: #a0a0a05c; }
+.expedition-v23 .mc-world-strip > button:hover { color: #fff6a8; }
+.expedition-v23 .mc-status-light > i { box-shadow: 1px 1px #101010; }
+
+/* Classic raised buttons. No padding or size overrides: existing hit areas win. */
+.expedition-v23 :is(.mc-button, .mc-drawer-toggle),
+.expedition-v23 .modal :is(.primary, .secondary),
+.site-experience :is(.home-primary, .home-secondary, .home-nav-play, .site-menu-toggle) {
+  background: #787878;
+  border-color: #d1d1d1 #383838 #383838 #d1d1d1;
+  border-radius: 0;
+  color: #fff !important;
+  text-shadow: 1px 2px 0 #303030;
+  box-shadow: inset 1px 1px #aaaaaa, inset -2px -2px #4a4a4a, 0 0 0 1px #111;
+  transition: background-color .1s, color .1s;
+}
+
+.expedition-v23 :is(.mc-button, .mc-drawer-toggle):hover:not(:disabled),
+.expedition-v23 .modal :is(.primary, .secondary):hover:not(:disabled),
+.site-experience :is(.home-primary, .home-secondary, .home-nav-play, .site-menu-toggle):hover:not(:disabled) {
+  background: #8a8a8a;
+  color: #fff8ba !important;
+  border-color: #f5f5f5 #474747 #474747 #f5f5f5;
+  box-shadow: inset 1px 1px #dedede, inset -2px -2px #545454, 0 0 0 1px #111;
+  transform: none;
+}
+
+.expedition-v23 :is(.mc-button, .mc-drawer-toggle):active:not(:disabled),
+.expedition-v23 .modal :is(.primary, .secondary):active:not(:disabled),
+.site-experience :is(.home-primary, .home-secondary, .home-nav-play, .site-menu-toggle):active:not(:disabled) {
+  background: #626262;
+  box-shadow: inset 2px 2px #363636, inset -1px -1px #b4b4b4, 0 0 0 1px #111;
+  transform: none;
+}
+
+.expedition-v23 .mc-scene-controls :is(button, a) {
+  color: #d3d3d3;
+  text-shadow: 1px 2px #111;
+}
+.expedition-v23 .mc-scene-controls :is(button, a):hover { color: #fff6a8; }
+
+/* The ten hotbar cells, including E, retain their identical square geometry. */
+.expedition-v23 .configurable-hotbar.mc-hotbar {
+  background: linear-gradient(#383838f5, #282828f7) !important;
+  border-color: #b5b5b5 #454545 #454545 #b5b5b5 !important;
+  box-shadow: inset 1px 1px #dedede38, inset -1px -1px #121212, 0 0 0 3px #111, 0 7px 0 #0005 !important;
+}
+
+.expedition-v23 .configurable-hotbar .physical-slot {
+  background: #747474 !important;
+  border-color: #313131 #b8b8b8 #b8b8b8 #313131 !important;
+  box-shadow: inset 1px 1px #4e4e4e !important;
+}
+
+.expedition-v23 .configurable-hotbar .physical-slot.bag-slot { background: #747474 !important; }
+.expedition-v23 .configurable-hotbar .physical-slot.selected {
+  background: #909090 !important;
+  border-color: #f7f7f7 !important;
+  outline-color: #d6d6d6;
+  box-shadow: inset 1px 1px #454545, inset -1px -1px #454545, 0 0 0 1px #181818 !important;
+}
+
+.expedition-v23 .configurable-hotbar .physical-slot:hover { filter: brightness(1.14); }
+.expedition-v23 .configurable-hotbar .physical-slot kbd {
+  color: #fff;
+  text-shadow: 1px 1px #1c1c1c;
+  opacity: 1;
+}
+.expedition-v23 .configurable-hotbar .physical-slot > b { color: #fff; text-shadow: 2px 2px #202020; }
+.expedition-v23 .configurable-hotbar .empty-slot-mark { background: #c8c8c837; }
+.expedition-v23 .held-item-label { color: #f0f0f0; text-shadow: 1px 1px #111; }
+.expedition-v23 .held-item-label > b { color: #fff; }
+.expedition-v23 .held-item-label > span,
+.expedition-v23 .hotbar-footnote { color: #c9c9c9; }
+.expedition-v23 .held-item-label > button {
+  background: #7a7a7a;
+  color: #fff;
+  box-shadow: inset 1px 1px #ccc, inset -1px -1px #333;
+}
+.expedition-v23 .configurable-hotbar .slot-durability { background: #222; }
+.expedition-v23 .configurable-hotbar .slot-durability > em { background: #8cdb44; }
+
+/* Inventory uses the familiar light grey chest surface; nothing narrows it. */
+.expedition-v23 .mc-inventory-drawer {
+  background: #c6c6c6;
+  border-color: #151515;
+  box-shadow: inset 3px 3px #fff, inset -3px -3px #555, -8px 8px 0 #0005;
+}
+.expedition-v23 .physical-backpack { background: #c6c6c6; }
+.expedition-v23 .mc-inventory-drawer .inventory-tabs > button {
+  background: #c6c6c6;
+  color: #252525;
+  border-color: #fff #626262 #626262 #fff;
+  box-shadow: inset -1px -1px #969696;
+}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs > button.active {
+  background: #e6e6e6;
+  color: #111;
+  border-color: #666 #fff #fff #666;
+  box-shadow: inset 1px 1px #ababab;
+}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs > button:hover:not(.active) { background: #dadada; }
+.expedition-v23 .mc-inventory-drawer .inventory-body:not(:has(.physical-backpack)) {
+  background: #292929;
+  color: #ededed;
+  border-color: #606060 #fff #fff #606060;
+}
+.expedition-v23 .mc-inventory-drawer .enchant-tab {
+  background: #6b646f;
+  border-color: #d4ced8 #3c3540 #3c3540 #d4ced8;
+  color: #fff;
+  text-shadow: 1px 1px #29212e;
+}
+.expedition-v23 .physical-backpack .bag-search:focus-within {
+  outline-color: #303030;
+}
+.expedition-v23 .physical-backpack .bag-filter button.selected {
+  background: #797979;
+  color: #fff;
+  border-color: #4a4a4a #e9e9e9 #e9e9e9 #4a4a4a;
+  text-shadow: 1px 1px #343434;
+}
+.expedition-v23 .physical-backpack .backpack-cell.selected {
+  background: #bdbdbd !important;
+  outline-color: #fff;
+  box-shadow: inset 0 0 0 2px #4b4b4b;
+}
+.expedition-v23 .physical-backpack .backpack-hotbar > .physical-slot.selected {
+  background: #b7b7b7 !important;
+  border-color: #fafafa !important;
+  box-shadow: 0 0 0 2px #4a4a4a, inset 0 0 0 1px #5c5c5c !important;
+}
+.expedition-v23 .physical-backpack :is(.backpack-cell, .physical-slot):focus-visible {
+  outline-color: #252525;
+}
+.expedition-v23 .physical-backpack :is(.bag-pagination button, .backpack-layout-actions button) {
+  background: #bdbdbd;
+  border-color: #777;
+  box-shadow: inset 1px 1px #fff, inset -1px -1px #838383;
+}
+
+/* Item information follows the restrained purple-black Minecraft tooltip. */
+.expedition-v23 .tool-context,
+.expedition-v23 .physical-backpack .backpack-item-details {
+  background: #160d20f7;
+  border-color: #684385 #291337 #291337 #684385;
+  color: #f2eaf7;
+  box-shadow: inset 0 0 0 1px #230a36, 2px 2px 0 #0007;
+  backdrop-filter: none;
+}
+.expedition-v23 .tool-context > b,
+.expedition-v23 .physical-backpack .backpack-item-details > div:first-child > b { color: #fff; }
+.expedition-v23 .physical-backpack .backpack-item-details > div:first-child > span,
+.expedition-v23 .physical-backpack .backpack-item-details p,
+.expedition-v23 .physical-backpack .backpack-item-details .assign-label { color: #d6c9df; }
+.expedition-v23 .physical-backpack .bag-item-actions .primary {
+  background: #777;
+  color: #fff;
+  border-color: #dedede #454545 #454545 #dedede;
+  text-shadow: 1px 1px #303030;
+}
+.expedition-v23 .physical-backpack .assign-slot-buttons > button[aria-pressed='true'] {
+  background: #76717d;
+  color: #fff;
+  border-color: #fff #45404b #45404b #fff;
+}
+.expedition-v23 .physical-backpack .assign-slot-buttons > button svg { color: #fff; }
+
+/* Routes and dialogs: textured stone frames, inset lists, crisp text. */
+.expedition-v23 .mc-route-popover {
+  background: #303030fa;
+  border-color: #9c9c9c;
+  box-shadow: inset 1px 1px #dedede, inset -2px -2px #141414, 0 0 0 2px #111, 4px 6px 0 #0007;
+  color: #f2f2f2;
+  backdrop-filter: none;
+  scrollbar-color: #858585 #262626;
+}
+.expedition-v23 .mc-route-popover > p,
+.expedition-v23 .mc-route-status { color: #c5c5c5; }
+.expedition-v23 .mc-route-popover .region-entry {
+  background: #202020;
+  border-color: #5c5c5c;
+  box-shadow: inset 1px 1px #111;
+}
+.expedition-v23 .mc-route-popover .region-entry.current {
+  background: #606060;
+  border-color: #ececec;
+}
+.expedition-v23 .mc-route-popover .region-entry:hover:not(:disabled) {
+  background: #525252;
+  border-color: #e0e0e0;
+}
+.expedition-v23 .mc-route-popover .region-entry b { color: #f5f5f5; text-shadow: 1px 1px #111; }
+.expedition-v23 .mc-route-popover .region-entry small { color: #c4c4c4; }
+.expedition-v23 .mc-route-popover .you-mark { color: #fff4ac; }
+
+.expedition-v23 .modal-backdrop {
+  background: #080808c9;
+  backdrop-filter: none;
+}
+.expedition-v23 .modal {
+  background-color: #333;
+  background-image: linear-gradient(#313131ee, #292929f2), var(--mc-ui-stone);
+  background-size: auto, 64px 64px;
+  border-color: #161616;
+  border-radius: 0;
+  box-shadow: inset 3px 3px #aaa, inset -3px -3px #111, 6px 8px 0 #0008;
+  color: #e4e4e4;
+  scrollbar-color: #969696 #262626;
+}
+.expedition-v23 .modal h2 { color: #fff; text-shadow: 2px 2px #151515; }
+.expedition-v23 .modal > p,
+.expedition-v23 .modal :is(.section-intro, .welcome-note, .label-hint) { color: #c9c9c9; }
+.expedition-v23 .modal .eyebrow { color: #ccc; }
+.expedition-v23 .modal form > label { color: #e1e1e1; }
+.expedition-v23 .modal input:not([type='range']) {
+  background: #161616;
+  border-color: #101010 #aaa #aaa #101010;
+  color: #fff;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #050505;
+}
+.expedition-v23 .modal input::placeholder { color: #aaa; }
+.expedition-v23 .modal input:not([type='range']):focus { outline-color: #ececec; }
+.expedition-v23 .modal :is(.sound-mixer label, .settings-row > span) { color: #ddd; }
+.expedition-v23 .modal .sound-mixer input { accent-color: #c6c6c6; }
+.expedition-v23 .modal .sound-mixer output { color: #fff; }
+.expedition-v23 .modal .settings-row { border-color: #7775; }
+.expedition-v23 .modal .settings-row :is(b, a, small) { color: #eee; }
+.expedition-v23 .modal .text-button { color: #e4e4e4; text-shadow: 1px 1px #111; }
+.expedition-v23 .modal .text-button:hover { color: #fff4ac; }
+.expedition-v23 .modal .danger-button {
+  background: #824b43;
+  color: #fff1e5;
+  border-color: #d4a59b #3c2521 #3c2521 #d4a59b;
+  text-shadow: 1px 1px #351712;
+}
+.expedition-v23 .modal-close {
+  background: #858585;
+  border-color: #dedede #393939 #393939 #dedede;
+  color: #fff;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #b6b6b6, inset -1px -1px #4a4a4a;
+}
+.expedition-v23 .modal-close:hover { background: #a0a0a0; color: #fff4ac; }
+.expedition-v23 .modal-symbol {
+  background: #4e4e4e;
+  color: #eee;
+  border-color: #aaa #202020 #202020 #aaa;
+  border-radius: 0;
+}
+.expedition-v23 .modal-symbol.danger { color: #ffc9a1; }
+.expedition-v23 .modal :is(.download-card, .history-round, .achievement-card) {
+  background: #242424;
+  border-color: #626262;
+  border-radius: 0;
+}
+
+.expedition-v23 .toast {
+  background: #262626f5;
+  border-left-color: #d3d3d3;
+  color: #f0f0f0;
+  box-shadow: inset 0 0 0 1px #74747455, 3px 3px 0 #0006;
+  backdrop-filter: none;
+}
+.expedition-v23 .toast.error { background: #402a24f5; border-left-color: #e49d78; }
+.expedition-v23 .toast.success { border-left-color: #a4d079; }
+.expedition-v23 .toast.mine { background: #32302af5; border-left-color: #d8c986; }
+.expedition-v23 .toast button { color: #ccc; }
+
+/* The website uses the same visual vocabulary as the playable client. */
+.site-experience {
+  --site-line: #a0a0a03b;
+  --site-muted: #b7b7b0;
+  --site-bright: #e6e6d5;
+  background-color: #101310;
+  background-image: radial-gradient(ellipse at 70% 0, #4c51322b, transparent 44%);
+}
+.site-experience .site-header {
+  background-color: #252525;
+  background-image: linear-gradient(#242424e8, #1b1b1bed), var(--mc-ui-stone);
+  background-size: auto, 64px 64px;
+  border-bottom-color: #101010;
+  box-shadow: inset 0 -2px #7777, 0 3px 0 #08080870;
+}
+.site-experience .site-brand > span { color: #f2f2f2; text-shadow: 2px 2px #111; }
+.site-experience .site-brand small { color: #bdbdbd; text-shadow: 1px 1px #111; }
+.site-experience .site-nav { border-top-color: #8f8f8f40; }
+.site-experience .site-nav > a { color: #ccc; text-shadow: 1px 2px #141414; }
+.site-experience .site-nav > a:hover { color: #fff6a8; }
+.site-experience .site-nav > a[aria-current='page'] { color: #fff; }
+.site-experience .site-nav > a[aria-current='page']::after {
+  background: #e7e7e7;
+  box-shadow: 0 1px #111;
+}
+.site-experience .site-version-pill {
+  background: #12121285;
+  color: #d3d3d3 !important;
+  border-color: #92929255;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #0006;
+}
+.site-experience :is(.home-hero h1, .site-page-intro h1) {
+  text-shadow: 2px 2px 0 #3d4534, 4px 4px 0 #080b08;
+}
+.site-experience .home-hero h1 em { color: #d9e9b4; }
+.site-experience .home-hero-text { color: #c3c8ba; }
+.site-experience .home-hero-meta { color: #a4ae98; }
+.site-experience :is(.home-edition, .home-floating-note, .home-demo-caption) {
+  border-radius: 0;
+  text-shadow: 1px 1px #111;
+}
+.site-experience .home-floating-note {
+  background: #252525f2;
+  border-color: #868686;
+  box-shadow: inset 1px 1px #c2c2c255, 3px 3px #0008;
+  color: #dedede;
+}
+.site-experience :is(.home-route-card, .home-structure-card, .home-asset, .download-resource-grid > a) {
+  border-color: #73796966;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #d6ddc414, inset -1px -1px #0008, 3px 3px #05080566;
+}
+.site-experience :is(.home-route-card, .home-structure-card, .home-asset, .download-resource-grid > a):hover {
+  border-color: #c1c8af;
+  box-shadow: inset 1px 1px #e6ebdc2b, inset -1px -1px #0008, 3px 3px #05080588;
+}
+.site-experience :is(.site-info-panel, .site-bottom-invitation, .download-hero, .release-entry) {
+  border-color: #7a806455;
+  border-radius: 0;
+  box-shadow: inset 1px 1px #dae2c112, inset -1px -1px #0005;
+}
+.site-experience .release-current {
+  border-color: #a6bc75;
+  box-shadow: inset 0 0 0 1px #d4e2ac25, 3px 3px #05080588;
+}
+.site-experience .site-footer { border-top-color: #858d744a; }
+.site-experience .site-footer nav { color: #bec4b4; }
+.site-experience .site-footer-fine { color: #a0a594; }
+.site-experience .site-skip-link {
+  background: #c6c6c6;
+  color: #161616 !important;
+  border-color: #fff #555 #555 #fff;
+  box-shadow: 0 0 0 2px #111;
+}
+
+/* Keyboard indication stays visible against both light inventory and dark stone. */
+.expedition-v23 :is(button, a, input):focus-visible,
+.site-experience :is(button, a, input):focus-visible {
+  outline-color: #fff1a3;
+}
+.expedition-v23 .physical-backpack :is(button, input):focus-visible {
+  outline-color: #262626;
+}
+.expedition-v23 .physical-backpack .backpack-item-details button:focus-visible {
+  outline-color: #fff1a3;
+}
+
+@media (max-width: 700px) {
+  .site-experience .site-nav > a {
+    background: #555;
+    box-shadow: inset 1px 1px #929292, inset -2px -2px #242424;
+    color: #eee;
+  }
+  .site-experience .site-nav > a[aria-current='page'] {
+    background: #777;
+    box-shadow: inset 1px 1px #dedede, inset -2px -2px #333;
+  }
+  .site-experience .site-nav > a[aria-current='page']::after { background: #eee; }
+}
+
+/* On a phone the expanded minimap occupies the compact music/boss HUD area.
+ * Its viewport is an isolated stacking context, so raising the map's own
+ * z-index cannot put it above those siblings. Hide only the overlapping HUD
+ * surfaces while the map is open; the mounted audio player keeps playing and
+ * all controls return as soon as the map is collapsed. */
+@media (max-width: 780px) {
+  body:has(.expedition-v23 .world-minimap.expanded) .audio-dock--game,
+  .expedition-v23 .mine-column:has(.world-minimap.expanded) > .dragon-banner,
+  .expedition-v23 .mine-column:has(.world-minimap.expanded) > .postdragon-banner {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expedition-v23 :is(.mc-button, .mc-drawer-toggle),
+  .site-experience :is(.home-primary, .home-secondary, .home-nav-play, .site-menu-toggle) {
+    transition: none;
+  }
+}

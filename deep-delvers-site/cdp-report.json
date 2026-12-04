@@ -1,0 +1,18 @@
+{
+  "consoleMsgs": [],
+  "exceptions": [
+    "Uncaught SyntaxError: Unexpected token '<'",
+    "Uncaught SyntaxError: Unexpected token '<'"
+  ],
+  "netFails": [],
+  "badResponses": [],
+  "allRequests": 39,
+  "byType": {
+    "Other": 1,
+    "Document": 1,
+    "Stylesheet": 4,
+    "Script": 8,
+    "Image": 13,
+    "Fetch": 12
+  }
+}

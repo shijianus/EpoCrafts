@@ -1,0 +1,36 @@
+线上 vs 本地镜像 对比报告
+========================
+线上: https://deep-delvers-2d-kit.lauraevuh.chatgpt.site/
+本地: http://localhost:8080/ (mirror/ 静态镜像 + server.mjs)
+
+文件级 sha256 对比（全部 322 个镜像文件逐一与线上重新拉取对比）:
+  - 318/322 逐字节完全一致
+  - 4 个 HTML 页（/ /play /guide /rules）唯一差异 = Cloudflare 每次响应注入的
+    随机 bot 挑战 token（window.__CF$cv$params 的 r/t 值），页面正文完全一致
+  - manifest.json 引用的 266 个素材 URL 全部存在且本地 200
+
+本地服务器全量校验（validate-assets.mjs）:
+  - 磁盘文件映射 URL + HTML/CSS/JS 内全部引用 URL 共 327 个 -> 327 个 200, 0 失败
+
+玩法端到端（gameplay-test.mjs，真实引擎 API）: 16/16 PASS
+  - /api/health、建房、join（本地矿工）、挖矿 8 格（石/铁/铜/红石入账，触发 TNT 引信）、
+    火把部署("火光映出绿色")、合成木镐、装备、市场购买、市场上架、
+    相同 requestId 重试幂等（repeated=true，只发货一次）、/api/history、
+    跨域 POST 被 403 拦截
+
+备注: 抓取期间线上曾重新部署（hash 文件名变化），已重新全量抓取当前版本，
+      本地为一致的完整快照。
+
+浏览器实测（headless Chrome 157 + CDP，真实点击游玩）
+==================================================
+修复: 镜像 HTML 中混入的 Cloudflare 挑战脚本已剔除；服务器对未知带扩展名路径返回 404（不再回退 HTML）
+
+- /play 加载: 134 张 <img> 全部渲染成功 (naturalWidth>0, 0 损坏), 100 个矿脉格子 (.mine-tile) 渲染
+- 控制台: 0 error / 0 warning / 0 exception / 0 HTTP>=400 / 0 请求失败
+- 冷启动新房间 (?room=coldXXX, 清空 localStorage):
+  填昵称"冷启动矿工" → 点"开始下矿" → 加入成功 (余额 36.73, 木镐×12, 初始背包)
+  → 真实点击 5 个矿脉格子 → 服务端 dug 0→5, mined=5, 背包新增 煤炭/青金石/石头/铜
+  → DOM data-dug="true" 格子数与服务端一致 (5), 控制台仍 0 错误
+- 持续会话房间 (webtest): 点击挖矿触发 TNT 引信爆炸 (-6.00/-9.16)、蜘蛛网禁锢 14 秒、
+  木镐崩坏提示、火把火光、市场购买、相邻区域"古迹废墟"渲染 — 全部正常
+- 首页 /: 395 张图片 0 损坏; /guide 24 张 0 损坏; /rules 正常; 截图见 shots/

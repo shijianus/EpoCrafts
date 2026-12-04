@@ -1,0 +1,24 @@
+{
+  "formatVersion": 1,
+  "version": "2.6.3",
+  "sourceCommit": "c6d46e19f459cbec6e23eb1920bfe866a957970b",
+  "sourceArchive": {
+    "file": "deep-delvers-v2.6.3-source.zip",
+    "bytes": 55170258,
+    "sha256": "a38ee6908693d95277e9bea67477f176a4129a1f6e3e00582662224f5fdf10be",
+    "fileCount": 579
+  },
+  "downloadPath": "/downloads/v2.6.3/deep-delvers-source.zip",
+  "checksums": {
+    "SHA256SUMS.txt": "b533ac268ca75aefd71883ca5c840967961dcd058ed0708c940320f0998c8606",
+    "acceptance.json": "ee0137823fb35c86f2e5d46324147ce322ddad33e18febf1bcd7443d5a61a3c6",
+    "balance.json": "d2eea019ea58f032871914da0797c79b824529efb551583debadd85ee6e79687",
+    "browser-acceptance.json": "72748f13f0bc2b34beeff594169c27a900c934082c7273fee7396b930ddd8216",
+    "deep-delvers-source.part-01": "059f7304da1fb09d970ac5dad4b42dfad18bcae20915098fbb710b8ab05cef20",
+    "deep-delvers-source.part-02": "2df795a636479f9a9093f6cd64cbc60d320122a232e377eb727d4976dde15678",
+    "deep-delvers-source.part-03": "1cd335a827367f286817bf3cebcfa14fdad70f10860dac34ce6acdc47e40e6b5",
+    "release.json": "e5df49efab82c78921228ba2b6139c4d208449ed2d5d4b7ccd1c4f0ce84b44f4",
+    "risk-balance.json": "00851a62489fb4603e10b98ef4de9027502395fbc2046194cb84e71b87cd3913",
+    "source-parts.json": "64c3cc1d2cf388028fb8b68cdd88af16df35f91bbd5011b524941a27b8ddd009"
+  }
+}

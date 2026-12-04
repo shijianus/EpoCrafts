@@ -1,0 +1,23 @@
+{
+  "version": "2.6.3",
+  "file": "deep-delvers-source.zip",
+  "bytes": 55170258,
+  "sha256": "a38ee6908693d95277e9bea67477f176a4129a1f6e3e00582662224f5fdf10be",
+  "parts": [
+    {
+      "file": "deep-delvers-source.part-01",
+      "bytes": 25165824,
+      "sha256": "059f7304da1fb09d970ac5dad4b42dfad18bcae20915098fbb710b8ab05cef20"
+    },
+    {
+      "file": "deep-delvers-source.part-02",
+      "bytes": 25165824,
+      "sha256": "2df795a636479f9a9093f6cd64cbc60d320122a232e377eb727d4976dde15678"
+    },
+    {
+      "file": "deep-delvers-source.part-03",
+      "bytes": 4838610,
+      "sha256": "1cd335a827367f286817bf3cebcfa14fdad70f10860dac34ce6acdc47e40e6b5"
+    }
+  ]
+}

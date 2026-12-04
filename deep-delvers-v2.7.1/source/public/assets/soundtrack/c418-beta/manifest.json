@@ -1,0 +1,984 @@
+{
+  "collection": "Minecraft - Volume Beta",
+  "artist": "C418",
+  "source": {
+    "type": "user_provided_purchased_album",
+    "filename": "Minecraft - Volume Beta.zip",
+    "bytes": 138108596,
+    "sha256": "4d3cef811bc724f337f0b9ed68f2f5bf72925ff5451424f20eecea4dd0875b1a"
+  },
+  "rights": {
+    "owner": "C418 / applicable rights holders",
+    "licenseClassification": "user-provided copyrighted recording; not CC0",
+    "publicGameRedistributionLicenseVerified": false,
+    "note": "The user states that they purchased all 30 tracks. This provenance records that statement; it does not assert that a purchase grants public game redistribution rights."
+  },
+  "bytePreservation": "Each staged MP3 is byte-for-byte identical to its corresponding uploaded ZIP member; filename normalization only.",
+  "validation": {
+    "zipCrc": "passed",
+    "pathSafety": "passed",
+    "fullAudioDecode": "30/30 passed",
+    "decoder": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "maxFileBytes": 14590253
+  },
+  "trackCount": 30,
+  "totalBytes": 138816620,
+  "totalDurationSeconds": 8456.359187,
+  "tracks": [
+    {
+      "titleFromFilename": "Alpha",
+      "originalFilename": "Alpha.mp3",
+      "file": "c418-beta-alpha.mp3",
+      "bytes": 9765750,
+      "sha256": "1ace71c350c0900e6205394bc7541c55931403b313cdcf670f22d8430794360d",
+      "zipCrc32": "cebd5cb2",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 603.036735,
+      "averageBitRate": 129554,
+      "decodedSeconds": 603.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Alpha",
+        "artist": "C418",
+        "track": "2",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Aria Math",
+      "originalFilename": "Aria Math.mp3",
+      "file": "c418-beta-aria-math.mp3",
+      "bytes": 5077920,
+      "sha256": "097db8db4638bd31f6adb5d6cb6a3a68bfc1a4ca99b98311c815c4b1c37946dd",
+      "zipCrc32": "434c0c86",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 310.047347,
+      "averageBitRate": 131023,
+      "decodedSeconds": 310.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Aria Math",
+        "artist": "C418",
+        "track": "13",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Ballad of the Cats",
+      "originalFilename": "Ballad of the Cats.mp3",
+      "file": "c418-beta-ballad-of-the-cats.mp3",
+      "bytes": 4525796,
+      "sha256": "46d2b7ea539bc0dc02e99aafcb27585269a4559e1c48011e34043f3da02c8ad7",
+      "zipCrc32": "f5da8a95",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 275.539592,
+      "averageBitRate": 131401,
+      "decodedSeconds": 275.5,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Ballad of the Cats",
+        "artist": "C418",
+        "track": "15",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Beginning 2",
+      "originalFilename": "Beginning 2.mp3",
+      "file": "c418-beta-beginning-2.mp3",
+      "bytes": 2933789,
+      "sha256": "648cab0bc8e4b5cd238a531edf90d9424e53d3d39f45e070c428244d5b0b2603",
+      "zipCrc32": "46ac2c1a",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 176.039184,
+      "averageBitRate": 133324,
+      "decodedSeconds": 176.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Beginning 2",
+        "artist": "C418",
+        "track": "17",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Biome Fest",
+      "originalFilename": "Biome Fest.mp3",
+      "file": "c418-beta-biome-fest.mp3",
+      "bytes": 6166704,
+      "sha256": "d65591551a9e54dcfec42229b6bcca5a8d8dc67390204103b2155c4bac1c239f",
+      "zipCrc32": "60973c18",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 378.096327,
+      "averageBitRate": 130479,
+      "decodedSeconds": 378.068367,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Biome Fest",
+        "artist": "C418",
+        "track": "8",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Blind Spots",
+      "originalFilename": "Blind Spots.mp3",
+      "file": "c418-beta-blind-spots.mp3",
+      "bytes": 5437783,
+      "sha256": "64fb0f668223e1ee694b6b7a9dc352012b0a9beefb92f62573dfd0ac85b7ec43",
+      "zipCrc32": "d5bc2ec4",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 332.538776,
+      "averageBitRate": 130818,
+      "decodedSeconds": 332.5,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Blind Spots",
+        "artist": "C418",
+        "track": "4",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Blocks",
+      "originalFilename": "Blocks.mp3",
+      "file": "c418-beta-blocks.mp3",
+      "bytes": 5605803,
+      "sha256": "48c3a815e1b282c635fb5884f28f4c643ee734a3d0c73f92f964ad86c50821c5",
+      "zipCrc32": "b61293f0",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 343.04,
+      "averageBitRate": 130732,
+      "decodedSeconds": 343.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Blocks",
+        "artist": "C418",
+        "track": "28",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Chirp",
+      "originalFilename": "Chirp.mp3",
+      "file": "c418-beta-chirp.mp3",
+      "bytes": 3109750,
+      "sha256": "71112324e22b0b1208df6a13b05473813b6474a7759fc92272ce05afc7e8034a",
+      "zipCrc32": "0e1a13c7",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 187.036735,
+      "averageBitRate": 133011,
+      "decodedSeconds": 186.987324,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Chirp",
+        "artist": "C418",
+        "track": "20",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Concrete Halls",
+      "originalFilename": "Concrete Halls.mp3",
+      "file": "c418-beta-concrete-halls.mp3",
+      "bytes": 4184741,
+      "sha256": "83c45bd3d6bc6ef8d7b9a76cd914844fc4aa424ceecb911c9d9040d52a17dcc4",
+      "zipCrc32": "92dba879",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 254.223673,
+      "averageBitRate": 131686,
+      "decodedSeconds": 254.177438,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Concrete Halls",
+        "artist": "C418",
+        "track": "7",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Dead Voxel",
+      "originalFilename": "Dead Voxel.mp3",
+      "file": "c418-beta-dead-voxel.mp3",
+      "bytes": 4853894,
+      "sha256": "592782c26cda242c0c85f8d00380fc87bf081e16947ab398d1cdce18ee20f3c5",
+      "zipCrc32": "868d75ec",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 296.045714,
+      "averageBitRate": 131166,
+      "decodedSeconds": 296.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Dead Voxel",
+        "artist": "C418",
+        "track": "3",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Dreiton",
+      "originalFilename": "Dreiton.mp3",
+      "file": "c418-beta-dreiton.mp3",
+      "bytes": 8069672,
+      "sha256": "8e3e950eb530970c11a855f62fc28d05f2407cd53ae52e07675d5924bb3e90cf",
+      "zipCrc32": "4b6f0486",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 497.031837,
+      "averageBitRate": 129885,
+      "decodedSeconds": 497.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Dreiton",
+        "artist": "C418",
+        "track": "18",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Eleven",
+      "originalFilename": "Eleven.mp3",
+      "file": "c418-beta-eleven.mp3",
+      "bytes": 1255683,
+      "sha256": "d62de06a569fafead78ee0e733859cacac1166f109df2be4d4806eb16e82c0d3",
+      "zipCrc32": "737f8a1f",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 71.157551,
+      "averageBitRate": 141172,
+      "decodedSeconds": 71.111043,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Eleven",
+        "artist": "C418",
+        "track": "25",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Far",
+      "originalFilename": "Far.mp3",
+      "file": "c418-beta-far.mp3",
+      "bytes": 3189580,
+      "sha256": "ecaeedcd97acd39935da84b752fe43f3b48ddfc2c09da55e00f3a9103e80f987",
+      "zipCrc32": "49ad21ec",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 192.026122,
+      "averageBitRate": 132881,
+      "decodedSeconds": 192.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Far",
+        "artist": "C418",
+        "track": "29",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Flake",
+      "originalFilename": "Flake.mp3",
+      "file": "c418-beta-flake.mp3",
+      "bytes": 2843092,
+      "sha256": "a128a5d0aa393ee7d74b2261d2a8aceb4b1387e46e0a8e35491da47e9c1e61de",
+      "zipCrc32": "311ff08f",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 170.370612,
+      "averageBitRate": 133501,
+      "decodedSeconds": 170.322585,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Flake",
+        "artist": "C418",
+        "track": "5",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Floating Trees",
+      "originalFilename": "Floating Trees.mp3",
+      "file": "c418-beta-floating-trees.mp3",
+      "bytes": 4035948,
+      "sha256": "23d07cd0bc23c36177067003831194bc4b174bb389bd95862dbd0d39e0fe3a3b",
+      "zipCrc32": "339d14f8",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 244.924082,
+      "averageBitRate": 131826,
+      "decodedSeconds": 244.875011,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Floating Trees",
+        "artist": "C418",
+        "track": "12",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Haunt Muskie",
+      "originalFilename": "Haunt Muskie.mp3",
+      "file": "c418-beta-haunt-muskie.mp3",
+      "bytes": 5904643,
+      "sha256": "dea5a346e3fea558300bad49af4548df84c46bc2cf12865156b15b9264253d0a",
+      "zipCrc32": "f5f26362",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 361.717551,
+      "averageBitRate": 130591,
+      "decodedSeconds": 361.677052,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Haunt Muskie",
+        "artist": "C418",
+        "track": "10",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Intro",
+      "originalFilename": "Intro.mp3",
+      "file": "c418-beta-intro.mp3",
+      "bytes": 4536663,
+      "sha256": "640e2449bb72b6e6d46f003e2759284d8a01681b243ca32d9ac2c6e6d7102ec9",
+      "zipCrc32": "ac8a1e6b",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 276.218776,
+      "averageBitRate": 131393,
+      "decodedSeconds": 276.187506,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Intro",
+        "artist": "C418",
+        "track": "30",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Ki",
+      "originalFilename": "Ki.mp3",
+      "file": "c418-beta-ki.mp3",
+      "bytes": 1589633,
+      "sha256": "e40f2ba8ab181f37c6a6ad5f2eadb4340e0844acd2723466569c952bfbb1ba5c",
+      "zipCrc32": "2f019220",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 92.029388,
+      "averageBitRate": 138184,
+      "decodedSeconds": 92.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Ki",
+        "artist": "C418",
+        "track": "1",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Kyoto",
+      "originalFilename": "Kyoto.mp3",
+      "file": "c418-beta-kyoto.mp3",
+      "bytes": 4101985,
+      "sha256": "20d6510a6e8306bb69e8df1d932762ce826bd728dfd11cfa99025fbbea981bc4",
+      "zipCrc32": "05a92b6b",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 249.051429,
+      "averageBitRate": 131763,
+      "decodedSeconds": 249.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Kyoto",
+        "artist": "C418",
+        "track": "14",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Mall",
+      "originalFilename": "Mall.mp3",
+      "file": "c418-beta-mall.mp3",
+      "bytes": 3285711,
+      "sha256": "235b5b8fbdeaeeb70d2fde707206b4e221fd994c88257a91c554fa92a23d5e5b",
+      "zipCrc32": "abb9aebe",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 198.034286,
+      "averageBitRate": 132733,
+      "decodedSeconds": 198.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Mall",
+        "artist": "C418",
+        "track": "27",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Mellohi",
+      "originalFilename": "Mellohi.mp3",
+      "file": "c418-beta-mellohi.mp3",
+      "bytes": 1685763,
+      "sha256": "a2917176a189d87dd85ea54b0c4f5550e41039f87fd3e2e69b9c0478cd4ae321",
+      "zipCrc32": "346a353d",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 98.037551,
+      "averageBitRate": 137560,
+      "decodedSeconds": 98.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Mellohi",
+        "artist": "C418",
+        "track": "22",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Moog City 2",
+      "originalFilename": "Moog City 2.mp3",
+      "file": "c418-beta-moog-city-2.mp3",
+      "bytes": 2997737,
+      "sha256": "9483c637bf483968f9b0965ef8d41f68be94337df55cba35d1453b3d3bddc6c2",
+      "zipCrc32": "fa644af2",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 180.035918,
+      "averageBitRate": 133206,
+      "decodedSeconds": 180.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Moog City 2",
+        "artist": "C418",
+        "track": "6",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Mutation",
+      "originalFilename": "Mutation.mp3",
+      "file": "c418-beta-mutation.mp3",
+      "bytes": 3077985,
+      "sha256": "ed56c556c7ca29087fde3b17056eb041abbb1fd7f231310806b606b48be6c0c1",
+      "zipCrc32": "f0995cfc",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 185.051429,
+      "averageBitRate": 133065,
+      "decodedSeconds": 185.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Mutation",
+        "artist": "C418",
+        "track": "9",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Stal",
+      "originalFilename": "Stal.mp3",
+      "file": "c418-beta-stal.mp3",
+      "bytes": 2549685,
+      "sha256": "f81cb43bd21f2985e9ec6243522ac4fd85cec32dc5fb251a3aec6236dff5ca1a",
+      "zipCrc32": "83f60c4f",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 152.032653,
+      "averageBitRate": 134165,
+      "decodedSeconds": 152.0,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Stal",
+        "artist": "C418",
+        "track": "23",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Strad",
+      "originalFilename": "Strad.mp3",
+      "file": "c418-beta-strad.mp3",
+      "bytes": 3137754,
+      "sha256": "e18f1071306c96e325a427e648e9b577d670d6e3cc4db8f15518a178f81756dc",
+      "zipCrc32": "bf1da841",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 188.786939,
+      "averageBitRate": 132964,
+      "decodedSeconds": 188.75,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Strad",
+        "artist": "C418",
+        "track": "24",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Taswell",
+      "originalFilename": "Taswell.mp3",
+      "file": "c418-beta-taswell.mp3",
+      "bytes": 8365587,
+      "sha256": "2549ab9b57c26557636d759ad9ff3e3ff5d9af30060ffde7cdeb84de36550f79",
+      "zipCrc32": "86e7af85",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 515.526531,
+      "averageBitRate": 129818,
+      "decodedSeconds": 515.5,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Taswell",
+        "artist": "C418",
+        "track": "16",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "The End",
+      "originalFilename": "The End.mp3",
+      "file": "c418-beta-the-end.mp3",
+      "bytes": 14590253,
+      "sha256": "36f95126592319c005ec0cc672c6734cd40495dd9e1bc4dddeba5be65dbcd45e",
+      "zipCrc32": "4de5a5ca",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 904.568163,
+      "averageBitRate": 129036,
+      "decodedSeconds": 904.528322,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "The End",
+        "artist": "C418",
+        "track": "19",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Wait",
+      "originalFilename": "Wait.mp3",
+      "file": "c418-beta-wait.mp3",
+      "bytes": 3869600,
+      "sha256": "39f0bb2dbac4919c666fe4738809156a1029541594cd8001a346a448f6585df7",
+      "zipCrc32": "c65bd081",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 234.527347,
+      "averageBitRate": 131996,
+      "decodedSeconds": 234.484376,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Wait",
+        "artist": "C418",
+        "track": "21",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Ward",
+      "originalFilename": "Ward.mp3",
+      "file": "c418-beta-ward.mp3",
+      "bytes": 4119958,
+      "sha256": "0082ee282de566c82df8f2f29f9a902c515fbf480d25837182e08332211db6ce",
+      "zipCrc32": "dcae7d15",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 250.174694,
+      "averageBitRate": 131746,
+      "decodedSeconds": 250.13898,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Ward",
+        "artist": "C418",
+        "track": "26",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    },
+    {
+      "titleFromFilename": "Warmth",
+      "originalFilename": "Warmth.mp3",
+      "file": "c418-beta-warmth.mp3",
+      "bytes": 3947758,
+      "sha256": "20ba7713c71edb3ef6a1b6d7ab54d3d3103d6715c2ad83a7c42caf5c196a1252",
+      "zipCrc32": "bcae5980",
+      "codec": "mp3",
+      "sampleRate": 44100,
+      "channels": 2,
+      "durationSeconds": 239.412245,
+      "averageBitRate": 131914,
+      "decodedSeconds": 239.379342,
+      "completeDecode": {
+        "result": "passed",
+        "exitCode": 0,
+        "endMarker": "end"
+      },
+      "tags": {
+        "title": "Warmth",
+        "artist": "C418",
+        "track": "11",
+        "album": "Minecraft - Volume Beta",
+        "album_artist": "C418",
+        "date": "2013"
+      },
+      "additionalTagKeys": [
+        "comment"
+      ],
+      "attachedArtworkStreams": 1
+    }
+  ],
+  "sceneAssignments": {
+    "camp": "c418-beta-beginning-2",
+    "explore": "c418-beta-mutation",
+    "surface": "c418-beta-blind-spots",
+    "sand": "c418-beta-moog-city-2",
+    "mesa": "c418-beta-strad",
+    "crystal": "c418-beta-aria-math",
+    "archive": "c418-beta-alpha",
+    "trail_ruins": "c418-beta-ki",
+    "mineshaft": "c418-beta-blocks",
+    "trial_chamber": "c418-beta-haunt-muskie",
+    "stronghold": "c418-beta-dreiton",
+    "dungeon": "c418-beta-mellohi",
+    "ancient_city": "c418-beta-intro",
+    "deep": "c418-beta-taswell",
+    "lush": "c418-beta-biome-fest",
+    "dripstone": "c418-beta-floating-trees",
+    "nether": "c418-beta-dead-voxel",
+    "warped": "c418-beta-concrete-halls",
+    "crimson": "c418-beta-warmth",
+    "soul": "c418-beta-ballad-of-the-cats",
+    "basalt": "c418-beta-kyoto",
+    "end": "c418-beta-the-end"
+  },
+  "sceneAssignmentNote": "Deep Delvers scene assignments are design choices, not Minecraft original playback rules."
+}

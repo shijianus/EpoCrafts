@@ -1,0 +1,22 @@
+/* v2.6: light, depth and motion stay outside the interactive map. */
+.cave-light-shafts{position:absolute;inset:0;overflow:hidden;opacity:.55;mix-blend-mode:screen}
+.cave-light-shafts i{position:absolute;top:-18%;left:12%;width:16%;height:110%;transform:rotate(24deg);transform-origin:top;background:linear-gradient(180deg,color-mix(in srgb,var(--cave-light) 17%,transparent),transparent 82%);clip-path:polygon(40% 0,53% 0,100% 100%,0 100%);filter:blur(12px);animation:shaft-breathe 15s ease-in-out infinite alternate}
+.cave-light-shafts i:nth-child(2){left:72%;width:10%;opacity:.6;transform:rotate(-28deg);animation-delay:-7s}
+.cave-light-shafts i:nth-child(3){left:47%;width:7%;opacity:.2;transform:rotate(9deg);animation-delay:-12s}
+.cave-theme-geode .cave-light-shafts{opacity:.85}.cave-theme-ancient .cave-light-shafts{opacity:.22}.cave-theme-end .cave-light-shafts{opacity:.65}
+.cave-atmosphere-v25 .cave-ground-fog{height:34%;opacity:.8}
+.atmosphere-drops{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.atmosphere-drops i{position:absolute;top:10%;width:1px;height:13px;background:linear-gradient(transparent,#b8e5ed88);opacity:0;animation:cave-drop 5s linear infinite}
+.immersion-danger .cave-lit-haze{background:radial-gradient(ellipse at 6% 50%,#b2612833,transparent 35%),radial-gradient(ellipse at 94% 62%,#cf7d2729,transparent 32%)}
+.immersion-boss .cave-lit-haze{background:radial-gradient(ellipse at 6% 50%,#a83e583d,transparent 42%),radial-gradient(ellipse at 94% 62%,#8e60d83a,transparent 38%)}
+.immersion-crystal .cave-ground-fog{background:radial-gradient(ellipse,#a589c928,transparent 68%)}
+.game-audio-state{color:#c8e49c;font-size:.8rem;white-space:nowrap}
+.guide-shell .practice-page{min-height:0;padding-top:1.5rem;padding-bottom:6rem}
+.guide-shell .practice-header h2{font-size:clamp(1.5rem,3vw,2.2rem)}
+.rules-page .site-header{max-width:1440px;margin:auto}
+.rules-page{padding-bottom:85px}
+.rules-version-note{padding:.8rem 1rem;border:1px solid #cceca82b;background:#cceca809;font-size:.875rem;line-height:1.8;color:#c6cfbb}
+@keyframes shaft-breathe{from{opacity:.45;translate:-1% 0}to{opacity:.9;translate:1% 0}}
+@keyframes cave-drop{0%,74%{opacity:0;translate:0 -35px}76%{opacity:.6}97%{opacity:.12}100%{opacity:0;translate:0 65vh}}
+@media(max-width:700px){.cave-light-shafts i{filter:none}.cave-light-shafts{opacity:.3}.atmosphere-drops i:nth-child(n+4){display:none}.guide-shell .practice-header{padding-top:.5rem}}
+@media(prefers-reduced-motion:reduce){.cave-light-shafts i,.atmosphere-drops i{animation:none}.atmosphere-drops{display:none}}

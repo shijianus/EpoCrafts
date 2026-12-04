@@ -1,0 +1,882 @@
+{
+  "reportType": "interactive_local_and_published_production_build_browser_observations",
+  "title": "深矿小队 v2.6.4 本地与正式发布浏览器实测记录",
+  "applicationVersion": "2.6.4",
+  "gameplayVersion": "2.5.2",
+  "worldSchemaVersion": 9,
+  "siteUrl": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+  "testedPreviewUrl": "http://127.0.0.1:4173",
+  "testedSourceCommit": "955df803afcd25e2d23299ed647f18620a0d5dc4",
+  "environment": {
+    "deployment": "本地生产构建检查及首次 V2.6.4 正式发布的实际浏览器验证均已完成；范围以本报告逐项记录为准。",
+    "server": "由 Sites 管理的本地 Wrangler 生产构建预览",
+    "storage": "本地检查使用明示 QA 准备；正式站仅通过正常 UI 操作既有 qa-live-263 测试房间，没有对正式站 seed 或直接修改数据库。",
+    "browser": "Chrome CDP",
+    "timezone": "America/Los_Angeles",
+    "physicalMobileDevice": false,
+    "method": "实际页面和游戏 UI 操作；桌面区域通过小地图或传送门进入。尺寸来自实际页面和 Chrome 内 iframe CSS 视口测量；自然进局与挖矿、火把、刷新发生在夹具补充之前。",
+    "publishedSiteUrl": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+    "publishedSiteAccessMode": "public"
+  },
+  "provenance": {
+    "sourceCommitNote": "正式网站实际被测来源提交为 955df803afcd25e2d23299ed647f18620a0d5dc4。后续计划只更新本报告、README 等记录并重新封包；这类记录提交不替代本次实际被测来源。",
+    "fixtures": "自然游玩记录完成后，才用本地 seed-local-qa 补充高阶资源、地形与门。此后的夹具数值不计作自然游玩收益。",
+    "automatedTestRelationship": "本文件只记录本轮实际浏览器观察；与自动化回归分别记录，不将下列手工观察算入自动化 cases。",
+    "historicalV263": {
+      "version": "2.6.3",
+      "publicationRecord": "public/release-archive/2.6.3/publication.json",
+      "publicRecordUrl": "/release-archive/2.6.3/publication.json",
+      "scope": "新站 V2.6.3 的正式发布与线上实测是独立历史证据，不计为 V2.6.4 已发布或已完成线上验收。"
+    },
+    "postPublicationRecordPackage": {
+      "scope": "后续仅将实际发布后的报告和说明封入源码包，应用 runtime 指纹保持原值。",
+      "testedRuntimeSourceCommit": "955df803afcd25e2d23299ed647f18620a0d5dc4",
+      "finalSourceIdentityUrl": "/downloads/release.json",
+      "finalArchiveVerification": "最终交付前另行实际下载核对，并在独立交付记录中记录最终大小、文件数、CRC 与 SHA，避免源码包自引用。"
+    }
+  },
+  "summary": {
+    "result": "passed",
+    "completionNote": "本报告列出的本地生产构建操作和首次正式 V2.6.4 发布实测已通过，包含 9 页导航、旧存档保留与继续挖矿、桌面背包、官方音乐互斥及两个完整源码包的实际下载校验。此结果仅覆盖已记录范围，不声明全部要求、全部玩法、设备或运行条件都已满足。",
+    "universalSuccessClaim": false,
+    "productionV264Verified": true,
+    "currentBuildBoundary": "正式实测对应来源 955df803afcd25e2d23299ed647f18620a0d5dc4 与平台原生版本 2。首次正式源码包尚未封入本份发布后报告；后续纯记录封包的最终身份由 /downloads/release.json 及独立下载核验记录提供。",
+    "browserObservedRegionCount": 17,
+    "localChecksResult": "passed"
+  },
+  "observations": {
+    "naturalPlay": {
+      "status": "observed",
+      "room": "qa-v264",
+      "nickname": "方块世界验收",
+      "fixtureResourcesUsed": false,
+      "joinBalance": 36.73,
+      "mine": {
+        "tile": "1,1",
+        "drop": "木棍",
+        "reward": 1.79,
+        "balance": 38.52,
+        "woodPickDurability": [
+          2,
+          1
+        ]
+      },
+      "hiddenTnt": {
+        "tile": "1,1",
+        "observedAfterMining": true,
+        "recordPanelReportedTntTrigger": true,
+        "recordPanelFuseSeconds": 3,
+        "penalty": 6,
+        "balanceAfterExplosion": 32.52,
+        "regionalTrackRemained": "深处的回响",
+        "combatMusicSwitched": false,
+        "scope": "实际触发的这次隐藏 TNT 与爆炸观察；引信秒数来自记录面板，不补造逐帧或精确耗时测量。"
+      },
+      "torchPlaced": {
+        "tile": "1,1",
+        "quantity": [
+          4,
+          3
+        ],
+        "risk": "黄色"
+      },
+      "reload": {
+        "balance": 32.52,
+        "torchQuantity": 3,
+        "placedTorchRetained": true
+      }
+    },
+    "layout": {
+      "desktop": {
+        "status": "observed",
+        "viewport": [
+          1363,
+          936
+        ],
+        "hotbarClosed": {
+          "cells": 10,
+          "includesChestSlotE": true,
+          "widthRange": [
+            69.59,
+            69.61
+          ],
+          "height": 69.61
+        },
+        "hotbarBagOpen": {
+          "cells": 10,
+          "includesChestSlotE": true,
+          "widthRange": [
+            58.59,
+            58.61
+          ],
+          "height": 58.61
+        },
+        "drawerWidth": 660,
+        "inventory": {
+          "columns": 9,
+          "rows": 3,
+          "internalHotbar": 9
+        },
+        "selectedTorch": {
+          "newItemTooltipVisible": true,
+          "quickSlotActionVisible": "放入快捷位",
+          "scope": "已观察到选择火把后的物品提示和操作入口；未据此声称已执行所有物品操作。"
+        },
+        "finalRebuildRecheck": {
+          "status": "passed",
+          "scope": "顶栏新规则修正后的生产构建已重新打开验证，computed style 显示灰色石材表面生效；尺寸按各次实际测量记录。"
+        }
+      },
+      "responsive": {
+        "status": "passed",
+        "method": "Chrome 内 iframe 的 CSS 视口",
+        "physicalMobileDevice": false,
+        "viewportsObserved": [
+          [
+            390,
+            844
+          ],
+          [
+            320,
+            844
+          ],
+          [
+            960,
+            844
+          ]
+        ],
+        "mobile390": {
+          "viewport": [
+            390,
+            844
+          ],
+          "hotbarClosed": {
+            "cells": 10,
+            "includesChestSlotE": true,
+            "cellSize": [
+              33,
+              33
+            ]
+          },
+          "bagOpen": {
+            "drawerWidth": 374,
+            "inventoryCells": 27,
+            "inventoryColumns": 9,
+            "cellWidthApprox": 34.55,
+            "cellHeightApprox": 34.55
+          },
+          "bodyScrollWidth": 390
+        },
+        "mobile320": {
+          "viewport": [
+            320,
+            844
+          ],
+          "hotbarClosed": {
+            "cells": 10,
+            "includesChestSlotE": true,
+            "cellSize": [
+              26,
+              26
+            ]
+          },
+          "bagOpen": {
+            "drawerWidth": 304,
+            "inventoryCells": 27,
+            "inventoryColumns": 9,
+            "cellWidthApprox": 26.77
+          },
+          "bodyScrollWidth": 320
+        },
+        "tablet960": {
+          "viewport": [
+            960,
+            844
+          ],
+          "hotbarClosed": {
+            "cells": 10,
+            "includesChestSlotE": true,
+            "widthRange": [
+              69.59,
+              69.61
+            ],
+            "squareCells": true
+          },
+          "bagOpen": {
+            "drawerWidth": 660,
+            "inventoryCells": 27,
+            "inventoryColumns": 9,
+            "cellWidthApprox": 64.22
+          },
+          "bodyScrollWidth": 960
+        },
+        "scope": "已列 390/320/960 iframe CSS 视口尺寸测量，以及修复后 390/320 小地图实际选区、收起恢复浮层和 390 背包复验均通过。范围仅限所述 Chrome CSS 视口，不是原生手机或全部浏览器认证。",
+        "measuredGeometryStatus": "passed"
+      },
+      "defectsFoundAndFixes": [
+        {
+          "area": "游戏顶栏",
+          "observedDefect": "新顶栏表面仍被旧 CSS 的较高优先级规则覆盖。",
+          "fixReportedApplied": "已调整新规则 specificity。",
+          "postFixVerification": {
+            "status": "passed",
+            "productionRebuilt": true,
+            "specificityOverrideEffective": true,
+            "computedAppearance": "灰色石材顶栏",
+            "note": "更高 specificity 的规则在重建后的实际页面 computed style 中生效。"
+          }
+        },
+        {
+          "area": "390 px 展开小地图与音频浮条",
+          "observedDefect": "展开的小地图中 ancient 目标被 audio-dock 遮挡，目标交互受阻。",
+          "viewportWidth": 390,
+          "targetRect": {
+            "target": "ancient",
+            "x": 142.59,
+            "y": 145.19,
+            "width": 30.39,
+            "height": 18.59
+          },
+          "audioDockRect": {
+            "x": 136,
+            "y": 112,
+            "width": 242,
+            "height": 51.3
+          },
+          "observedFallback": {
+            "position": "小地图左侧起点",
+            "targetRegion": "r-1",
+            "notCovered": true,
+            "navigationSucceeded": true
+          },
+          "fixStatus": "fixed",
+          "postFixVerification": {
+            "status": "passed",
+            "productionRebuilt": true,
+            "mobile390": {
+              "viewportWidth": 390,
+              "expandedMapRegionCount": 13,
+              "expandedComputedDisplay": {
+                "audioDock": "none",
+                "boss": "none"
+              },
+              "actualTargetSelected": "前往远古 4,2",
+              "targetCoordinates": [
+                4,
+                2
+              ],
+              "navigationSucceeded": true,
+              "primaryRegionAfterSelection": "深层·远古城市",
+              "collapsedComputedDisplay": {
+                "audioDock": "block",
+                "boss": "flex"
+              },
+              "audioActionAfterCollapse": "暂停声景",
+              "regionalTrackAfterCollapse": "沉睡之城",
+              "musicStoppedByMapInteraction": false
+            },
+            "mobile320": {
+              "viewportWidth": 320,
+              "mapExpanded": true,
+              "actualTargetSelected": "晶洞 2,2",
+              "targetCoordinates": [
+                2,
+                2
+              ],
+              "navigationSucceeded": true
+            },
+            "followup390": {
+              "mapCollapsedBeforeOpeningBag": true,
+              "viewportWidth": 390,
+              "drawerWidth": 374,
+              "bodyScrollWidth": 390,
+              "regionalTrack": "紫晶的潮汐"
+            },
+            "scope": "修复后的生产构建中实际展开、选区、收起及再次打开背包；确认所列浮层显示状态、导航结果、音乐状态与宽度。"
+          },
+          "fixReportedApplied": "展开小地图时音频浮条与首领浮层隐藏；收起后恢复显示，音乐播放状态保留。"
+        }
+      ]
+    },
+    "localFixtureBoundary": {
+      "preparedAfterNaturalPlay": true,
+      "tool": "seed-local-qa",
+      "scope": [
+        "高阶资源",
+        "地形",
+        "门"
+      ],
+      "localOnly": true,
+      "fixtureBalancesAreNaturalProgress": false,
+      "note": "以下战斗、区域和维度访问、背包分页以及珍珠 QA 发生在本地准备之后；数值、资源与进度不作为自然游玩收益。"
+    },
+    "combatAndMusic": {
+      "status": "observed",
+      "naturalProgress": false,
+      "skeleton": {
+        "initialSkeletonStillPresentAfterFixtureSetup": true,
+        "soundscapeEnabledBeforeAttack": true,
+        "actualAttacks": 2,
+        "killed": true,
+        "combatTrack": "危险正在靠近",
+        "combatSceneLabel": "怪物交战"
+      },
+      "mineshaftTransition": {
+        "method": "实际使用小地图进入矿井",
+        "regionalTrack": "铁轨尽头的灯",
+        "regionSceneLabel": "废弃矿井"
+      },
+      "scope": "实际记录真实骷髅交战触发战斗曲，以及随后进入矿井显示该区域曲目。未把本轮未记录的全部音乐场景、主观逐首听感或转场波形视为已通过。"
+    },
+    "scenery": {
+      "status": "passed",
+      "actualRegionsObserved": [
+        "surface",
+        "trail_ruins",
+        "mineshaft",
+        "trial_chamber",
+        "dungeon",
+        "lush",
+        "amethyst_geode",
+        "dripstone",
+        "deep",
+        "ancient_city",
+        "stronghold",
+        "nether",
+        "crimson",
+        "warped",
+        "soul",
+        "basalt",
+        "end"
+      ],
+      "featuresObserved": [
+        "矿井木梁与端面",
+        "木梁连接处",
+        "接触阴影",
+        "中央矿格之外的外部轨道"
+      ],
+      "centralMiningGridUsable": true,
+      "coverageBoundary": "上列 17 种区域均在本轮实际浏览器内进入并观察。cave、sand、mesa 仅有静态图集观察，不计作浏览器验收。",
+      "entryMethod": "实际桌面小地图与传送门",
+      "browserObservedRegionCount": 17,
+      "staticAtlasOnlyRegions": [
+        "cave",
+        "sand",
+        "mesa"
+      ]
+    },
+    "pearl": {
+      "status": "passed",
+      "ownPearl": {
+        "status": "passed",
+        "naturalProgress": false,
+        "actualMineButtonClicked": true,
+        "sourceRegion": "r-21",
+        "sourceTileUi": "1,1",
+        "diamondPickDurability": [
+          100,
+          99
+        ],
+        "observedPhases": [
+          "emerge",
+          "flight",
+          "reveal"
+        ],
+        "phaseObservationMethod": "实际挖掘后在 DOM 中逐阶段观察",
+        "targetRegion": "r-79",
+        "targetTerrain": "深板岩",
+        "targetCoordinates": [
+          1,
+          4
+        ],
+        "targetBecameVisible": true,
+        "retriggerObserved": false
+      },
+      "remotePearl": {
+        "status": "passed",
+        "naturalProgress": false,
+        "fixtureCommand": "scripts/seed-local-qa.mjs --local --room qa-v264 --remote-pearl",
+        "method": "独立 HTTP session 调用生产 handleGameRequest 并持久化本地数据库；实际浏览器观察共享发现，不是第二个实体浏览器。",
+        "actorName": "远端验收矿工",
+        "actorIsDifferentFromBrowserPlayer": true,
+        "sourceRegion": "r-1",
+        "sourceTileUi": "2,1",
+        "observerRegion": "r-21",
+        "observerRegionTitle": "浅层 · 古迹废墟",
+        "observerViewportWidth": 390,
+        "observedPhases": [
+          "flight",
+          "reveal"
+        ],
+        "phaseObservationMethod": "实际浏览器 DOM 中观察共享通知及 primary 区域",
+        "flightMessage": "远端验收矿工 · 抛出末影珍珠 主世界0,1全矿局共享",
+        "arrivalMessageObservedParts": [
+          "新区域已显现",
+          "中层 · 岩石矿带"
+        ],
+        "targetRegion": "r-96",
+        "targetCoordinates": [
+          0,
+          1
+        ],
+        "targetName": "中层 · 岩石矿带",
+        "primaryRegionTitleAtPhases": {
+          "flight": "浅层 · 古迹废墟",
+          "reveal": "浅层 · 古迹废墟"
+        },
+        "observerStayedInOwnRegion": true,
+        "cameraForcedToTarget": false,
+        "scope": "验证独立 HTTP 身份到实际 390 px 浏览器的共享通知、飞行/显现阶段和观察者镜头不强制切区；不是两台实体浏览器、设备或正式站压力测试。"
+      },
+      "scope": "本轮自己的出土、飞行与显现，以及独立 HTTP 身份到实际浏览器的共享发现均有实际观察。远端测试只覆盖明确列出的阶段、通知和镜头停留结果。"
+    },
+    "completeSourceDownload": {
+      "status": "passed",
+      "environment": "正式网站完整 ZIP 下载",
+      "currentV264Archive": {
+        "status": "passed",
+        "releaseStage": "first_production_release_before_post_publication_report_repack",
+        "downloadPath": "/downloads/deep-delvers-source.zip",
+        "bytes": 111218699,
+        "fileCount": 601,
+        "crc": "passed",
+        "sha256": "cfa5249371e1f26caa7b35fe82733fedcaae9b18bab9dd6a6100bd8852634bd0",
+        "scope": "首次正式发布的 V2.6.4 完整包已实际下载并校验。该包生成于封入本份发布后报告之前；此 SHA 不是后续最终记录封包的 SHA。"
+      },
+      "historicalV263DownloadFromV264": {
+        "status": "passed",
+        "downloadPath": "/downloads/v2.6.3/deep-delvers-source.zip",
+        "bytes": 55170258,
+        "fileCount": 579,
+        "crc": "passed",
+        "sha256": "a38ee6908693d95277e9bea67477f176a4129a1f6e3e00582662224f5fdf10be",
+        "matchesFrozenOriginal": true
+      },
+      "finalRecordPackage": {
+        "status": "tracked_separately",
+        "metadataUrl": "/downloads/release.json",
+        "downloadPath": "/downloads/deep-delvers-source.zip",
+        "checksumEmbeddedInThisReport": false,
+        "verificationRecord": "最终交付前另行实际下载校验，并记录在独立交付文件中。",
+        "scope": "含本份发布后报告的最终源码包身份由发布清单提供；不将首次正式包的 cfa524… 校验值冒充最终包，也不在源码包中写入它自身的最终 SHA。"
+      }
+    },
+    "inventoryPagination": {
+      "status": "passed",
+      "naturalProgress": false,
+      "itemGroupsAtPaginationCheck": 56,
+      "pageObservation": "背包分页 2/3 操作成功。",
+      "laterItemGroupsDuringPearlQa": 58,
+      "scope": "本地夹具资源阶段的分页与物资组数观察；不计作自然游玩收益。"
+    },
+    "dimensionTravel": {
+      "status": "passed",
+      "naturalProgress": false,
+      "end": {
+        "region": "r-e69",
+        "bossHpObserved": 500,
+        "bossAttacked": false,
+        "returnedToOverworld": true,
+        "scope": "正常往返末地与主世界；没有攻击末影龙，不记为末影龙战斗或击杀验收。"
+      },
+      "nether": {
+        "biomesVisited": [
+          "nether",
+          "crimson",
+          "warped",
+          "soul",
+          "basalt"
+        ],
+        "returnedToOverworld": true
+      }
+    },
+    "consoleWindow": {
+      "status": "observed",
+      "requestedLimit": 100,
+      "retrieved": 50,
+      "levels": [
+        "error"
+      ],
+      "applicationErrorsObserved": 0,
+      "excluded": "实际返回的 50 条全部来自 chrome-extension 浏览器扩展。",
+      "scope": "仅限本次请求的最近 100 条 error 窗口及实际返回的 50 条；不据此声称所有设备或全部历史无错误。",
+      "environment": "本地生产预览；正式站控制台窗口另列于 productionSmokeTest。"
+    },
+    "productionSmokeTest": {
+      "status": "passed",
+      "environment": "公开的正式网站",
+      "url": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+      "visibleApplicationVersion": "2.6.4",
+      "testedSourceCommit": "955df803afcd25e2d23299ed647f18620a0d5dc4",
+      "navigation": {
+        "status": "passed",
+        "method": "实际点击页面导航链接",
+        "routes": [
+          "/",
+          "/structures",
+          "/atlas",
+          "/guide",
+          "/rules",
+          "/versions",
+          "/downloads",
+          "/music",
+          "/play"
+        ],
+        "independentRoutesObserved": 9,
+        "navigationUsable": true
+      },
+      "existingV263Save": {
+        "room": "qa-live-263",
+        "balance": 42.3,
+        "torchQuantity": 5,
+        "activeWoodPickUses": 1,
+        "previouslyMinedTile": "1,1",
+        "previouslyMinedTileRetained": true
+      },
+      "continuedNaturalPlay": {
+        "method": "正式站正常 UI 操作，没有高阶资源夹具或直接改库。",
+        "minedTile": "2,1",
+        "drop": "铁锭",
+        "balanceBefore": 42.3,
+        "balanceAfter": 45.84,
+        "originalWoodPickBroke": true,
+        "spareWoodPickAutoEquipped": true,
+        "equippedSpareWoodPickUses": 2,
+        "afterReload": {
+          "balance": 45.84,
+          "torchQuantity": 5,
+          "tile": "2,1",
+          "tileState": "已拿走",
+          "minedTileRetained": true
+        }
+      },
+      "desktopLayout": {
+        "drawerWidth": 660,
+        "externalHotbarCells": 10,
+        "cellWidthRange": [
+          58.59,
+          58.61
+        ],
+        "squareCells": true
+      },
+      "regionalMusic": "深处的回响",
+      "officialMusic": {
+        "status": "passed",
+        "album": "Alpha",
+        "actualTrackSelected": "Minecraft",
+        "actualProgress": [
+          "00:00",
+          "00:07"
+        ],
+        "localAudioActionDuringOfficialPlayback": "开启沉浸声景",
+        "localAudioPausedDuringOfficialPlayback": true,
+        "stopOfficialAndResumeLocal": {
+          "actualControlClicked": "停止原声继续游戏配乐",
+          "officialIframeCount": [
+            1,
+            0
+          ],
+          "localAudioAction": "暂停声景",
+          "localPlaybackRestored": true
+        },
+        "scope": "实际选择这一首官方嵌入曲目、观察进度并验证与游戏配乐互斥及恢复；不代表全部官方曲目逐首听验，也不代表官方播放器已用作区域自动 BGM。"
+      },
+      "consoleWindow": {
+        "requestedLimit": 100,
+        "retrieved": 88,
+        "levels": [
+          "error"
+        ],
+        "applicationDomainErrorsObserved": 0,
+        "scope": "仅本次实际返回窗口；未观察到当前应用域名的错误，不扩展为全历史或所有设备无错误。"
+      }
+    }
+  },
+  "deployment": {
+    "applicationVersion": "2.6.4",
+    "releaseStage": "first_production_v2.6.4_release",
+    "published": true,
+    "publicationStatus": "succeeded",
+    "onlineSmokeTestStatus": "passed",
+    "siteUrl": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+    "accessMode": "public",
+    "projectId": "appgprj_6b10ff7164108191b5ba40f4beecae6f",
+    "nativeVersion": 2,
+    "versionId": "appgprj_6b10ff7164108191b5ba40f4beecae6f~appgver_90e0594d5b148191b759bfeafb3203dd",
+    "deploymentId": "appgdep_6b110a4b9ff48191929767e64f82c8cf",
+    "updatedAt": "2026-12-03T06:22:35.813908+00:00",
+    "testedSourceCommit": "955df803afcd25e2d23299ed647f18620a0d5dc4",
+    "productionQaRoomUpdatedThroughNormalUi": true,
+    "productionDirectDatabaseEdits": false,
+    "historicalV263Evidence": "public/release-archive/2.6.3/publication.json",
+    "subsequentRecordRepack": "后续仅补入报告、README 等记录并重新封包；不将未来的记录提交或部署回执代入本次实际被测来源和首次正式部署。",
+    "scope": "记录实际成功的平台首次 V2.6.4 发布与随后正式网站操作；发布结果和浏览器观察分别有明确依据。"
+  },
+  "pendingVerification": [],
+  "limitations": [
+    "passed 仅表示本报告逐项记录的实际检查通过，不构成全部用户要求、全部玩法、全部设备和全部运行条件均已满足的声明。",
+    "本地准备与正式站自然操作分别记录；本地高阶资源和地形不计作正常游玩收益。正式站仅通过正常 UI 继续 qa-live-263 存档。",
+    "17 种区域有本轮浏览器观察，cave、sand、mesa 仅静态图集，未将这三种记作浏览器验证。",
+    "390×844、320×844 和 960×844 是 Chrome iframe 的 CSS 视口，不是原生手机或全部浏览器认证。",
+    "末地只观察到 500 HP 首领并正常往返，未攻击或完成首领战。",
+    "官方 Alpha 的 Minecraft 曲目实测覆盖进度与互斥恢复；未主观听完全部曲目，也未将官方播放器声称为自动区域 BGM。",
+    "远端珍珠通过独立 HTTP session 调用生产处理器并持久化本地数据库，再由实际浏览器观察，不是第二个实体浏览器或两台设备测试。",
+    "未进行长期运行或生产压力测试；控制台结论仅限各自实际取得的窗口。",
+    "111218699 bytes、601 files、cfa524… 是封入本报告之前已实测的首次正式 V2.6.4 源码包。含本报告的最终记录包以 /downloads/release.json 及最终交付前的独立下载核验为准。"
+  ],
+  "observationWindow": {
+    "date": "2026-12-02",
+    "lastRecordedAt": "2026-12-03T06:28:04.317890+00:00",
+    "localLastRecordedAt": "2026-12-02T22:28:04.317890-08:00",
+    "precision": "记录实际观察整理时刻及平台提供的精确发布回执；未补造逐步浏览器操作时间。"
+  },
+  "testedApplicationFingerprint": {
+    "status": "recorded",
+    "recordedAt": "2026-12-03T06:16:50.596908+00:00",
+    "algorithm": "SHA-256 over sorted relative POSIX path encoded as UTF-8 + NUL + raw 32-byte file SHA-256 digest, concatenated in path order",
+    "sha256": "0003e10f72bf6af44775dc25e494916c70499f62960a6ba3d05e3b39b6bdba1f",
+    "fileCount": 166,
+    "directories": [
+      "app",
+      "components",
+      "game",
+      "lib",
+      "hooks",
+      "worker"
+    ],
+    "configFiles": [
+      "package.json",
+      "package-lock.json",
+      "tsconfig.json",
+      "next.config.ts",
+      "vite.config.ts",
+      "drizzle.config.ts",
+      "cloudflare-env.d.ts",
+      "raw.d.ts",
+      "postcss.config.mjs",
+      ".npmrc",
+      ".openai/hosting.json"
+    ],
+    "fileHashes": {
+      ".npmrc": "a3909ac0447c469fda12c57374993be70f47ce73e49fd3124678c7c047f2214d",
+      ".openai/hosting.json": "c8184787489337774762140eb968f7dbb9fc8b7c79a94d7570862a7d0bd1beb6",
+      "app/api/game/route.ts": "41cd57828ade412eaea48e0e699ba72aff3032ae6c3a0099d945fa43da426bcb",
+      "app/api/health/route.ts": "f37987dbc6bed73da33e02c350ad9ca6604eb2b1467cd2c1a65f63494c57ad84",
+      "app/api/history/route.ts": "f37987dbc6bed73da33e02c350ad9ca6604eb2b1467cd2c1a65f63494c57ad84",
+      "app/atlas/page.tsx": "64ac079c1b11edf4ad684c1a8a44dcb0c4ec65c8869f40eb152a80b4e94b4dad",
+      "app/cave-atmosphere.css": "8853aa195c4d61a50f6fec12d8e122b17bf0eaadc5cb7f3089ac01870700716a",
+      "app/chatgpt-auth.ts": "4265a2e7c2dcb3a6f4b7026f762bf5b6e4caec76cc13c0a45987ee9a9f2e42cc",
+      "app/downloads/page.tsx": "ecc646787759a75e32372694ac70f2e7fe9c97b196014570398f6c06e090d10e",
+      "app/expedition.css": "e84dd3aa447ae35f442e4825330c414efb289636e2115bc46ea687d8989a6f41",
+      "app/field-guide.css": "d2c578ed8da56c59ae6e0e91c4dbaba9489a36a65669df7912197e0a95a4031b",
+      "app/globals.css": "2324dd3da24ed6c969031b118fef87c25a2b15c38f60b69a6eebe0f675f27fb3",
+      "app/guide/page.tsx": "4f9f204e49d7b63b31cbd6b9f309e172fb0b4a8f0d225022a6abbba0bf43d47f",
+      "app/home.css": "3a29cadce0f40dfbd694f435efa4de688f53d2eda5351b90dc523daccbb133db",
+      "app/immersion.css": "c0dab5bf3e94edd8e6adffeb4e363ee7af0e3215b1069d954bc1a4157dbdbf48",
+      "app/inventory-v25.css": "56c4342d0b9501811892167357a8f266227b4509c898c2fdf6966bdd2f0b63a8",
+      "app/layout.tsx": "b9b42c45f9f57f6686fd1298314f38d22136d48855b8e62571ddb18ead6a2b02",
+      "app/minecraft-game.css": "b8e9dc1e81716186cabf31441bb97a09ef65bcff5fd1e7ca0efe3b9e75d6f114",
+      "app/minecraft-polish-v264.css": "3124deb016401a32cb5b2c318346fc8e2fc218194d69f75a91335b6e97295d16",
+      "app/mining-fx.css": "359ccfd6bdaca421d51ddd4ef648932a782aea44a12d0f77a7a3ba965e161dec",
+      "app/music/page.tsx": "022a3fa2ffa5c36fcdda23bd1c7f525443787dcd4c2f71066236e116fa49ba8f",
+      "app/official-music.css": "da61a38f398a36b2d98e3c650f40e73922315dcb96bf00e4bbeb9ec16480f85b",
+      "app/page.tsx": "91607d4e23e3f255f5dc1b7695e7d5d0ef97e7f3409ada56ed0253b24242ed0e",
+      "app/pearl-discovery.css": "31c74da6398a9e32e79a97a76a31f4b22d772dd5b5ad5a1130a9f34afb672346",
+      "app/play/page.tsx": "5aa6388adc2d6e5ed34fee70afdd557332f73af4e21f173e5723d6a81908e29d",
+      "app/region-scenery.css": "deb152ee7cd2e42e6552da318d845c4b5c47a4a0f18ab7279910af8ce1a1678c",
+      "app/rules/page.tsx": "0ae7a35c3fd62b7cc66c239025fd31517c5ababd85b9da143f8973a61015e8f4",
+      "app/rules/rules.css": "c29b11ec7476dadd221a8f7b7b57a71181d401af50b62f258b4115384d2dbad9",
+      "app/site-pages.css": "4882e3202327f91cf490d6dc4cd872d1195c9f908151c4b5798e5a75685274b1",
+      "app/soundtrack.css": "5a9e89b0d90a4bca58f9d75d2a996bd2fcc154bf6ee060355b60068c3f0255ff",
+      "app/structures.css": "25e44e24ea074a954d9e38cdd2ccd73df20bf937301edc13b10c6e209c49d514",
+      "app/structures/page.tsx": "5cef6f20a19e1c0b9cd378dbbe792aeadf3f575409a2d6d0d37ce10c2a476de8",
+      "app/versions/page.tsx": "7223a335f9cae0365c1fd9a1253e910d1a2e3d225391a2bb2620a804979ef61c",
+      "app/world-transitions.css": "dd387b46ca461aa525d51f9b32e28d5cb960ad58646300b148a50b5a0d5541ee",
+      "cloudflare-env.d.ts": "341bc3989b998d018568cfad922c2391f874f8b9e0bf4cdec9325be2e0fc03ef",
+      "components/audio/AudioDock.tsx": "3e1e77c73c1d58afe4eb15cd7dae04bb1d7fd743bcfbd0b705b6ac144c9f5106",
+      "components/audio/AudioIcon.tsx": "8f4b43e10015188a1b7ad1c4a9f68dc8ba6ac3f5bb4c05f6c190f001059c0bc0",
+      "components/audio/AudioMixer.tsx": "fae1a91c0e11ae5e60bcecb013e2afee5ac0b9594ae4dc07c9be87ddbbb1afca",
+      "components/audio/OfficialMinecraftMusic.tsx": "b1e7f002957f83a81a177eef2521ebc557780d55d731452899119112e944020e",
+      "components/audio/SoundProvider.tsx": "09375d87146072a8a12f29be988442092edde61736ed67cbb8d6b5195a2da01e",
+      "components/audio/SoundStudio.tsx": "397ab8a24b17e038db903d3c00f2c7c365c88bdbaa88bc29ea8eadcca5ce8bfe",
+      "components/connector-error.tsx": "2d0d04559952ce9c9a327cca499f4b99f35d885cccfce375230e116695d3f155",
+      "components/game/AudioGameBridge.tsx": "c6aeb1ce5d78334b39f46af71bb70b44a96f0cfe4db9001deca2a9a1a7070884",
+      "components/game/BatchCrafting.tsx": "3355987d777153013cde0c614466eb0012bbd37b5fd73bf53c7b6a9dfe9a845f",
+      "components/game/CaveAtmosphere.tsx": "b9d575e2e7865dc540ea6424cb432edda138ab11f4734168616e6ddd35600966",
+      "components/game/CreeperFuse.tsx": "b8152d26e38c07644b764f446d0bb0b336d651c6554c21b8bf86301f6b91438e",
+      "components/game/DeepDelvers.tsx": "63388a9f398a7aad338ea492f52c0660180a4c00b6106e2e863513d39d75561a",
+      "components/game/EncounterCorners.tsx": "a2e20cb13105f0999c419e80887a6e54576fa93bb8a688d8d043c65992a49f64",
+      "components/game/Icons.tsx": "8778c83819c0edd3745cbcc9d335194666af655e11eb75005ae1bfd3f073fb8d",
+      "components/game/InventorySlots.tsx": "630e4fb43026175daafb08c12499ddaa03414dd3ba82d966156d663f0d6f0d9a",
+      "components/game/MaterialsHome.tsx": "5c41007f8dbf55237f650d192811bf82ddc93410ffa969f616a90058f37a293f",
+      "components/game/MechanicsPractice.tsx": "93e9e74965538a02f8f84b7ed413ac0aecb6262a57061d41deb749e90262c241",
+      "components/game/MinecraftAudio.ts": "c385a4cca68015325f185e8032d78d8f32d46a20029413378d30c826994da4a1",
+      "components/game/MinecraftVisuals.tsx": "e19d5f54e80f305f1c8a23d763abd699fa7c885df3f3c2893e9b0de214222233",
+      "components/game/MiningTileVisual.tsx": "2a45300fde632d59b846d544384a114b86a4331dd29e08d8c088cfc4a778757d",
+      "components/game/Overlays.tsx": "6e549e45873e3cf35a90359620f1c43cf23d2a16e999d80364f912c36736e031",
+      "components/game/PearlDiscoveryFlight.tsx": "1ea368f61a5c6784492172bf88caefea98a78c6476b991bf305746c2190dc65b",
+      "components/game/PracticeMine.tsx": "2dc5ca2daf81c1af7e6dff2b6b870ed213fbf3b6b35ed639721b0ed6ddf7d4cf",
+      "components/game/RegionNavigation.tsx": "be783fe417d474d2938386d97f83a2ff0d7d91a2e579295b6b2fe9a07ecd9591",
+      "components/game/RegionScenery.tsx": "211ab7e55b22fbb85a6b2d058df2a456e94dd881de83453710bb994c72fa9687",
+      "components/game/Rulebook.tsx": "9d8833688b69d4f4c9bbefa3474b01631b4eded77e200503ded201ffe98a7350",
+      "components/game/SecondaryEntityPoses.ts": "b4681af4d33f3bb804c14c08370f760979b8f6dd93639e8a320d01024d4973bf",
+      "components/game/StructureScene.tsx": "422c5ba2f959b4effaf5cb699a9659d170c1e798072cf881a3b6a3851d63e747",
+      "components/game/StructureTour.tsx": "a6b3821eea7aa374dad783277f4b328edb5a19d3d5ea37a24584d0bdc6bffc90",
+      "components/game/WardenLock.tsx": "cd2c87790d841f1974871535c70f6a5ab8a5561312b4c9005beb36d00b4c840c",
+      "components/game/WorldViewport.tsx": "99e84133f644237a3bde40cab8cb1a42be9a8a28816a58adbda7c32b185cd080",
+      "components/game/inventory-model.mjs": "aa630056ac7ae981bb388d634f86c278353cc703a96d20c93422b2501e4f3f6c",
+      "components/game/pearl-discovery.mjs": "38cd60c6a80b5c8c041ec54e85e895a208901e96798d400fa69dc5e63ac2fbf6",
+      "components/game/practice-scenarios.mjs": "3dfb93e9b33dcae5a211f2a3776ac50ade979e118d7b902881788ec5d44d1882",
+      "components/game/world-camera.mjs": "064c5a98bb365073dc0a7ab2500a6ad8444068444098081370fa0bc984f6491c",
+      "components/site/SiteShell.tsx": "64604aa7d846587e9feb4a048bab5f28fa8f79ff9ed7b7f0993f8c8089e0f2c8",
+      "components/ui/accordion.tsx": "a4f153089ba886dfcf73fac26b5c01ca933fa12fbe88df6fb723912bfffdfbb0",
+      "components/ui/alert-dialog.tsx": "9a8d950f2b9b4352d5ebb762fb44d5c28c2d353aa29712071973656a8736e311",
+      "components/ui/alert.tsx": "2cc59b5f7bda91c1670884b1bf46bfc8a2a6f226cef184f5762acc037188885b",
+      "components/ui/aspect-ratio.tsx": "b1c157886236782cb92d8fbcd4749532aaf6d8aabefd6e157ca40358f902f407",
+      "components/ui/attachment.tsx": "ae8a25dd1a896d3964e3ef54d97e51221b418cde287dfd794428b89951c5c790",
+      "components/ui/avatar.tsx": "58a846bf1617b94b9681921db9b8461d0145f311424663d11678a06b6153cb34",
+      "components/ui/badge.tsx": "46a0de5224f6a5d5d63d45246534288518dce888f031064bff925bbc7fe6ad97",
+      "components/ui/breadcrumb.tsx": "d4c0831bba2212e778248f54a6ace6ef378df8bba4616d1abf27787a31eabae5",
+      "components/ui/bubble.tsx": "870cc0c5cfc8a515053f7e41e706a6bd017a909b45f1305fd3b164a52cc4483b",
+      "components/ui/button-group.tsx": "784c89d8ee683e1bc972ae69e6ea8225a7f63abe22aa1b5fc3423ae8a2a399c0",
+      "components/ui/button.tsx": "cc36af0f8b5019c33cc039fbf03bb952a513072b15b55b53c592b78af3e5f4c4",
+      "components/ui/calendar.tsx": "3855fbe0d3f8ad3a4b93071f98b76a9f6782d46ec8b05f5d2ddbee1e4e39bc84",
+      "components/ui/card.tsx": "c48dd3b96be90a7066f1aebf294f0af9d00ebcdc367d5d4aca55429ade570c1c",
+      "components/ui/carousel.tsx": "b7ea0dda3903d972c186f739e23da61f547bc83b5a0bf13b16856577846d5fc3",
+      "components/ui/chart.tsx": "45aa5ea4a386f4fb5b8869ff4bab3a08cf89255190ee322043baf84c3e950b6a",
+      "components/ui/checkbox.tsx": "b23ab9d4deeedf2ac8f512c368361ede681aa383437ef48563a6f9b7dbe95f27",
+      "components/ui/collapsible.tsx": "c6598e5584f4258b5d9fefadbc5ad6a66888ad58729f4b634a0bb2d9c513188b",
+      "components/ui/combobox.tsx": "2d68e78b2dc7e38a085f222dede60a80b4f8229a6e91732c484605e204d46735",
+      "components/ui/command.tsx": "361193df1e3d64a9e9b5048f045264782fcb387aab3f00f2b805fdcbf538b16a",
+      "components/ui/context-menu.tsx": "2cf1fcf59df0649a3e2a126d1df2f639145f6b6bf5689ee54af1f40ab1245017",
+      "components/ui/dialog.tsx": "dce39c6adc47d997bd2567f8b7a72f466b0134715105cd42f9194007b8ecdb14",
+      "components/ui/direction.tsx": "84ae2ad658207f0e0f367978e5508cd8027cd00c29c41d3d13db21a708c3d1e6",
+      "components/ui/drawer.tsx": "cb6eaf58eb0757ca91af284e5d925b89a42ad7eb19cb3f44c575a3487aa9350f",
+      "components/ui/dropdown-menu.tsx": "98f0dcdae38225b73734aceeb9213dd751fea2c72ea520df31003cd133deac8a",
+      "components/ui/empty.tsx": "ae95bdcf367a076ae02e7925f14522a148798f72d9651749c6d55497dba584c0",
+      "components/ui/field.tsx": "ba67d76f017ac059fc86cf8c344e0b2991c4322d3619e125498c19b87f6eefbd",
+      "components/ui/form.tsx": "315b46bb75ab7d1c6061b5d750aa4bedf6e7a455e15e2d7f9182f053d5972b1e",
+      "components/ui/hover-card.tsx": "f5d8df42c59370ec14d61bcc54f7d68e9bb7dfa0d6a872b2f7cffc2aafbf23b8",
+      "components/ui/input-group.tsx": "6afbd58fea4c438e6252dc4568bddc122e84ababead4ad5cee50ace01100c9a0",
+      "components/ui/input-otp.tsx": "161946daa89f0eda2575b9271c0494e35807c4ffb55598a49f67160c17fec299",
+      "components/ui/input.tsx": "8c4612a7c41319ac5049daa3b34b080f9784b6245c17780eb87c127e58e473db",
+      "components/ui/item.tsx": "6e2144d6d87142dbbe56d568810bf546318c8aa661447ebb0d76ebbf382cb45f",
+      "components/ui/kbd.tsx": "6088c3a5432338b1719c17e9b5d0e1fa74fd1f66060f248fc88909d33a82cd13",
+      "components/ui/label.tsx": "a476e41f08b9de5bd447de66a33d8bc2ad18f2fa6b96c064778bab4b6f439f4c",
+      "components/ui/marker.tsx": "3d798763f094b2bb5e7ade2d5cd1b9bab498bc8ca7fd4cfaf4e5835bdedc34a0",
+      "components/ui/menubar.tsx": "9243af8afcea03703398ccd1c2a8c0a87ad6cbaf2bd272fb609f5b79fe46aebb",
+      "components/ui/message-scroller.tsx": "bb7660a248e4e9589c3816c7c1c199ea1381a70d2c8476ae895b567a7a4d86cf",
+      "components/ui/message.tsx": "9d2952bf3b641081f09aa2739535e6bbd1be0a4946789752a2c20d8aaef43185",
+      "components/ui/native-select.tsx": "007516b111fca8c98a6c40c94ab91bb68cc5b52afce1ed1f5e510c3d86e7347c",
+      "components/ui/navigation-menu.tsx": "889d358a77de88e9cb6f39ea4895ea4c76eaf01d731b74e44f1c41e97a78a044",
+      "components/ui/pagination.tsx": "374ad135c3d4ff3ec080a0009cd9745cdd0e12faa89d2b0e86074f11e5127fd1",
+      "components/ui/popover.tsx": "31c350309ff5d3034e6ecf1b0eda75ba8855bdbf987fc7ad6d71f0ef07c5a447",
+      "components/ui/progress.tsx": "c8c26e8f5f041c3cdf4915347dc1d9c022f9448f149990fadcaf303e952fa57d",
+      "components/ui/radio-group.tsx": "fe5ce39636d0818c2bf9c4eebddff893d1225fa2c81b5fa4bb8cbb39a8c913ce",
+      "components/ui/resizable.tsx": "bc63958467aa00557c551bb0d96a5ae4c965c1e1ba2380e595949d933b132f7c",
+      "components/ui/scroll-area.tsx": "8bd9d986b2844c9a87de825c6de4787b6739b36c3dc9a05ccf3eb107160e4043",
+      "components/ui/select.tsx": "0b796a108a4eb5ba52d9ad938b7aea36dc56ae66c703a6d0a23dbc24f96daff3",
+      "components/ui/separator.tsx": "6da346505c8629a4668420d2a5ca48891383bbe0b0ceb14163537c671879427e",
+      "components/ui/sheet.tsx": "63863cf2df8f8973e52b3459ac9bdbf81be1262dbc70eb53d5271ffb03488e16",
+      "components/ui/sidebar.tsx": "4a8d73e7730a2b1fcecfca31299ed26db65c2307b84197a59c6ec7c01c7ad28e",
+      "components/ui/skeleton.tsx": "ba48dd5be5a6a1378bd4e011028654b5bf419f1e7d20ee4b9f8330c1264e7239",
+      "components/ui/slider.tsx": "0e37484f4b416e79ac18c655cac961aefacf6e67085cfc2b320ea8af545635a3",
+      "components/ui/sonner.tsx": "13ccc9b0fe4248e622f83a1d3b2f0566b72b5e04162d7d0c8db8945ecc71b55f",
+      "components/ui/spinner.tsx": "3e6e6e8d37fb4069f8e43e55318f8db06fbc36e6c8be0096da3c9337c1c798b9",
+      "components/ui/switch.tsx": "386d4d4deb39f34126f9700fe9bf5393d238485dd94018bba9d154dda84c62ae",
+      "components/ui/table.tsx": "20e5a7f224959c6b75802995706a97e9da171f693d4b6b1b436388fcd9df96f3",
+      "components/ui/tabs.tsx": "865d0194331b9b2be36723fa79d3575dc83078b4cb941cafee87cb72fc2cff46",
+      "components/ui/textarea.tsx": "253cdeb487c73beaaccdf47fc163e36e7d5b7ae6ddf09a4f64998a109a112979",
+      "components/ui/toggle-group.tsx": "69f643e889e933f05c1439084480d8646f66a161c7d1cf0730ee926382ade35e",
+      "components/ui/toggle.tsx": "ba4d0b0a2b2fee75dc36dfc19e32082e721024b919050c97fd5dc70faa924e16",
+      "components/ui/tooltip.tsx": "a0784eb77831a799fad7991df4f1b666f876201565a80175e1aa68733574a2e4",
+      "drizzle.config.ts": "af081f7384aaeb0082cf422e29f139d137ca2f6a57c69b2c37b9fb1f8479867b",
+      "game/audio-scene.mjs": "9ec3fdb8cd95002f9b98299e7685b58be900b203b41c04cdc55a5b32091f8b19",
+      "game/config.mjs": "eca0b5916e6b3810bc725d892c32414945deedbdc3abcd883cf0ab7cd8e569e5",
+      "game/economy.mjs": "a5fce1e9524b3af5a0ffe9314a0804c6ddb64c4daa22875c43815fdee819d034",
+      "game/engine.mjs": "ba3aa281889097504246712dce37580ba438e4ff225a060be7a88f7ea1f1838b",
+      "game/http.mjs": "75e3f6716f4417c05860ef9ab4be4ddd07f0757c2eb36af70ca593b4ab96d8c9",
+      "game/inventory-state.mjs": "678fd8ce90e413ddb103252fab3926171f0bf81cdd280502fd7d92029f725f24",
+      "game/items.mjs": "d2700d4a47472457448b7282c588dfe5e1e9c3fef9ea390ff27ca5d40c5b3441",
+      "game/region-discoveries.mjs": "6c89a9560fdd9c34e4328e270c830b1c7302867ee9650a6093a368245de8cf53",
+      "game/region-scenery.mjs": "9ef6ebb261791be2e5e4c5502ce912367f4d1909207ca16a706f4434209dcf9f",
+      "game/release.mjs": "e45acbcf662d479c24837db87985d3a39dd4652869c5b36cab886995fc028bea",
+      "game/storage.mjs": "0faa756e609371cbcc1738244717aec3979bc0a66b715cd08cca148445b2c2b2",
+      "game/structures.mjs": "1025b66845579660dd26cdc5bf0f90393745c4e3ef4b188e0eae3b6ea602e772",
+      "game/transport.mjs": "1ad33ad1e043be03de3804d66c95658093522c0ae17cf1de77ed25624b176d62",
+      "hooks/use-mobile.ts": "ad0936f84f1df79d3697bfbff9c18f8ad58431c1cbaf2359c6a853b0fcc9f28b",
+      "lib/audio-catalogue.ts": "2b76a2ef9703553b60fdffde40a6e6fe2fcf6eedc1c9d5a3d45a193a6ad6a2cd",
+      "lib/audio-manager.ts": "9f2a365eb166c2e01b422750fb13573df6624b6c81211ef6fc1722b53b18386c",
+      "lib/connector-context.ts": "bbddff68689cb0f6926fecd4b8b96f12f2054277c296e97b0df07d4ad5ece24e",
+      "lib/connector-contract.mts": "e1a7b24a8793af34b595690d9b1300c897c7321c14f215cedf58ad95799d7c3e",
+      "lib/connector-errors.mts": "a22edf13d6873ae832c4a2a0d579fc666c73ec996ef0722d39172649d38f0871",
+      "lib/connector-preview.d.ts": "abd69a94f7f61f1359063bb557574faae35e8ff5a028cc4c04b9ee248ef52642",
+      "lib/connectors.ts": "1c93d747e384c8e17e3e3dd5361b24412babf5eba2a11d2ae7a75f4e0924112c",
+      "lib/game-request.mjs": "523a42eb867a758b827423c6e3e15d07ec4d949bea029096f0853aee1ab3e7f9",
+      "lib/release.ts": "a9f638798ae414cf37a6202fc6ecc8665c1d68ea2e60be1791e8f424ac18c1f8",
+      "lib/source-download.mjs": "3c80d60ee05981662beb663b92f8fdecc49928aa4cacfd73680638d1c32efbc4",
+      "lib/utils.ts": "53f3d3d070f0a9082934da25b875f9499855c2b0693868dd28be8c23d8730f68",
+      "next.config.ts": "4224b4ef45b02f5d94a57d4b312e2de420646f86636c20250bda82166ade6f92",
+      "package-lock.json": "e1318962814358d6796be1b18a6f4d9aa6b07531f0118d20d5b763faebb12170",
+      "package.json": "d4b53583a43ba01ff0bd33577b08fd50c0c30e51d0f7eda483f02a15624b8a9d",
+      "postcss.config.mjs": "dfac7ac2d86d326a0e5adb024e7943c181393ed17a5fcb8f0315b24c7da6ddde",
+      "raw.d.ts": "f138ad28ea15f370cfa14b484be92a1e25936e0f6a289d30e4d48043ccf0ced1",
+      "tsconfig.json": "a4c1cc83b63ef9d39641d3babaefffa063dccbbc93338e18017b5013d713163e",
+      "vite.config.ts": "1da6301bc146c7c02115cb8e58542a2778b29b75c5cfbb90aab01997e6dfcc44",
+      "worker/index.ts": "0370fe72fcec23ca64d0d3a65237f7565fdfd440cc245a8899ff4113e7d271d7"
+    },
+    "scope": "指定 166 个应用/UI/游戏/服务处理源码及列明配置的指纹；与正式被测 955df803afcd25e2d23299ed647f18620a0d5dc4 对应的当前 runtime 重新核对一致。它用于比较运行源码，不代替完整 ZIP 的 SHA。",
+    "buildBoundary": "本报告正式网站操作对应来源 955df803afcd25e2d23299ed647f18620a0d5dc4。后续计划仅更新报告、README 等指纹之外的记录；本次重新读取所有已列 runtime 文件确认未改变。",
+    "exclusions": [
+      "本浏览器报告和 tests 下的其他报告/证据",
+      "README 与源码目录中的 Markdown 文档",
+      "public/downloads 生成下载",
+      "public/release-archive 历史包",
+      "public/assets 媒体与截图",
+      "构建输出、缓存、会话及本地数据库"
+    ],
+    "selfReferenceExcluded": true,
+    "testedSourceCommit": "955df803afcd25e2d23299ed647f18620a0d5dc4",
+    "postProductionVerification": {
+      "status": "passed",
+      "checkedAt": "2026-12-03T06:28:04.317890+00:00",
+      "fileCount": 166,
+      "sha256": "0003e10f72bf6af44775dc25e494916c70499f62960a6ba3d05e3b39b6bdba1f",
+      "allReportedFileHashesMatched": true,
+      "testedSourceCommit": "955df803afcd25e2d23299ed647f18620a0d5dc4",
+      "selfReferentialReportExcluded": true
+    }
+  },
+  "screenshots": [
+    {
+      "subject": "矿井外部地景",
+      "path": "public/assets/release-v264/mineshaft.jpg",
+      "publicUrl": "/assets/release-v264/mineshaft.jpg"
+    },
+    {
+      "subject": "晶洞外部地景",
+      "path": "public/assets/release-v264/geode.jpg",
+      "publicUrl": "/assets/release-v264/geode.jpg"
+    },
+    {
+      "subject": "背包界面",
+      "path": "public/assets/release-v264/inventory.jpg",
+      "publicUrl": "/assets/release-v264/inventory.jpg"
+    },
+    {
+      "subject": "末地",
+      "path": "public/assets/release-v264/end.jpg",
+      "publicUrl": "/assets/release-v264/end.jpg"
+    },
+    {
+      "subject": "390 px CSS 视口",
+      "path": "public/assets/release-v264/mobile-390.jpg",
+      "publicUrl": "/assets/release-v264/mobile-390.jpg"
+    },
+    {
+      "subject": "自己的珍珠区域显现",
+      "path": "public/assets/release-v264/pearl-reveal.jpg",
+      "publicUrl": "/assets/release-v264/pearl-reveal.jpg"
+    }
+  ]
+}

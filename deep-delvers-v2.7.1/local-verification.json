@@ -1,0 +1,240 @@
+{
+  "version": "2.7.1",
+  "verifiedOn": "2026-12-04",
+  "local": "http://127.0.0.1:4173",
+  "online": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+  "originalZip": {
+    "file": "deep-delvers-source.zip",
+    "bytes": 250168139,
+    "sha256": "e2631309afdb7fa1cf247d39f9ed90923ede156333c6dfa8022a6382b4625ca2",
+    "entries": 682,
+    "crcVerified": true
+  },
+  "rebuiltZip": {
+    "bytes": 250156252,
+    "sha256": "cc8c0a72df9b88224d7e116a62611ff9cf5bab6d1e60bcedefb3287f2181ccf9",
+    "downloadVerified": true
+  },
+  "regression": {
+    "passed": 445,
+    "failed": 0,
+    "skipped": 0,
+    "report": "source/public/downloads/acceptance.json"
+  },
+  "assets": {
+    "passed": 368,
+    "failed": 0,
+    "byteComparison": "asset-check.json",
+    "comparedToOnline": 8,
+    "onlineSampleReport": "online-asset-comparison.json",
+    "decodedAudio": 80,
+    "audioReport": "audio-decode-check.json"
+  },
+  "browser": {
+    "gameplay": {
+      "room": "local-play-mx8nfqjg",
+      "hotbar": 10,
+      "tiles": 100,
+      "receipts": [
+        {
+          "type": "join",
+          "status": 200,
+          "message": "操作已完成",
+          "action": {
+            "type": "join",
+            "name": "本机实测矿工"
+          }
+        },
+        {
+          "type": "mine",
+          "status": 200,
+          "message": "获得木棍 ×3。",
+          "action": {
+            "type": "mine",
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "mine",
+          "status": 200,
+          "message": "获得红石粉 ×3。",
+          "action": {
+            "type": "mine",
+            "x": 1,
+            "y": 0
+          }
+        },
+        {
+          "type": "mine",
+          "status": 200,
+          "message": "引信燃起！",
+          "action": {
+            "type": "mine",
+            "x": 2,
+            "y": 0
+          }
+        },
+        {
+          "type": "torch",
+          "status": 200,
+          "message": "火光映出绿色。",
+          "action": {
+            "type": "torch",
+            "x": 0,
+            "y": 0
+          }
+        },
+        {
+          "type": "craft",
+          "status": 200,
+          "message": "已自动消耗材料，合成 火把 ×1。",
+          "action": {
+            "type": "craft",
+            "item": "torch",
+            "quantity": 1
+          }
+        },
+        {
+          "type": "recycle",
+          "status": 200,
+          "message": "材料已回收。补给券可兑换镐子，不增加结算钻石。",
+          "action": {
+            "type": "recycle",
+            "item": "stone",
+            "tier": "shallow",
+            "quantity": 3
+          }
+        },
+        {
+          "type": "supply",
+          "status": 200,
+          "message": "已用 3 张补给券换取 木镐 ×1。",
+          "action": {
+            "type": "supply",
+            "offerId": "shallow_wood",
+            "quantity": 1
+          }
+        },
+        {
+          "type": "settle",
+          "status": 200,
+          "message": "已结算 43.24 绿宝石。",
+          "action": {
+            "type": "settle",
+            "confirm": true
+          }
+        }
+      ],
+      "identityRestored": true,
+      "secondPlayerSawSharedTiles": true,
+      "mined": 3,
+      "issues": []
+    },
+    "site": {
+      "routes": [
+        {
+          "route": "/",
+          "status": [
+            200,
+            200
+          ],
+          "title": "深矿小队 · 矿脉交响 v2.7.1"
+        },
+        {
+          "route": "/play",
+          "status": [
+            200,
+            200
+          ],
+          "title": "深矿小队 · 矿脉交响 v2.7.1"
+        },
+        {
+          "route": "/atlas",
+          "status": [
+            200,
+            200
+          ],
+          "title": "素材图鉴 · 深矿小队"
+        },
+        {
+          "route": "/structures",
+          "status": [
+            200,
+            200
+          ],
+          "title": "地下遗迹 · 深矿小队"
+        },
+        {
+          "route": "/music",
+          "status": [
+            200,
+            200
+          ],
+          "title": "声景剧场 · 深矿小队"
+        },
+        {
+          "route": "/guide",
+          "status": [
+            200,
+            200
+          ],
+          "title": "深矿小队 · 矿脉交响 v2.7.1"
+        },
+        {
+          "route": "/rules",
+          "status": [
+            200,
+            200
+          ],
+          "title": "深矿小队 · 矿脉交响 v2.7.1"
+        },
+        {
+          "route": "/versions",
+          "status": [
+            200,
+            200
+          ],
+          "title": "版本记录 · 深矿小队"
+        },
+        {
+          "route": "/downloads",
+          "status": [
+            200,
+            200
+          ],
+          "title": "完整源码与下载 · 深矿小队"
+        }
+      ],
+      "clientNavigation": [
+        "/atlas",
+        "/structures",
+        "/music",
+        "/guide",
+        "/rules",
+        "/versions",
+        "/downloads"
+      ],
+      "practiceOpened": 1,
+      "music": {
+        "tracks": 51,
+        "ariaMath": {
+          "started": 0.8,
+          "advanced": 31.8,
+          "duration": 310
+        },
+        "theEnd": {
+          "progress": 0.8,
+          "duration": 904.528322
+        }
+      },
+      "issues": []
+    },
+    "screenshot": "local-gameplay.png"
+  },
+  "changes": [
+    "Windows ZIP paths use forward slashes",
+    "Historical archive tests use python on Windows",
+    "Room inputs accept hyphenated codes under browser HTML pattern rules"
+  ]
+}

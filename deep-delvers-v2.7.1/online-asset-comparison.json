@@ -1,0 +1,61 @@
+{
+  "origin": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+  "records": [
+    {
+      "url": "/assets/minecraft/blocks/stone.png",
+      "status": 200,
+      "bytes": 244,
+      "sha256": "12f1c99206df13e951a68b9e5e294c5e0e15c252c3bb141632c8c969a909d1a8",
+      "sameAsLocal": true
+    },
+    {
+      "url": "/assets/minecraft/blocks/lapis_ore.png",
+      "status": 200,
+      "bytes": 339,
+      "sha256": "c6793cf74aea8813a1adbb136087fdb05e8c62d251d574de7ee7588ac9ab0c2d",
+      "sameAsLocal": true
+    },
+    {
+      "url": "/assets/minecraft/items/stone_pickaxe.png",
+      "status": 200,
+      "bytes": 218,
+      "sha256": "8b22748b47c4968c8ced83865cf266372b3e45dcb27632589d1b0821e2a9ef94",
+      "sameAsLocal": true
+    },
+    {
+      "url": "/assets/minecraft/environment/destroy_stage_4.png",
+      "status": 200,
+      "bytes": 155,
+      "sha256": "2cf85915129cd11ac3d6569248658479f08859ef4b36982ad94f3aac18d08fa8",
+      "sameAsLocal": true
+    },
+    {
+      "url": "/assets/minecraft/manifest.json",
+      "status": 200,
+      "bytes": 240517,
+      "sha256": "a479e05bab13b0f866a42a6e4423259c1f910ecf60b59c5cfed1b368cd595564",
+      "sameAsLocal": true
+    },
+    {
+      "url": "/assets/minecraft/audio/attack.ogg",
+      "status": 200,
+      "bytes": 5577,
+      "sha256": "ea49515b4f731c4864412a2b37a9951cb9f20d06432e4ef212bb93af5cc5398d",
+      "sameAsLocal": true
+    },
+    {
+      "url": "/assets/soundtrack/c418-beta/c418-beta-aria-math.mp3",
+      "status": 200,
+      "bytes": 5077920,
+      "sha256": "097db8db4638bd31f6adb5d6cb6a3a68bfc1a4ca99b98311c815c4b1c37946dd",
+      "sameAsLocal": true
+    },
+    {
+      "url": "/assets/soundtrack/original-deep.mp3",
+      "status": 200,
+      "bytes": 2195444,
+      "sha256": "ecb32b2902d37fa8a98976cbbd7b0c39df5363fef9c038fb5d2b83dc4498ac00",
+      "sameAsLocal": true
+    }
+  ]
+}

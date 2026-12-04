@@ -1,0 +1,92 @@
+{
+  "archive": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-7122613c/deep-delvers-v2.7.1-source-7122613c.zip",
+  "project": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-7122613c/project",
+  "originalBytes": 250128376,
+  "originalSha256": "7122613c3121b7f4d091a02b2285850321768ac7d3f47f541e669dde56d82473",
+  "files": 670,
+  "crc": "passed",
+  "safePaths": "passed",
+  "extractionSeconds": 5.012,
+  "startedAt": "2026-12-03T22:00:59Z",
+  "steps": [
+    {
+      "command": "npm ci",
+      "seconds": 36,
+      "exitCode": 0,
+      "log": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-7122613c/npm-ci.log",
+      "usedExistingNodeModules": false
+    },
+    {
+      "command": "npm run setup:local",
+      "seconds": 46.49,
+      "exitCode": 0,
+      "log": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-7122613c/setup-local.log",
+      "productionCredentialsAvailable": false
+    }
+  ],
+  "archiveRebuild": {
+    "rebuiltArchiveBytes": 250128378,
+    "rebuiltArchiveSha256": "21477171ade6e7bb34224723ba5daaaea604cd003120013d2ee239983fcc5716",
+    "changedArchiveEntries": [
+      "tests/release-checks.json"
+    ],
+    "jsonFieldDifferences": {
+      "tests/release-checks.json": [
+        "checkedAt"
+      ]
+    },
+    "applicationFilesUnchanged": true
+  },
+  "initialHttpProbe": {
+    "status": "failed",
+    "seconds": 0.012,
+    "pages": 0,
+    "assets": 0,
+    "officialMusicFiles": 0,
+    "report": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-7122613c/http-smoke-report.json",
+    "game": {},
+    "error": "TypeError: fetch failed",
+    "classification": "Local listener was started in a separate execution context; subsequent exec could not connect to that localhost. Retest will launch server and HTTP client together in one process tree."
+  },
+  "httpSmoke": {
+    "status": "passed",
+    "seconds": 6.473,
+    "pages": 9,
+    "assets": 28,
+    "officialMusicFiles": 30,
+    "report": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-7122613c/http-smoke-report.json",
+    "game": {
+      "room": "qa-zip-repro",
+      "version": "2.7.1",
+      "newPolicy": "2.7.1",
+      "startingBalance": 3673,
+      "afterSupplyBalance": 3496,
+      "recycleRetry": "applied once",
+      "supply": "one extra pick",
+      "craft": "one extra pick",
+      "mined": 1,
+      "refreshPreservedState": true,
+      "rawToolDurability": 1
+    }
+  },
+  "localWorkerStopped": true,
+  "environment": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64"
+  },
+  "overallStatus": "passed",
+  "limitations": [
+    "HTTP smoke used the independent rebuilt production Worker; visual browser acceptance remains the separately recorded root-agent browser report.",
+    "This audit is tied to the copied initial source ZIP SHA-256. Later browser-record or release-upload additions are not silently included in this result.",
+    "Initial source package omits regeneration of three extra public economic presentation JSON files; root already plans that packaging-only fix. Core economic reports and game UI are present."
+  ],
+  "applicationVersion": "2.7.1",
+  "testedSourceArchiveSha256": "7122613c3121b7f4d091a02b2285850321768ac7d3f47f541e669dde56d82473",
+  "testedSourceArchiveBytes": 250128376,
+  "testedSourceArchiveFileCount": 670,
+  "releasePhase": "initial-full-package-before-R2-release-upload-additions",
+  "scopeBoundary": "This record applies to the copied initial ZIP and its independent local rebuild. It does not certify the subsequently added R2 uploader or hosted-download implementation."
+}

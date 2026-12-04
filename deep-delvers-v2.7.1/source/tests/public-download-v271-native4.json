@@ -1,0 +1,14 @@
+{
+  "applicationVersion": "2.7.1",
+  "phase": "native-4-public-byte-verification",
+  "checkedAt": "2026-12-03T22:22:05.389239+00:00",
+  "sourceCommit": "56809167b116d9533a81db752d7630f94a92f884",
+  "url": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site/downloads/deep-delvers-source.zip",
+  "httpStatus": 200,
+  "bytes": 250153313,
+  "sha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+  "fileCount": 677,
+  "crcAllEntries": true,
+  "originalC418RecordingsVerified": 30,
+  "elapsedSeconds": 33.96
+}

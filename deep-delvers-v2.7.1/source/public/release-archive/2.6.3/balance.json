@@ -1,0 +1,145 @@
+{
+  "version": "2.5.0",
+  "generatedAt": "2026-11-23T19:22:13.542Z",
+  "mode": "independent-seeded-validation",
+  "samplesPerLayer": 2048,
+  "protocol": {
+    "version": "2.5.0",
+    "targetMedian": 15000,
+    "monthlyPassThreshold": 20000,
+    "minMined": 10,
+    "curvePower": 0.8,
+    "benchmarkOpportunities": 20,
+    "fulfillment": "not_connected",
+    "benchmark": "20 unassisted ordinary excavation opportunities; gross mining credits, before damage, purchases and achievements",
+    "mining": {
+      "curve": "square-root",
+      "layerTargets": {
+        "shallow": 5000,
+        "middle": 6000,
+        "deep": 7000,
+        "nether": 8000,
+        "end": 9000
+      },
+      "singleRewardCaps": {
+        "shallow": 1200,
+        "middle": 1400,
+        "deep": 1600,
+        "nether": 1800,
+        "end": 2000
+      },
+      "maxLevelBonus": 0.2
+    },
+    "tnt": {
+      "minimums": {
+        "shallow": 600,
+        "middle": 750,
+        "deep": 900,
+        "nether": 1050,
+        "end": 1200
+      },
+      "percentRange": [
+        14,
+        23
+      ],
+      "protectionMultiplier": 0.7,
+      "rule": "max(minimum,trigger_balance*percent), then protection and remaining-balance cap"
+    },
+    "biomes": "Uniform rotation through each configured non-sculk ordinary biome list, including weighted middle entries",
+    "tools": "Netherite; ample durability; level 0; no enchantments",
+    "penalties": "Shielded to complete equal-length samples; hazardous cells still yield zero according to production rules",
+    "excluded": "Achievements, material resale, player trading, purchases, map treasure, renewable clusters, elapsed-time monsters, dragon penalties, structure bonuses",
+    "interpretation": "Targets are gross mining yield over 20 opportunities, not individual wallets, net profit, or every player payout"
+  },
+  "layers": [
+    {
+      "layer": "shallow",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 50,
+      "median": 50.145,
+      "p10": 36.32,
+      "p90": 67.62,
+      "relativeError": 0.0029,
+      "scale": 2.64640038,
+      "nonzeroRewardMedian": 2.15,
+      "nonzeroRewardP90": 6.99,
+      "maxObservedReward": 12,
+      "singleRewardCap": 12,
+      "tntMinimumBeforeProtection": 6,
+      "observedPenaltyShare": 0.28274
+    },
+    {
+      "layer": "middle",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 60,
+      "median": 60.035,
+      "p10": 41.86,
+      "p90": 81.75,
+      "relativeError": 0.00058,
+      "scale": 3.67759491,
+      "nonzeroRewardMedian": 2.94,
+      "nonzeroRewardP90": 9.45,
+      "maxObservedReward": 14,
+      "singleRewardCap": 14,
+      "tntMinimumBeforeProtection": 7.5,
+      "observedPenaltyShare": 0.38713
+    },
+    {
+      "layer": "deep",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 70,
+      "median": 68.855,
+      "p10": 46.4,
+      "p90": 96.64,
+      "relativeError": -0.01636,
+      "scale": 4.56111111,
+      "nonzeroRewardMedian": 3.79,
+      "nonzeroRewardP90": 13.59,
+      "maxObservedReward": 16,
+      "singleRewardCap": 16,
+      "tntMinimumBeforeProtection": 9,
+      "observedPenaltyShare": 0.48789
+    },
+    {
+      "layer": "nether",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 80,
+      "median": 79.52,
+      "p10": 52.03,
+      "p90": 110.5,
+      "relativeError": -0.006,
+      "scale": 4.84569535,
+      "nonzeroRewardMedian": 6.66,
+      "nonzeroRewardP90": 13.13,
+      "maxObservedReward": 18,
+      "singleRewardCap": 18,
+      "tntMinimumBeforeProtection": 10.5,
+      "observedPenaltyShare": 0.67642
+    },
+    {
+      "layer": "end",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 90,
+      "median": 90.56,
+      "p10": 63.91,
+      "p90": 120.7,
+      "relativeError": 0.00622,
+      "scale": 5.24899784,
+      "nonzeroRewardMedian": 4.3,
+      "nonzeroRewardP90": 13.8,
+      "maxObservedReward": 20,
+      "singleRewardCap": 20,
+      "tntMinimumBeforeProtection": 12,
+      "observedPenaltyShare": 0.58044
+    }
+  ],
+  "withinTenPercent": true,
+  "singleRewardCapsRespected": true,
+  "compatibleSiteVersion": "2.5.2",
+  "compatibilityNote": "Site 2.5.2 retains the measured mining policy 2.5.0, calibrated curve and targets. Creeper hazard floors changed and are measured separately in risk-balance.json. The original gross-yield measurement timestamp, sample counts and observed values are preserved."
+}

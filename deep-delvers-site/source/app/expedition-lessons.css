@@ -1,0 +1,31 @@
+.expedition-lesson .practice-real-rule{font-size:14px;line-height:1.8}
+.expedition-lesson .lesson-steps{font-size:14px;line-height:1.9;padding-left:21px;margin:0;color:#c6d6b9}
+.portal-practice-grid .frame-guide{outline:2px dashed #a595cf;outline-offset:-6px;background:#262039}
+.portal-practice-grid .portal-interior{background:radial-gradient(#382550,#16101e)}
+.frame-guide-label{font-size:14px;color:#b8a6d4;pointer-events:none}
+.portal-arrival{aspect-ratio:1;position:relative;overflow:hidden;border:3px solid #9e70c7;display:grid;place-items:center;text-align:center;isolation:isolate}
+.portal-arrival>.mc-texture{position:absolute;inset:0;opacity:.5;z-index:-1}
+.portal-arrival>div{padding:24px;background:#170d28d9;display:flex;align-items:center;flex-direction:column;gap:16px}
+.portal-arrival h3{font-size:24px}.portal-arrival p{font-size:15px;color:#e0c7f0}
+.inventory-practice{padding:30px 32px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,1fr);gap:30px;align-items:start}
+.inventory-practice-world{min-width:0}.inventory-practice-world>h3{font-size:25px;margin:6px 0 12px}
+.inventory-practice-message{font-size:15px;line-height:1.8;color:#d6e4c8;margin:12px 0 20px;min-height:55px}
+.inventory-practice-bag{padding:16px;border:2px solid #657250;background:#192215;max-height:730px;overflow:auto}
+.inventory-practice .practice-grid{max-width:420px;width:100%;margin:auto}
+.practice-hotbar{margin:22px 0 16px;overflow-x:auto;padding:4px 2px 10px}
+.practice-hotbar .configurable-slots{display:grid;grid-template-columns:repeat(10,minmax(40px,1fr));gap:3px;width:100%;min-width:420px;padding:5px;background:#28311f;border:2px solid #65764c}
+.practice-hotbar .tool-slot{position:relative;min-width:0;min-height:65px;border:1px solid #687452;padding:5px 1px;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#3e4a2f;box-shadow:inset 2px 2px #71805d,inset -2px -2px #141c0d}
+.practice-hotbar .tool-slot.selected{outline:2px solid #dcf3b6;outline-offset:-2px;background:#63764a}
+.practice-hotbar .tool-slot>kbd{position:absolute;top:1px;left:2px;font-size:10px;padding:0;background:none;border:0}
+.practice-hotbar .tool-slot>b{position:absolute;top:1px;right:2px;font-size:11px}
+.practice-hotbar .tool-slot>span:last-child{font-size:10px;max-width:100%;overflow:hidden;white-space:nowrap}
+.practice-hotbar .tool-slot .sprite{max-width:30px;height:30px!important;width:30px!important}
+.cart-practice{grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr)}
+.cart-practice-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:1px}
+.cart-practice-grid .practice-tile{cursor:default;overflow:visible}
+.cart-practice-grid .scene-floor{position:absolute;inset:0}
+.cart-practice-controls{min-width:0;padding:15px;background:#172013;border:2px solid #64704d}
+.cargo-progress{display:flex;gap:8px;margin-top:20px}.cargo-progress span{flex:1;text-align:center;padding:7px;background:#303829;color:#97a386;font-size:14px;border-bottom:2px solid #5b674d}
+.cargo-progress .complete{color:#def4bd;border-color:#c1e18b;background:#3c542b}
+@media(max-width:850px){.inventory-practice,.cart-practice{grid-template-columns:1fr;padding:20px 14px}.inventory-practice-bag{max-height:590px}.practice-hotbar .configurable-slots{min-width:400px}.cart-practice .practice-scene{max-width:480px}}
+@media(prefers-reduced-motion:reduce){.portal-arrival .mc-animated-texture{animation:none}}

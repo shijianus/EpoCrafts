@@ -1,0 +1,142 @@
+{
+  "applicationVersion": "2.7.1",
+  "nativeVersion": 4,
+  "testedSourceArchiveSha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+  "testedSourceArchiveBytes": 250153313,
+  "scope": "One focused local-only follow-up to the preserved 120-second Node fetch timeout. Ordinary new game first, one direct static part, then one instrumented standard curl full ZIP request. Empty local R2; no upload secret; no production requests; no repository edits.",
+  "originalTimeoutReport": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/native4-http-smoke-report.json",
+  "game": {
+    "room": "qa-zip-native4-diag",
+    "version": "2.7.1",
+    "newPolicy": "2.7.1",
+    "startingBalance": 3673,
+    "afterSupplyBalance": 3496,
+    "recycleRetry": "applied once",
+    "supply": "one extra pick",
+    "craft": "one extra pick",
+    "mined": 1,
+    "refreshPreservedState": true,
+    "rawToolDurability": 1
+  },
+  "fullDownload": {
+    "client": "standard curl",
+    "progress": [
+      {
+        "seconds": 2.528,
+        "bytes": 9474048
+      },
+      {
+        "seconds": 3.532,
+        "bytes": 19238912
+      },
+      {
+        "seconds": 5.036,
+        "bytes": 29192192
+      },
+      {
+        "seconds": 5.538,
+        "bytes": 34729984
+      },
+      {
+        "seconds": 7.548,
+        "bytes": 44150784
+      },
+      {
+        "seconds": 9.806,
+        "bytes": 50376704
+      },
+      {
+        "seconds": 10.557,
+        "bytes": 59420672
+      },
+      {
+        "seconds": 14.324,
+        "bytes": 70082560
+      },
+      {
+        "seconds": 15.336,
+        "bytes": 83894272
+      },
+      {
+        "seconds": 16.837,
+        "bytes": 98123776
+      },
+      {
+        "seconds": 17.336,
+        "bytes": 106606592
+      },
+      {
+        "seconds": 17.591,
+        "bytes": 120233984
+      },
+      {
+        "seconds": 21.351,
+        "bytes": 136663040
+      },
+      {
+        "seconds": 22.106,
+        "bytes": 145285120
+      },
+      {
+        "seconds": 22.356,
+        "bytes": 154681344
+      },
+      {
+        "seconds": 23.361,
+        "bytes": 167120896
+      },
+      {
+        "seconds": 23.868,
+        "bytes": 172298240
+      },
+      {
+        "seconds": 24.378,
+        "bytes": 178458624
+      },
+      {
+        "seconds": 24.881,
+        "bytes": 192520192
+      },
+      {
+        "seconds": 25.633,
+        "bytes": 201764864
+      },
+      {
+        "seconds": 26.133,
+        "bytes": 209731584
+      }
+    ],
+    "headersAtSeconds": 0.097,
+    "contentLength": 250153313,
+    "statusLine": "HTTP/1.1 200 OK",
+    "code": 0,
+    "signal": null,
+    "seconds": 27.1,
+    "receivedBytes": 250153313,
+    "stdout": "HTTP/1.1 200 OK\r\nContent-Length: 250153313\r\nContent-Type: application/zip\r\nAccept-Ranges: none\r\nCache-Control: no-cache, no-transform\r\nContent-Disposition: attachment; filename=\"deep-delvers-source.zip\"\r\nETag: \"sha256-69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036\"\r\nX-Content-Type-Options: nosniff\r\nX-Source-Version: 2.7.1\r\n\r\n\nCURL_METRICS 200 250153313 0.056035 27.057280",
+    "stderr": "",
+    "outputPath": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/downloaded-native4-static-fallback.zip",
+    "sha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+    "fullStaticFallbackVerified": true,
+    "releaseUploadTokenProvided": false
+  },
+  "health": {
+    "ok": true,
+    "version": "2.7.1",
+    "storage": "D1",
+    "authority": "server",
+    "now": 1796336814984
+  },
+  "firstStaticPart": {
+    "file": "deep-delvers-source.part-01",
+    "status": 200,
+    "headStatus": 200,
+    "bytes": 25165824,
+    "sha256": "f92f351a6028035bc6e776520b78c2e0b20d97923b0af64f33e1bd9115fee285",
+    "headersSeconds": 0.006,
+    "completeSeconds": 1.854
+  },
+  "status": "passed",
+  "seconds": 33.482,
+  "localWorkerStopped": true
+}

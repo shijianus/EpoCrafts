@@ -1,0 +1,112 @@
+{
+  "applicationVersion": "2.7.1",
+  "nativeVersion": 4,
+  "phase": "native4-R2-architecture-package-before-final-report-and-curl-CLI-refresh",
+  "testedSourceArchive": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/deep-delvers-v2.7.1-native4-source-69d0157d.zip",
+  "testedSourceArchiveSha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+  "testedSourceArchiveBytes": 250153313,
+  "testedSourceArchiveFileCount": 677,
+  "project": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/project",
+  "crc": "passed",
+  "safePaths": "passed",
+  "dependencyLockMatchesInitialPackage": true,
+  "dependenciesReusedFrom": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-7122613c/project/node_modules",
+  "nodeModulesInstallationRerun": false,
+  "coreFiveFilesUnchangedFromInitialPackage": true,
+  "coreSourceHashes": {
+    "game/engine.mjs": "90cfc69672351bedb5903a7aacf0aba5543a16574e319acb866af4c23720004b",
+    "game/economy.mjs": "90b3480618aa2bef5e2017fb92213139f8ddd54a65d70177c9925913cc89edfa",
+    "game/config.mjs": "81074ccde03426ede6e9452eadb0a77823b6c73e76a1b312be45ff84f7d2d8cf",
+    "game/progression.mjs": "b7e634daead5dc3a827b0867b81be750d0fb24e8f270494ab342431e62a4d86e",
+    "scripts/lib/v271-simulation.mjs": "a4829cce104c51da69d80721b3e87138fcfcb883abd30c78ff37604ac1ded734"
+  },
+  "extractionSeconds": 5.952,
+  "environment": {
+    "node": "v24.22.3",
+    "python": "3.12.16",
+    "platform": "Linux",
+    "machine": "x86_64"
+  },
+  "steps": [
+    {
+      "command": "npm run setup:local",
+      "exitCode": 0,
+      "seconds": 31.463,
+      "log": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/setup-local.log",
+      "credentialsProvided": false,
+      "dependencyInstallRerun": false
+    }
+  ],
+  "httpSmoke": {
+    "status": "failed",
+    "seconds": 126.711,
+    "pages": 9,
+    "assets": 28,
+    "officialMusicFiles": 30,
+    "report": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/native4-http-smoke-report.json",
+    "game": {},
+    "error": "TimeoutError: The operation was aborted due to timeout"
+  },
+  "localWorkerStopped": true,
+  "reproductionStatus": "passed_by_standard_curl_with_preserved_node_fetch_timeout",
+  "sourcePackageScope": "Native version 4 R2-architecture source package pinned to SHA69d0157d, before the final report and curl-uploader CLI refresh. Does not claim a later repack has the same whole-archive SHA. Five game/balance core files and dependency lock exactly match the initial independently reproduced package.",
+  "focusedDiagnostic": {
+    "status": "passed",
+    "seconds": 33.482,
+    "report": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/native4-http-diagnostic-report.json",
+    "script": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/http-diagnostic-native4.mjs",
+    "game": {
+      "room": "qa-zip-native4-diag",
+      "version": "2.7.1",
+      "newPolicy": "2.7.1",
+      "startingBalance": 3673,
+      "afterSupplyBalance": 3496,
+      "recycleRetry": "applied once",
+      "supply": "one extra pick",
+      "craft": "one extra pick",
+      "mined": 1,
+      "refreshPreservedState": true,
+      "rawToolDurability": 1
+    },
+    "firstStaticPart": {
+      "file": "deep-delvers-source.part-01",
+      "status": 200,
+      "headStatus": 200,
+      "bytes": 25165824,
+      "sha256": "f92f351a6028035bc6e776520b78c2e0b20d97923b0af64f33e1bd9115fee285",
+      "headersSeconds": 0.006,
+      "completeSeconds": 1.854
+    },
+    "fullZip": {
+      "client": "standard curl",
+      "headersAtSeconds": 0.097,
+      "contentLength": 250153313,
+      "code": 0,
+      "seconds": 27.1,
+      "receivedBytes": 250153313,
+      "sha256": "69d0157df65d2d156567605a6d6d54422e526ff2d33eafb9acd051ab07dd0036",
+      "fullStaticFallbackVerified": true,
+      "releaseUploadTokenProvided": false
+    }
+  },
+  "localR2Evidence": {
+    "binding": "BUCKET",
+    "bucketName": "site-creator-r2",
+    "inspection": "Read-only SQLite metadata after local Worker stopped",
+    "objectCount": 0,
+    "publicStaticPartCount": 10,
+    "builtStaticPartCount": 10,
+    "uploadTokenProvided": false,
+    "noProductionApiCalls": true
+  },
+  "knownTestLimitations": [
+    "Initial broad Node fetch smoke passed 9 HTML pages, 28 referenced client assets, 30 original MP3 HEADs, the complete The End audio SHA and current/historical ZIP HEADs, then timed out during its sole 120-second full ZIP fetch. It recorded no intermediate byte count; its exact transport cause is undetermined. This failure report is preserved and was not relabeled as passed.",
+    "One focused follow-up verified ordinary new-game actions and refresh persistence, direct 24 MiB static part SHA, then downloaded the entire ZIP via standard curl in 27.100 seconds with exact archive SHA. The empty local R2 object table proves static fallback; no upload token was provided.",
+    "This is local HTTP and setup reproduction, not a browser visual, stress or multiplayer concurrency test. The full 444-test suite and economic simulation were not rerun."
+  ],
+  "harnessCorrection": {
+    "report": "/workspace/scratch/1ab65f5a3c84/v271-zip-repro-native4-69d0157d/native4-http-diagnostic-harness-attempt.json",
+    "detail": "An initial focused harness room code exceeded the documented 24-character limit; it was rejected before any ZIP GET. Shortening that test-only room code allowed the focused diagnostic to run. No application source changed."
+  },
+  "mainRepositoryModified": false
+}

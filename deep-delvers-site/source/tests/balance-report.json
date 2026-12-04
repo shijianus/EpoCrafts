@@ -1,0 +1,267 @@
+{
+  "version": "2.5.1",
+  "generatedAt": "2026-11-23T19:41:55.537Z",
+  "mode": "independent-seeded-validation",
+  "samplesPerLayer": 2048,
+  "protocol": {
+    "version": "2.5.1",
+    "targetMedian": 15000,
+    "monthlyPassThreshold": 20000,
+    "minMined": 10,
+    "curvePower": 0.8,
+    "benchmarkOpportunities": 20,
+    "fulfillment": "not_connected",
+    "benchmark": "20 unassisted ordinary excavation opportunities; gross mining credits, before damage, purchases and achievements",
+    "biomes": "Uniform rotation through each configured non-sculk ordinary biome list, including weighted middle entries",
+    "tools": "Equal-opportunity yield benchmark only: Netherite, ample durability, level0, no enchantments",
+    "penalties": "Yield benchmark shielded; hazardous zeroes retained. Separate opening-strategy cohorts use real wallets, finite tools, liquid damage and explosions.",
+    "excluded": "Yield benchmark excludes achievements, material resale, trading, purchases, treasure, renewable clusters, elapsed-time monsters, dragon effects and structure bonuses",
+    "interpretation": "Targets are gross mining yield over 20 opportunities, not wallet guarantees or complete-round earnings. Single medians include zero-yield hazards; positive medians are also disclosed."
+  },
+  "miningPolicy": {
+    "version": 7,
+    "positiveBase": 100,
+    "baseRange": 900,
+    "curvature": 600,
+    "ordinaryCaps": {
+      "shallow": 1200,
+      "middle": 1400,
+      "deep": 1600,
+      "nether": 1800,
+      "end": 2000
+    },
+    "treasureCap": 2800,
+    "description": "Positive ordinary cash uses 1 + 9 × raw/(raw + 6) emeralds before fixed layer and earned bonuses. Hazard zeroes stay zero; caps apply before dragon penalties."
+  },
+  "explosionPolicy": {
+    "version": 7,
+    "tntMinimum": 600,
+    "creeperMinimum": 400
+  },
+  "layers": [
+    {
+      "layer": "shallow",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 45,
+      "median": 45.2,
+      "p10": 34.32,
+      "p90": 58.38,
+      "p95": 62.59,
+      "maximum": 81.02,
+      "single": {
+        "median": 1.71,
+        "p10": 0,
+        "p90": 5.67,
+        "p95": 7.47,
+        "maximum": 9.78
+      },
+      "positiveSingleMedian": 1.97,
+      "zeroYieldShare": 0.1762,
+      "positiveUnderHalfEmeraldShare": 0,
+      "singleCap": 12,
+      "relativeError": 0.00444,
+      "scale": 1.04852715,
+      "observedPenaltyShare": 0.27861
+    },
+    {
+      "layer": "middle",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 50,
+      "median": 49.405,
+      "p10": 35.5,
+      "p90": 66.24,
+      "p95": 71.56,
+      "maximum": 99.06,
+      "single": {
+        "median": 1.99,
+        "p10": 0,
+        "p90": 6.27,
+        "p95": 8.79,
+        "maximum": 12.1
+      },
+      "positiveSingleMedian": 2.41,
+      "zeroYieldShare": 0.26143,
+      "positiveUnderHalfEmeraldShare": 0,
+      "singleCap": 14,
+      "relativeError": -0.0119,
+      "scale": 1.29701664,
+      "observedPenaltyShare": 0.38962
+    },
+    {
+      "layer": "deep",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 55,
+      "median": 54.04,
+      "p10": 37.05,
+      "p90": 74.66,
+      "p95": 81.12,
+      "maximum": 119.63,
+      "single": {
+        "median": 2.25,
+        "p10": 0,
+        "p90": 7.61,
+        "p95": 10.68,
+        "maximum": 14.28
+      },
+      "positiveSingleMedian": 2.93,
+      "zeroYieldShare": 0.33799,
+      "positiveUnderHalfEmeraldShare": 0,
+      "singleCap": 16,
+      "relativeError": -0.01745,
+      "scale": 1.530625,
+      "observedPenaltyShare": 0.48997
+    },
+    {
+      "layer": "nether",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 60,
+      "median": 61.4,
+      "p10": 40.41,
+      "p90": 84.64,
+      "p95": 90.75,
+      "maximum": 124.24,
+      "single": {
+        "median": 2.18,
+        "p10": 0,
+        "p90": 8.94,
+        "p95": 9.6,
+        "maximum": 14.97
+      },
+      "positiveSingleMedian": 5.06,
+      "zeroYieldShare": 0.47134,
+      "positiveUnderHalfEmeraldShare": 0,
+      "singleCap": 18,
+      "relativeError": 0.02333,
+      "scale": 1.60449532,
+      "observedPenaltyShare": 0.67217
+    },
+    {
+      "layer": "end",
+      "samples": 2048,
+      "opportunitiesPerSample": 20,
+      "target": 65,
+      "median": 65.45,
+      "p10": 47.3,
+      "p90": 86.5,
+      "p95": 93.4,
+      "maximum": 127.13,
+      "single": {
+        "median": 2.58,
+        "p10": 0,
+        "p90": 8.44,
+        "p95": 11.4,
+        "maximum": 15.28
+      },
+      "positiveSingleMedian": 3.14,
+      "zeroYieldShare": 0.24324,
+      "positiveUnderHalfEmeraldShare": 0,
+      "singleCap": 20,
+      "relativeError": 0.00692,
+      "scale": 1.63707143,
+      "observedPenaltyShare": 0.5823
+    }
+  ],
+  "playability": {
+    "unassisted": {
+      "samples": 1024,
+      "opportunities": 20,
+      "policy": "No purchases, crafting, torch deployment or manual shields; accepts legitimate automatically equipped loot shields; chooses a seeded random order in the starting region.",
+      "startingEmeralds": 36.73,
+      "startingTools": "12 actual wooden picks, two shallow uses each; no added test tools or currency",
+      "wallet": {
+        "median": 37.355,
+        "p10": 10.39,
+        "p90": 60.44,
+        "p95": 67.58,
+        "maximum": 88.23
+      },
+      "mined": {
+        "median": 20,
+        "p10": 20
+      },
+      "netWalletChange": {
+        "median": 0.625,
+        "p10": -26.34,
+        "p90": 23.71,
+        "p95": 30.85,
+        "maximum": 51.5
+      },
+      "grossEarned": {
+        "median": 45.39,
+        "p10": 32.82,
+        "p90": 58.67,
+        "p95": 63.23,
+        "maximum": 82.59
+      },
+      "losses": {
+        "median": 45.03,
+        "p10": 25.6,
+        "p90": 65.23,
+        "p95": 70.79,
+        "maximum": 90.28
+      },
+      "survivedTwentyShare": 0.93457,
+      "completedBudgetShare": 0.93457,
+      "bankruptBeforeTenShare": 0.00488,
+      "bankruptShare": 0.06543,
+      "medianCraftMaterialReferenceValue": 0,
+      "medianPurchases": 0,
+      "meanCraftedTools": 0,
+      "meanCraftedShields": 0,
+      "note": "Crafting spends inventory materials, not emerald cash; reference value discloses their opportunity cost. Wallets include real incidental achievement/loot effects. This is a reproducible strategy sample, not a guaranteed balance or measured human-player cohort."
+    },
+    "prepared": {
+      "samples": 1024,
+      "opportunities": 40,
+      "policy": "Uses real iron/sticks to craft shields; crafts stone/wood picks before exhaustion, buying a wood pick only with a 6-emerald reserve; uses four starting torches and avoids publicly visible lava or risky torch snapshots. Stays in the starting region.",
+      "startingEmeralds": 36.73,
+      "startingTools": "12 actual wooden picks, two shallow uses each; no added test tools or currency",
+      "wallet": {
+        "median": 88.825,
+        "p10": 51.17,
+        "p90": 129.54,
+        "p95": 137.51,
+        "maximum": 166.43
+      },
+      "mined": {
+        "median": 40,
+        "p10": 40
+      },
+      "netWalletChange": {
+        "median": 52.095,
+        "p10": 14.44,
+        "p90": 92.81,
+        "p95": 100.78,
+        "maximum": 129.7
+      },
+      "grossEarned": {
+        "median": 94.19,
+        "p10": 77.74,
+        "p90": 112.92,
+        "p95": 119.26,
+        "maximum": 147.34
+      },
+      "losses": {
+        "median": 40.09,
+        "p10": 7.9,
+        "p90": 75.26,
+        "p95": 84.29,
+        "maximum": 105.17
+      },
+      "survivedTwentyShare": 0.99609,
+      "completedBudgetShare": 0.99609,
+      "bankruptBeforeTenShare": 0.00293,
+      "bankruptShare": 0.00391,
+      "medianCraftMaterialReferenceValue": 35.37,
+      "medianPurchases": 0,
+      "meanCraftedTools": 4.849,
+      "meanCraftedShields": 6.119,
+      "note": "Crafting spends inventory materials, not emerald cash; reference value discloses their opportunity cost. Wallets include real incidental achievement/loot effects. This is a reproducible strategy sample, not a guaranteed balance or measured human-player cohort."
+    }
+  },
+  "withinTenPercent": true
+}

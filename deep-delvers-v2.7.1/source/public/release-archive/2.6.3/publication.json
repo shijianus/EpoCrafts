@@ -1,0 +1,117 @@
+{
+  "version": "2.6.3",
+  "sourceCommit": "c6d46e19f459cbec6e23eb1920bfe866a957970b",
+  "sourceArchiveSha256": "a38ee6908693d95277e9bea67477f176a4129a1f6e3e00582662224f5fdf10be",
+  "projectId": "appgprj_6b10ff7164108191b5ba40f4beecae6f",
+  "versionId": "appgprj_6b10ff7164108191b5ba40f4beecae6f~appgver_43549d9ab6a881918e241cd9da49f2a7",
+  "deploymentId": "appgdep_6b1102adcecc819180e4094c27bfcd1a",
+  "status": "succeeded",
+  "url": "https://deep-delvers-minecraft-264.myteam-2246.chatgpt.site",
+  "updatedAt": "2026-12-03T05:48:45.816926+00:00",
+  "recordedAt": "2026-12-03T05:52:54.909562+00:00",
+  "initialDeployment": {
+    "deploymentId": "appgdep_6b11012c4f088191a21b3022a43c1acd",
+    "status": "succeeded",
+    "updatedAt": "2026-12-03T05:42:35.163141+00:00",
+    "accessMode": "custom",
+    "audience": "owner-only",
+    "browserObservation": "最初浏览器遇到登录页，未将该状态记为线上玩法验证通过。"
+  },
+  "publicAccessAtVerification": {
+    "accessMode": "public",
+    "revision": 2,
+    "updatedAt": "2026-12-03T05:47:44.232052+00:00",
+    "authorization": "用户明确同意开放链接访问，供公测使用。",
+    "deploymentNote": "开放访问后重新部署同一已保存的 v2.6.3 版本；源提交与源码 ZIP 未改变。"
+  },
+  "browserSmokeTest": {
+    "status": "passed",
+    "environment": "公开的新站正式网址；通过浏览器页面与正常游戏 UI 操作。",
+    "visibleVersion": "2.6.3",
+    "scope": "首页、游戏页与下载页导航；正常创建测试房间、开采、背包合成、刷新持久化；桌面背包和快捷栏尺寸；音乐控制的可见状态；完整源码实际下载与完整性校验。",
+    "navigation": {
+      "method": "实际页面链接",
+      "paths": [
+        "/",
+        "/play",
+        "/downloads"
+      ],
+      "status": "passed"
+    },
+    "normalPlay": {
+      "room": "qa-live-263",
+      "method": "独立测试房间，只使用正常 UI；没有 seed 夹具或直接修改线上数据库。",
+      "startingBalance": 36.73,
+      "minedTile": {
+        "row": 1,
+        "column": 1
+      },
+      "rewards": [
+        {
+          "item": "金锭",
+          "quantity": 1
+        },
+        {
+          "item": "石头",
+          "quantity": 1
+        }
+      ],
+      "balanceAfterMining": 42.3,
+      "woodenPickaxeUses": {
+        "before": 2,
+        "after": 1
+      },
+      "inventoryCrafting": {
+        "item": "火把",
+        "before": 4,
+        "after": 5
+      },
+      "afterReload": {
+        "balance": 42.3,
+        "torches": 5,
+        "minedTileRemainedOpen": true
+      },
+      "status": "passed"
+    },
+    "desktopLayout": {
+      "viewport": {
+        "width": 1363,
+        "height": 936
+      },
+      "inventoryPanelWidthPx": 660,
+      "outerHotbarSlots": 10,
+      "includesChestSlotE": true,
+      "slotWidthRangePx": [
+        58.59,
+        58.61
+      ],
+      "slotHeightPx": 58.61,
+      "status": "passed"
+    },
+    "musicControl": {
+      "displayedTrack": "深处的回响",
+      "afterStartMiningButtonLabel": "暂停声景",
+      "observation": "开始下矿后播放器进入可暂停的播放状态；本次线上核验未主观逐首听音。",
+      "status": "passed"
+    },
+    "sourceDownload": {
+      "method": "在下载页实际点击完整 ZIP 链接并检查下载文件。",
+      "bytes": 55170258,
+      "fileCount": 579,
+      "crc": "passed",
+      "sha256": "a38ee6908693d95277e9bea67477f176a4129a1f6e3e00582662224f5fdf10be",
+      "matchesFrozenArchive": true,
+      "status": "passed"
+    },
+    "console": {
+      "inspectionWindow": 100,
+      "applicationErrorsObserved": 0,
+      "otherMessages": "窗口内有先前登录页的 5 条 Statsig 警告及浏览器扩展噪声；未观察到新站应用错误。"
+    },
+    "limitations": [
+      "本次为上述明确范围的正式站冒烟测试，不等同于全部玩法、全部地形、全部设备或全部浏览器覆盖。",
+      "没有进行逐首主观听感验收或长时间压力测试。",
+      "原始自动化与本地浏览器报告保持逐字节不变，分别保存在同目录 acceptance.json 与 browser-acceptance.json；本文件补充新站发布后的实际线上观察。"
+    ]
+  }
+}
