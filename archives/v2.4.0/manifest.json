@@ -1,0 +1,21 @@
+{
+  "tag": "v2.4.0",
+  "version": "2.4.0",
+  "title": "七座遗迹 · 更深的世界",
+  "status": "已校验源码包",
+  "previousTag": "v2.3.0-archive",
+  "nextTag": "v2.5.0-archive",
+  "artifacts": [
+    {
+      "file": "deep-delvers-v2.4.0-source.zip",
+      "bytes": 1362686,
+      "sha256": "fe8d3eba99f2fb55950b7015ea8aa2bfb061112a3ba728f97f02a80bdfddf20f",
+      "entries": 479,
+      "delivery": "release-asset"
+    }
+  ],
+  "evidence": [
+    "deep-delvers-v2.7.1/source/tests/structures-v24.test.mjs"
+  ],
+  "historicalTagKind": "archive-commit"
+}
