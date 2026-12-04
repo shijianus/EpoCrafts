@@ -1,0 +1,23 @@
+{
+  "tag": "v2.7.2-rail-preview",
+  "version": "2.7.2",
+  "title": "铁轨专项目预览",
+  "status": "独立候选版",
+  "previousTag": "v2.7.1",
+  "nextTag": null,
+  "artifacts": [
+    {
+      "file": "deep-delvers-v2.7.2-rail-preview.zip",
+      "bytes": 940799,
+      "sha256": "b938ca6311d3cb7cf47e068984bfa80edcbb712772321500769627566ea2230e",
+      "entries": 41,
+      "delivery": "release-asset"
+    }
+  ],
+  "evidence": [],
+  "historicalTagKind": "archive-commit",
+  "localTest": {
+    "passed": 27,
+    "failed": 0
+  }
+}
