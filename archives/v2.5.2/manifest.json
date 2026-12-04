@@ -1,0 +1,20 @@
+{
+  "tag": "v2.5.2",
+  "version": "2.5.2",
+  "title": "存档与设置兼容 · 公开源码基线",
+  "status": "旧站公开源码",
+  "previousTag": "v2.5.1",
+  "nextTag": "v2.6.0-archive",
+  "artifacts": [
+    {
+      "file": "deep-delvers-v2.5.2-source.zip",
+      "bytes": 1469117,
+      "sha256": "58eb54fc3efd871e74fc62c9f648e7e96ccf76279847e0098df7442e6c6d97ba",
+      "entries": 503,
+      "delivery": "release-asset"
+    }
+  ],
+  "evidence": [],
+  "historicalTagKind": "archive-commit",
+  "sourceUrl": "https://deep-delvers-2d-kit.lauraevuh.chatgpt.site/downloads/deep-delvers-source.zip"
+}
