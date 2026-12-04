@@ -20,3 +20,5 @@ GitHub Release 附有版本記錄 ZIP 和 SHA‑256 清單。可取得的完整�
 | [`v2.7.1`](https://github.com/shijianus/EpoCrafts/releases/tag/v2.7.1) · [記錄](v2.7.1/) | 矿脉交响 · 原声、补给与渐进远征 | 当前正式版 | Git LFS 分片 |
 | [`v2.7.2-rail-preview`](https://github.com/shijianus/EpoCrafts/releases/tag/v2.7.2-rail-preview) · [記錄](v2.7.2-rail-preview/) | 铁轨专项目预览 | 独立候选版 | Release 附件 |
 | [`minecraft-audio-library-archive`](https://github.com/shijianus/EpoCrafts/releases/tag/minecraft-audio-library-archive) · [記錄](minecraft-audio-library-archive/) | 方塊聲音庫 · Minecraft Audio Library | 獨立工具歸檔 | Release 附件 |
+
+v2.6.2 和 v2.6.3 的 Release 提供完整原包的分片、分片清單和 [還原程式](restore-release.py)。各版頁面列有還原指令。
