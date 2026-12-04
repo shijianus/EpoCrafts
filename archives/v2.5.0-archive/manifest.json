@@ -1,0 +1,14 @@
+{
+  "tag": "v2.5.0-archive",
+  "version": "2.5.0",
+  "title": "物品上手 · 搭门与货运",
+  "status": "源码历史记录",
+  "previousTag": "v2.4.0",
+  "nextTag": "v2.5.1",
+  "artifacts": [],
+  "evidence": [
+    "deep-delvers-v2.7.1/source/tests/balance-report.json",
+    "deep-delvers-v2.7.1/source/tests/gameplay-v25.test.mjs"
+  ],
+  "historicalTagKind": "archive-commit"
+}
