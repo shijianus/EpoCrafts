@@ -1,0 +1,21 @@
+{
+  "tag": "v2.6.1",
+  "version": "2.6.1",
+  "title": "通路修复 · 正式构建的导航与游戏入口",
+  "status": "历史发布源码",
+  "previousTag": "v2.6.0-archive",
+  "nextTag": "v2.6.2",
+  "artifacts": [
+    {
+      "file": "deep-delvers-v2.6.1-source.zip",
+      "bytes": 23165801,
+      "sha256": "3cf30b4afe52d39b23a77f210053d4013bfec92b9a444cf3e93ef8503abc4b7f",
+      "entries": 540,
+      "delivery": "release-asset"
+    }
+  ],
+  "evidence": [
+    "deep-delvers-v2.7.1/source/tests/browser-v261-report.json"
+  ],
+  "historicalTagKind": "archive-commit"
+}
