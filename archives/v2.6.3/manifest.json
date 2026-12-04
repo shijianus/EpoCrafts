@@ -1,0 +1,26 @@
+{
+  "tag": "v2.6.3",
+  "version": "2.6.3",
+  "title": "矿境初生 · 地景、珍珠与完整快捷栏",
+  "status": "历史发布源码",
+  "previousTag": "v2.6.2",
+  "nextTag": "v2.6.4-archive",
+  "artifacts": [
+    {
+      "file": "deep-delvers-v2.6.3-source.zip",
+      "bytes": 55170258,
+      "sha256": "a38ee6908693d95277e9bea67477f176a4129a1f6e3e00582662224f5fdf10be",
+      "entries": 579,
+      "delivery": "release-asset"
+    }
+  ],
+  "evidence": [
+    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/archive-record.json",
+    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/publication.json",
+    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/acceptance.json",
+    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/browser-acceptance.json",
+    "deep-delvers-v2.7.1/source/public/release-archive/2.6.3/SHA256SUMS.txt"
+  ],
+  "historicalTagKind": "archive-commit",
+  "originalSourceCommit": "c6d46e19f459cbec6e23eb1920bfe866a957970b"
+}
