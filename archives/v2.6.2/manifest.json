@@ -1,0 +1,21 @@
+{
+  "tag": "v2.6.2",
+  "version": "2.6.2",
+  "title": "遗迹之声 · 固定区域配乐与宽背包",
+  "status": "已验证历史构建",
+  "previousTag": "v2.6.1",
+  "nextTag": "v2.6.3",
+  "artifacts": [
+    {
+      "file": "deep-delvers-v2.6.2-source.zip",
+      "bytes": 55123058,
+      "sha256": "f5de63bbac7f2a5f09f04d24426804d8368baabddf1dd38563e7d57cb0fee4b4",
+      "entries": 567,
+      "delivery": "release-asset"
+    }
+  ],
+  "evidence": [
+    "deep-delvers-v2.7.1/source/tests/browser-v262-report.json"
+  ],
+  "historicalTagKind": "archive-commit"
+}
