@@ -1,0 +1,13 @@
+{
+  "tag": "v2.6.4-archive",
+  "version": "2.6.4",
+  "title": "方块世界 · 石材界面与立体岩层",
+  "status": "历史发布记录",
+  "previousTag": "v2.6.3",
+  "nextTag": "v2.7.1",
+  "artifacts": [],
+  "evidence": [
+    "deep-delvers-v2.7.1/source/tests/browser-v264-report.json"
+  ],
+  "historicalTagKind": "archive-commit"
+}
