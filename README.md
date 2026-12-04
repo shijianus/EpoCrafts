@@ -8,9 +8,9 @@
 | [deep-delvers-v2.7.1/original-release](deep-delvers-v2.7.1/original-release/) | 线上原始 v2.7.1 发布包的 Git LFS 分片与校验清单 |
 | [deep-delvers-v2.7.1/local-verification.json](deep-delvers-v2.7.1/local-verification.json) | Windows 部署、素材校验、线上对照和浏览器玩法记录 |
 | [deep-delvers-site](deep-delvers-site/) | v2.5.1 源码、旧站镜像及当时的测试记录 |
-| [deep-delvers-source.zip](deep-delvers-source.zip) | v2.4.0 历史发布包 |
+| [版本归档](archives/) | 完整标签链、各版记录、源码 ZIP 与 SHA‑256 清单 |
 
-v2.6.3 的冻结发布归档随当前源码保存在 [public/release-archive/2.6.3](deep-delvers-v2.7.1/source/public/release-archive/2.6.3/)。
+各版归档和附件由 [GitHub Releases](https://github.com/shijianus/EpoCrafts/releases) 提供。v2.6.3 的冻结发布归档随当前源码保存在 [public/release-archive/2.6.3](deep-delvers-v2.7.1/source/public/release-archive/2.6.3/)。
 
 ## 本地运行
 
@@ -35,6 +35,7 @@ npm.cmd start -- --port 4173
 git lfs pull --include="deep-delvers-v2.7.1/original-release/*"
 python deep-delvers-v2.7.1/tools/restore-original-release.py
 ```
+
 ## 分支与发布
 
 - `main` 保存可构建的版本。日常改动在短期分支完成，合入前运行 `npm test`。

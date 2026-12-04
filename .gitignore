@@ -36,3 +36,14 @@ desktop.ini
 
 # Reconstructed copy of the upstream release archive
 /deep-delvers-v2.7.1/deep-delvers-source.zip
+
+# Downloaded originals and generated release attachments
+/archives/downloads/
+/deep-delvers-source.zip
+/deep-delvers-source (1).zip
+/deep-delvers-source (2).zip
+/deep-delvers-source(3).zip
+/deep-delvers-v2.6.2-complete.zip
+/deep-delvers-v2.7.2-rail-preview.zip
+/minecraft_audio_site.zip
+/version27.zip
