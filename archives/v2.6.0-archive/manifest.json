@@ -1,0 +1,13 @@
+{
+  "tag": "v2.6.0-archive",
+  "version": "2.6.0",
+  "title": "深处回响 · 完整音乐与沉浸音画",
+  "status": "历史发布记录",
+  "previousTag": "v2.5.2",
+  "nextTag": "v2.6.1",
+  "artifacts": [],
+  "evidence": [
+    "deep-delvers-v2.7.1/source/tests/ACCEPTANCE.md"
+  ],
+  "historicalTagKind": "archive-commit"
+}
