@@ -12,7 +12,8 @@ export function AudioDock(){
   const track=TRACK_BY_ID[audio.error&&audio.activeTrackId?audio.activeTrackId:audio.trackId];
   useEffect(()=>{if(!open)return;const close=(event:PointerEvent)=>{if(ref.current&&!ref.current.contains(event.target as Node))setOpen(false);};const escape=(event:KeyboardEvent)=>{if(event.key==='Escape')setOpen(false);};document.addEventListener('pointerdown',close);document.addEventListener('keydown',escape);return()=>{document.removeEventListener('pointerdown',close);document.removeEventListener('keydown',escape);};},[open]);
   const status=audio.status==='error'?'载入失败':audio.status==='loading'?'正在载入':audio.status==='background'?'已随标签页暂停':!audio.unlocked?'点击开启沉浸声景':audio.muted?'声音已静音':audio.playing?AUDIO_SCENES[audio.scene].label:'声景已暂停';
-  return <div ref={ref} className={`audio-dock${open?' audio-dock--open':''}${pathname==='/play'?' audio-dock--game':''}`} data-playing={audio.playing&&!audio.muted}>
+  if(pathname==='/play')return null;
+  return <div ref={ref} className={`audio-dock${open?' audio-dock--open':''}${pathname==='/guide'?' audio-dock--practice':''}`} data-playing={audio.playing&&!audio.muted}>
     {open&&<section className="audio-dock-panel" aria-label="声景混音器">
       <header><div><span className="sound-kicker">SOUNDS OF THE DEEP</span><h2>听见矿洞的层次</h2></div><button className="sound-icon-button" aria-label="收起混音器" onClick={()=>setOpen(false)}><AudioIcon name="close"/></button></header>
       <AudioMixer compact/>

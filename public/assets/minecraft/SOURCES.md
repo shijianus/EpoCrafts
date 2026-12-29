@@ -12,7 +12,7 @@
 - 官方来源介绍：<https://learn.microsoft.com/en-us/minecraft/creator/documents/moreinfosources>
 - 完整逐文件来源、原始路径、大小、SHA-256 和处理说明：[`manifest.json`](manifest.json)。
 
-本次包括 230 个未经重绘的上游原始文件，以及 36 个可确定性重建的浏览器适配文件；清单共记录 266 个文件，提供 127 个游戏图像键与 13 套实体模型/纹理配置。原始文件均保留下载字节，不修改其纹理颜色或模型坐标。
+本次包括 256 个未经重绘的上游原始文件，以及 36 个可确定性重建的浏览器适配文件。清单共记录 292 个文件，提供 146 个游戏图像键与 13 套实体模型及纹理配置。原始文件均保留下载字节。
 
 ## 素材范围
 
@@ -73,3 +73,6 @@
 上游文件受 [Minecraft EULA](https://www.minecraft.net/en-us/eula) 约束，并应一并阅读 [Minecraft Usage Guidelines](https://www.minecraft.net/en-us/usage-guidelines)。这些素材不是 MIT、CC0 或其他通用开放许可素材；本项目自身代码的许可不覆盖它们。公开来源与本来源清单不构成权利方对本项目的批准或通用再分发许可。
 
 **本项目不是官方 Minecraft 产品，未经 Mojang 或 Microsoft 批准，也不与其关联。** Minecraft 名称、商标、纹理、模型和相关资产的权利仍归相应权利人所有。
+
+V2.7.5 体验优化：十二件铁／金／钻石护具物品图及四种空装备槽位直接使用同一 Mojang Bedrock Samples 固定提交原始 PNG。源文件不重绘、不变色；界面采用最近邻像素呈现。
+角色预览也使用该提交的六张原版穿戴纹理和 `models/entity/player_armor.json`。浏览器按四个装备部位读取模型继承关系并组合显示，原件保持原始字节。

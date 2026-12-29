@@ -1,6 +1,6 @@
 import { createWorld, join, tick, act, view } from "./engine.mjs";
 import { loadRoom, createRoom, saveRoom, receiptFor, heartbeat, historyFor } from "./storage.mjs";
-import { VERSION as API_VERSION } from "./config.mjs";
+import { VERSION as API_VERSION, NEXT_ROUND_MS } from "./config.mjs";
 
 const COOKIE = "delver_session_v2";
 const SESSION_LIFETIME = 30 * 86400_000;
@@ -39,7 +39,7 @@ function publicState(world, playerId, now, room) {
   state.room = room;
   state.serverVersion = API_VERSION;
   state.world.now = now;
-  if (world.status === "ended") state.world.nextRoundAt = (world.endedAt || world.endsAt) + 15_000;
+  if (world.status === "ended") state.world.nextRoundAt = (world.endedAt || world.endsAt) + NEXT_ROUND_MS;
   if (world.previousRound) state.world.previousRound = world.previousRound;
   return state;
 }
@@ -92,18 +92,21 @@ export async function handleGameRequest(request, env, options = {}) {
   for (let attempt = 0; attempt < 8; attempt++) {
     let snapshot = await loadRoom(db, room);
     if (!snapshot) snapshot = await createRoom(db, room, makeWorld(now), now);
-    let world = structuredClone(snapshot.world), history = null;
+    let world = snapshot.world, history = null;
     tick(world, now);
-    if (world.status === "ended" && now >= (world.endedAt || world.endsAt) + 15_000) {
+    if (world.status === "ended" && now >= (world.endedAt || world.endsAt) + NEXT_ROUND_MS) {
       history = summaryFor(world, now);
       world = makeWorld(now);
       world.previousRound = history;
     }
     // Evaluate historical stage debuffs against previously recorded presence.
     // A miner returning after hours offline was not online at those events.
-    if (world.players[session.playerId]?.status === "active") {
-      await heartbeat(db, room, session.playerId, now);
-      world.players[session.playerId].lastSeen = now;
+    const player = world.players[session.playerId];
+    if (player?.status === "active") {
+      if (action || now - (player.lastSeen || 0) >= 5_000) {
+        await heartbeat(db, room, session.playerId, now);
+      }
+      player.lastSeen = now;
     }
     let error = null, message = "", receipt = null, repeated = false;
     if (action) {
@@ -139,7 +142,8 @@ export async function handleGameRequest(request, env, options = {}) {
     if (action?.type === "join" && !error && world.players[session.playerId]?.status === "active") await heartbeat(db, room, session.playerId, now);
     const state = publicState(world, session.playerId, now, room);
     if (error) return json({ ok: false, error: error.text, code: error.code, state, version: saved.version, serverNow: now }, error.status, session.cookie);
-    return json({ ok: true, state, message, repeated, version: saved.version, serverNow: now, session: true }, 200, session.cookie);
+    // Time spent loading and persisting the round already counts towards a swing.
+    return json({ ok: true, state, message, repeated, version: saved.version, serverNow: options.now ?? Date.now(), session: true }, 200, session.cookie);
   }
   return json({ ok: false, error: "同一矿格正在发生其他操作，请重试；本次请求不会重复扣款。", retryable: true }, 409, session.cookie);
 }

@@ -1,19 +1,37 @@
 /* v2.3: claimed objects keep their real colors; shape and cavity convey that they are taken. */
-.mining-visual .mining-claimed-item,.practice-grid .mining-claimed-item{opacity:1!important;filter:drop-shadow(0 2px 1px #000b)!important;inset:24%;width:52%;height:52%;max-width:none;max-height:none;animation:claimed-item-arrive .32s cubic-bezier(.2,1.7,.45,1) both}
+.mining-visual .mining-claimed-item,.practice-grid .mining-claimed-item{opacity:1!important;filter:drop-shadow(0 2px 1px #000b)!important;inset:24%;width:52%;height:52%;max-width:none;max-height:none;animation:claimed-item-arrive calc(.32s / var(--game-speed)) cubic-bezier(.2,1.7,.45,1) both}
 .mining-visual .mining-web{opacity:1!important;filter:drop-shadow(0 1px #000)}
-.mining-visual .mining-fragment{animation-duration:.35s}
+/* Keep a single high-contrast fracture readable on both stone and deepslate. */
+.mining-visual>.mining-cracks{opacity:1;image-rendering:pixelated;mix-blend-mode:normal;filter:contrast(3.5)}
+.mining-stage-cracking{animation:mc-mining-rattle calc(var(--strike-ms) / 4) 4 alternate}
+.mining-visual>.pick-swing,.expedition-v23 .mine-grid .mine-tile>.tile-hover-pick{position:absolute;z-index:9;right:-4%;top:-3%;bottom:auto;width:min(36px,68%);aspect-ratio:1;transform-origin:80% 80%;filter:drop-shadow(2px 2px 0 #0009);pointer-events:none}
+.expedition-v23 .mine-grid .mine-tile>.tile-hover-pick{transform:rotate(30deg)}
+.tile-hover-pick::before{content:'';display:block;width:100%;height:100%;background:var(--held-pick) center/contain no-repeat;transform:scaleX(-1)}
+.mining-active .mine-grid .tile-hover-pick{display:none!important}
+.mining-visual>.pick-swing{animation:mc-pick-swing calc(var(--strike-ms) / 2) ease-in-out 2 alternate-reverse both}
+.mining-visual .pick-swing>.mc-texture{display:block;width:100%!important;height:100%!important;transform:scaleX(-1)}
+@keyframes mc-pick-swing{from{transform:rotate(-24deg)}to{transform:rotate(30deg)}}
+@keyframes mc-mining-rattle{from{translate:-1px 0}to{translate:1px 0}}
+.mining-revealed{animation:mining-ore-reveal var(--mining-effect-ms) ease-out both}
+@keyframes mining-ore-reveal{0%{filter:brightness(1.55);transform:scale(.97)}100%{filter:brightness(1);transform:scale(1)}}
+.mining-visual .mining-fragment{animation:mining-fragment-burst var(--mining-effect-ms) ease-out both}
+.mining-visual.mining-stage-cracking,.mining-visual>.pick-swing,.mining-visual>.mining-revealed,.mining-visual>.mining-fragment{animation-play-state:var(--mining-play,running)}
+/* The outer row needs the same room to swing and scatter as the center. */
+.world-region.is-primary .mine-grid:has(>.mining),.world-region.is-primary .mine-grid>.mining{overflow:visible}
+.world-region.is-primary .mine-grid :is(.mine-tile,.practice-tile).mining{z-index:15}
+.mine-grid .mining>.mining-visual{inset:clamp(-65%,50% - 24px,0px);width:auto;height:auto;z-index:9;box-shadow:0 0 0 1px #18140e,0 2px 4px #0009}
 .mining-trap-memory{position:absolute;inset:23%;z-index:5;display:block;filter:drop-shadow(1px 2px 1px #000)}
 .mining-trap-memory>.mc-texture{width:100%!important;height:100%!important}
 .mining-obscured>.mining-cavity{opacity:1}
-.mining-discovery-spark{position:absolute;inset:5%;z-index:6;border:2px solid #85f9e7;box-shadow:0 0 13px #5ce4c5,inset 0 0 12px #5ce4c5;transform:rotate(45deg);pointer-events:none;animation:discovery-spark 1s ease-out both}
-.tile-tnt-fuse{position:absolute;z-index:10;inset:9%;display:block;transform-origin:50% 75%;animation:tile-fuse-swell .6s ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #ff703b)}
+.mining-discovery-spark{position:absolute;inset:5%;z-index:6;border:2px solid #85f9e7;box-shadow:0 0 13px #5ce4c5,inset 0 0 12px #5ce4c5;transform:rotate(45deg);pointer-events:none;animation:discovery-spark calc(1s / var(--game-speed)) ease-out both}
+.tile-tnt-fuse{position:absolute;z-index:10;inset:9%;display:block;transform-origin:50% 75%;animation:tile-fuse-swell calc(.6s / var(--game-speed)) ease-in-out infinite alternate;filter:drop-shadow(0 0 6px #ff703b)}
 .tile-tnt-fuse>.mc-texture{width:100%!important;height:100%!important;image-rendering:pixelated}
-.tile-tnt-fuse>i{position:absolute;inset:0;background:#fff;animation:tile-fuse-white var(--fuse-speed,.25s) steps(1) infinite;mix-blend-mode:screen}
-.tile-tnt-spark{position:absolute;width:4px;height:5px;left:52%;top:-5px;background:#fff2aa;box-shadow:5px -3px #f99d33,-4px -6px #ff6e38;animation:tile-spark .17s steps(2) infinite}
+.tile-tnt-fuse>i{position:absolute;inset:0;background:#fff;animation:tile-fuse-white var(--fuse-speed,calc(.25s / var(--game-speed))) steps(1) infinite;mix-blend-mode:screen}
+.tile-tnt-spark{position:absolute;width:4px;height:5px;left:52%;top:-5px;background:#fff2aa;box-shadow:5px -3px #f99d33,-4px -6px #ff6e38;animation:tile-spark calc(.17s / var(--game-speed)) steps(2) infinite}
 .tile-tnt-burst{position:absolute;inset:0;z-index:16;pointer-events:none}
-.tile-blast-core{position:absolute;inset:3%;background:#fff9dd;box-shadow:0 0 20px #ffb154;animation:tile-core .8s ease-out both}
-.tile-blast-ring{position:absolute;inset:2%;border:4px solid #ffe7a4;box-shadow:0 0 12px #fb7b32;animation:tile-ring .65s ease-out both}
-.tile-blast-particle{position:absolute;left:46%;top:45%;width:14%;height:14%;background:#efc18a;box-shadow:3px 3px #73614d;animation:tile-particle .8s var(--blast-delay) cubic-bezier(.1,.5,.4,1) both}
+.tile-blast-core{position:absolute;inset:3%;background:#fff9dd;box-shadow:0 0 20px #ffb154;animation:tile-core calc(.8s / var(--game-speed)) ease-out both}
+.tile-blast-ring{position:absolute;inset:2%;border:4px solid #ffe7a4;box-shadow:0 0 12px #fb7b32;animation:tile-ring calc(.65s / var(--game-speed)) ease-out both}
+.tile-blast-particle{position:absolute;left:46%;top:45%;width:14%;height:14%;background:#efc18a;box-shadow:3px 3px #73614d;animation:tile-particle calc(.8s / var(--game-speed)) var(--blast-delay) cubic-bezier(.1,.5,.4,1) both}
 @keyframes claimed-item-arrive{0%{opacity:0;transform:translateY(-8px) scale(.55)}65%{opacity:1;transform:translateY(1px) scale(1.16)}100%{opacity:1;transform:none}}
 @keyframes discovery-spark{0%{opacity:.8;transform:scale(.2) rotate(45deg)}80%,100%{opacity:0;transform:scale(1.6) rotate(90deg)}}
 @keyframes tile-fuse-swell{to{transform:scale(1.1) rotate(2deg)}}
@@ -22,4 +40,4 @@
 @keyframes tile-core{0%{opacity:1;transform:scale(.5)}16%{opacity:1;transform:scale(1.3)}60%,100%{opacity:0;transform:scale(1.6)}}
 @keyframes tile-ring{0%{opacity:.9;transform:scale(.3) rotate(20deg)}100%{opacity:0;transform:scale(2.4) rotate(45deg)}}
 @keyframes tile-particle{0%{transform:rotate(var(--blast-angle)) translateX(0);opacity:1}100%{transform:rotate(var(--blast-angle)) translateX(var(--blast-distance)) rotate(80deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){.mining-visual *,.tile-tnt-fuse,.tile-tnt-fuse>i,.tile-tnt-burst *{animation:none!important}.tile-tnt-fuse>i{opacity:.22}.tile-tnt-burst{opacity:.3}.mining-discovery-spark{display:none}.mining-claimed-item{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.mining-stage-cracking,.mining-visual *,.tile-tnt-fuse,.tile-tnt-fuse>i,.tile-tnt-burst *{animation:none!important}.mining-visual .pick-swing{transform:rotate(-24deg)}.tile-tnt-fuse>i{opacity:.22}.tile-tnt-burst{opacity:.3}.mining-discovery-spark{display:none}.mining-claimed-item{opacity:1!important}}

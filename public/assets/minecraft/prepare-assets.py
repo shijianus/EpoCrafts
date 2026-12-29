@@ -142,6 +142,15 @@ blocks={
 items={'stick':'stick','coal':'coal','copper':'copper_ingot','iron':'iron_ingot','gold':'gold_ingot','redstone':'redstone_dust','lapis':'dye_powder_blue_new','diamond':'diamond','emerald':'emerald','amethyst':'amethyst_shard','pearl':'ender_pearl','map':'map_filled','scope':'spyglass','bucket':'bucket_empty','bucket_water':'bucket_water','bucket_lava':'bucket_lava','flint':'flint_and_steel','wood_pickaxe':'wood_pickaxe','stone_pickaxe':'stone_pickaxe','copper_pickaxe':'copper_pickaxe','iron_pickaxe':'iron_pickaxe','gold_pickaxe':'gold_pickaxe','diamond_pickaxe':'diamond_pickaxe','sword':'iron_sword','bow':'bow_standby','arrow':'arrow','enchant':'book_enchanted','book':'book_enchanted','trap1':'string','trap2':'redstone_dust','trap3':'clock_item','clock':'clock_item','compass':'compass_item'}
 additions=runpy.run_path(str(ROOT/'extend-v24-assets.py'))
 blocks.update(additions['BLOCKS']);items.update(additions['ITEMS'])
+blocks.update(redstone_block='redstone_block',detector='redstone_lamp_off',detector_lit='redstone_lamp_on')
+armor_slots=('helmet','chestplate','leggings','boots')
+for material in ('iron','gold','diamond'):
+ for slot in armor_slots:
+  key=f'{material}_{slot}'
+  items[key]=key
+for slot in armor_slots:
+ key=f'empty_armor_slot_{slot}'
+ items[key]=key
 game={}
 for key,name in blocks.items():game[key]=texture('blocks/'+name+'.png',blockUrl=PREFIX+'blocks/'+name+'.png')
 for key,name in items.items():

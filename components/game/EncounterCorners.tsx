@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+import {gameDurationMs} from '../../game/time.mjs';
 import {MinecraftEntity} from './MinecraftVisuals';
 import {Icon} from './Icons';
 import {playMinecraftSound} from './MinecraftAudio';
@@ -16,7 +17,8 @@ function Encounter({monster,onAttack,onRetreat,armed,pending,sound=false}:{monst
  const style=ATTACK_STYLE[monster.type]||{name:'持续攻击',effect:'melee'};
  const prev=useRef({hp:monster.hp,at:monster.nextAttackAt}),[hit,setHit]=useState(0),[attacking,setAttacking]=useState(false);
  useEffect(()=>{if(sound&&['breeze','bogged'].includes(monster.type))playMinecraftSound(monster.type as 'breeze'|'bogged',{volume:.3});},[monster.id]);
- useEffect(()=>{if(monster.hp<prev.current.hp)setHit(x=>x+1);if(prev.current.at&&monster.nextAttackAt&&monster.nextAttackAt>prev.current.at){setAttacking(true);if(sound)playMinecraftSound(monster.type==='breeze'?'breeze':monster.type==='bogged'?'bogged':'attack',{volume:.35,pitch:monster.type==='ghast'?.7:1});const id=setTimeout(()=>setAttacking(false),650);prev.current={hp:monster.hp,at:monster.nextAttackAt};return()=>clearTimeout(id);}prev.current={hp:monster.hp,at:monster.nextAttackAt};},[monster.hp,monster.nextAttackAt]);
+ useEffect(()=>{if(monster.hp<prev.current.hp)setHit(x=>x+1);prev.current.hp=monster.hp;},[monster.hp]);
+ useEffect(()=>{const previous=prev.current.at;prev.current.at=monster.nextAttackAt;if(previous&&monster.nextAttackAt&&monster.nextAttackAt>previous){setAttacking(true);if(sound)playMinecraftSound(monster.type==='breeze'?'breeze':monster.type==='bogged'?'bogged':'attack',{volume:.35,pitch:monster.type==='ghast'?.7:1});const id=setTimeout(()=>setAttacking(false),gameDurationMs(650));return()=>clearTimeout(id);}},[monster.nextAttackAt]);
  return <section className={`mc-encounter enemy-${monster.type} attack-${style.effect} ${attacking?'lunging':''} ${pending===monster.id?'being-attacked':''}`} aria-label={`${monster.name}遭遇`}>
   <div className="encounter-name"><span>{monster.name}</span></div>
   <div className="encounter-health"><i style={{width:`${Math.max(0,monster.hp/monster.maxHp*100)}%`}}/></div>

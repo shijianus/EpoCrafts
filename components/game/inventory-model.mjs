@@ -43,11 +43,37 @@ function ownCount(object,key){
  const value=object&&Object.hasOwn(object,key)?object[key]:0;
  return Number.isSafeInteger(value)&&value>0?value:0;
 }
-export function resolveSlot(ref,self){
+// Rebind only spent references. Keep live pins, swapping a conflicting pin
+// out of the active slot when the newly equipped instance already has a key.
+export function refillSlots(slots,selected,self){
+ if(!self?.tools?.length)return slots;
+ const tools=new Map(self.tools.map(t=>[t.id,t]));
+ const spent=ref=>ref?.kind==='tool'&&!tools.has(ref.id)&&Object.hasOwn(PICKS,ref.item);
+ if(!slots.some(spent))return slots;
+ const hand=tools.get(self.equippedToolId),next=slots.slice();
+ const pin=t=>({kind:'tool',id:t.id,item:t.type});
+ if(hand&&spent(next[selected])){
+  const collision=next.findIndex(ref=>ref?.kind==='tool'&&ref.id===hand.id);
+  if(collision>=0)next[collision]=next[selected];
+  next[selected]=pin(hand);
+ }
+ const reserved=new Set(next.filter(r=>r?.kind==='tool').map(r=>r.id));
+ if(hand)reserved.add(hand.id);
+ for(const [i,ref]of next.entries()){
+  if(!spent(ref))continue;
+  const replacement=self.tools.find(t=>t.type===ref.item&&!reserved.has(t.id));
+  if(replacement){reserved.add(replacement.id);next[i]=pin(replacement);}
+ }
+ return next.some((ref,i)=>ref!==slots[i])?next:slots;
+}
+export function resolveSlot(ref,self,followHand=true){
  if(!validRef(ref))return {item:'',count:0,available:false,ref:null,tool:null};
  const tools=Array.isArray(self?.tools)?self.tools:[];
  if(ref.kind==='pick'||ref.kind==='tool'){
-  const t=ref.kind==='pick'?(tools.find(t=>t.id===self?.equippedToolId)||tools[0]):tools.find(t=>t.id===ref.id);
+  const equipped=tools.find(t=>t.id===self?.equippedToolId);
+  // A specific tool remains pinned while it exists. After breakage follow
+  // the authoritative hand, including manual changes and skipped tiers.
+  const t=ref.kind==='pick'?(equipped||tools[0]):tools.find(t=>t.id===ref.id)||(followHand&&typeof ref.item==='string'&&Object.hasOwn(PICKS,ref.item)?equipped:null);
   const item=typeof t?.type==='string'&&Object.hasOwn(PICKS,t.type)?t.type:typeof ref.item==='string'&&Object.hasOwn(PICKS,ref.item)?ref.item:'wood_pickaxe';
   return {item,count:ownCount(t,'durability'),available:!!t,ref,tool:t||null};
  }

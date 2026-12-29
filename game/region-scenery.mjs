@@ -31,12 +31,13 @@ export function regionScenery(region) {
  else if(region?.dimension==='nether')key=({warped_forest:'warped',crimson_forest:'crimson',soul_sand_valley:'soul',basalt_deltas:'basalt'})[biome]||'nether';
  else if(structure&&Object.hasOwn(SCENERY_PROFILES,structure))key=structure;
  else if(biome==='deep_dark'||region?.material==='sculk')key='ancient_city';
+ else if(biome==='swamp')key='lush';
  else if(biome==='lush_caves'||region?.material==='moss')key='lush';
  else if(biome==='dripstone_caves'||region?.material==='dripstone')key='dripstone';
  else if(region?.material==='red_sand'||region?.material==='terracotta')key='mesa';
  else if(['sand','sandstone'].includes(region?.material))key='sand';
  else if(region?.stratum==='deep'||region?.material==='deepslate')key='deep';
- else if(biome==='surface'||region?.material==='dirt')key='surface';
+ else if(biome==='surface'||region?.material==='dirt'||region?.dimension==='overworld'&&region?.depth===0)key='surface';
  return {key,...SCENERY_PROFILES[key]};
 }
 

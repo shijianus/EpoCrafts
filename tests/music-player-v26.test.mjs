@@ -236,7 +236,7 @@ test('retrying an environmental failure leaves healthy music and its playback po
 test('route provider clears stale combat on reference pages and preserves live game/guide ownership',()=>{
   const h=harness(),effects=[];let pathname='/structures';
   const code=ts.transpileModule(readFileSync(new URL('../components/audio/SoundProvider.tsx',import.meta.url),'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
-  const react={createContext:()=>({Provider:'provider'}),useContext:()=>null,useEffect:fn=>effects.push(fn),useMemo:fn=>fn(),useSyncExternalStore:()=>h.api.getAudioSnapshot()};
+  const react={createContext:()=>({Provider:'provider'}),useContext:()=>null,useEffect:fn=>effects.push(fn),useMemo:fn=>fn(),useRef:current=>({current}),useSyncExternalStore:(_subscribe,getSnapshot)=>getSnapshot()};
   const scope={exports:{},require(name){
     if(name==='react')return react;
     if(name==='react/jsx-runtime')return {jsx:(type,props)=>({type,props})};

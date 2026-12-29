@@ -6,7 +6,7 @@ import {VERSION} from '../game/config.mjs';
 import {ECONOMY_POLICY} from '../game/economy.mjs';
 
 const root=path.resolve(import.meta.dirname,'..');
-const sourceFiles=['game/engine.mjs','game/economy.mjs','game/config.mjs','game/progression.mjs','scripts/lib/v271-simulation.mjs'];
+const sourceFiles=['game/engine.mjs','game/economy.mjs','game/config.mjs','game/progression.mjs','game/pearl-expansion.mjs','game/armor.mjs','game/rail-host.mjs','game/rail-network.mjs','scripts/lib/v271-simulation.mjs'];
 const sourceHashes=Object.fromEntries(sourceFiles.map(file=>[file,createHash('sha256').update(readFileSync(path.join(root,file))).digest('hex')]));
 const startedAt=new Date().toISOString();
 

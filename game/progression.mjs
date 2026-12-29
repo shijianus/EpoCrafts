@@ -1,10 +1,16 @@
-import {RECIPES,CATALOG,ITEM_NAMES,PICKS} from './config.mjs';
+import {RECIPES,CATALOG,ITEM_NAMES,PICKS,RAIL_SUPPLIES} from './config.mjs';
+import {ARMOR} from './armor.mjs';
 
 export const PROGRESSION_VERSION='2.7.1';
 export const isProgressionWorld=w=>w.economyPolicyVersion===PROGRESSION_VERSION;
 export const layerStratum=depth=>depth===0?'shallow':depth<=2?'middle':'deep';
+const diamondItems=new Set(['diamond','diamond_pickaxe','netherite_pickaxe']);
+export function diamondAccess(w,p,id){
+  return !diamondItems.has(id)||!isProgressionWorld(w)||(p?.progression?.maxDepth||0)>=3||!!p?.netherUnlocked||!!p?.endUnlocked;
+}
 export function geologyRules(w){return {lavaMinLayer:w.firstNetherPortalBuiltAt?2:3,obsidianMinLayer:w.firstNetherPortalBuiltAt?3:4};}
 export function permitsGeology(w,r,kind){
+  if(kind==='diamond')return r.dimension!=='overworld'||r.depth>=3;
   if(!isProgressionWorld(w)||r.dimension!=='overworld')return true;
   const key=kind==='lava'?'lavaMinLayer':'obsidianMinLayer';
   return r.depth+1>=geologyRules(w)[key];
@@ -95,7 +101,7 @@ export function updateProgression(w,p){
   const rules={
     wood_pickaxe:true,stone_pickaxe:true,torch:true,
     copper_pickaxe:middle&&has('copper'),iron_pickaxe:middle&&has('iron'),
-    gold_pickaxe:deep&&has('gold'),diamond_pickaxe:deep&&has('diamond'),
+    gold_pickaxe:deep&&has('gold'),diamond_pickaxe:diamondAccess(w,p,'diamond')&&has('diamond'),
     netherite_scrap:nether&&has('ancient_debris'),netherite_ingot:nether&&has('netherite_scrap'),
     netherite_pickaxe:nether&&has('netherite_ingot'),
     bucket:middle&&has('iron'),shield:middle&&has('iron'),
@@ -106,10 +112,19 @@ export function updateProgression(w,p){
     minecart:middle&&has('iron')&&p.mined>=12,oak_planks:p.mined>=4,
   };
   for(const [id,ready]of Object.entries(rules))if(ready)s.recipes[id]=true;
+  for(const piece of Object.values(ARMOR))if(has(piece.material)&&(piece.material==='iron'?middle:deep)||has(piece.material)&&nether)s.recipes[piece.id]=true;
 }
-export function recipeUnlocked(w,p,id){return !isProgressionWorld(w)||!!p?.progression?.recipes?.[id];}
+export function recipeUnlocked(w,p,id){
+ if(!diamondAccess(w,p,id))return false;
+ const armor=ARMOR[id];
+ if(armor)return !!p&&(!!p.progression?.known?.[armor.material]||(p.inventory?.[armor.material]||0)>0)&&
+  (Math.max(p.progression?.maxDepth||0,w.regions[p.regionId]?.depth||0)>=(armor.material==='iron'?1:3)||!!p.netherUnlocked||!!p.endUnlocked);
+ return !isProgressionWorld(w)||!!p?.progression?.recipes?.[id];
+}
 export function productUnlocked(w,p,id){
+  if(!diamondAccess(w,p,id))return false;
   if(!isProgressionWorld(w))return true;
+  if(RAIL_SUPPLIES.includes(id))return true;
   if(RECIPES.some(r=>r.id===id))return recipeUnlocked(w,p,id);
   return ['stick','coal','stone'].includes(id)||!!p?.progression?.known?.[id];
 }

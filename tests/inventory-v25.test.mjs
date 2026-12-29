@@ -59,14 +59,14 @@ test('same-type tools keep separate references, independent durability and a del
  assert.equal(dynamic.tool.id,'iron-a');assert.equal(dynamic.item,'iron_pickaxe');assert.equal(resolveSlot(b.ref,self).tool.id,'wood-b');
 });
 
-test('a real broken tool stays depleted and never resolves to the next equipped instance',()=>{
+test('a broken tool binding follows the next equipped instance',()=>{
  const now=Date.UTC(2026,10,23,20),w=createWorld({now,seed:'ui-reference',id:'ui-test'}),p=join(w,{id:'test',name:'背包矿工'},now),r=w.regions[p.regionId];
  r.pearlCount=5;r.lavaFields=[];
  for(const t of r.tiles){t.outcome={kind:'coal',amount:0,quantity:1};t.secondaryTnt=null;t.bonusItems=[];}
  const initial=view(w,p.id,now).self,old=initial.tools[0],ref={kind:'tool',id:old.id,item:old.type};
- for(let x=0;x<2;x++){w.rng=0x12345678;act(w,p.id,{type:'mine',x,y:0,confirm:true},now+1000+x*500);}
+ for(let x=0;x<2;x++){w.rng=0x12345678;act(w,p.id,{type:'mine',x,y:0,confirm:true},now+1000+x*3100);}
  const next=view(w,p.id,now+2000).self,depleted=resolveSlot(ref,next),dynamic=resolveSlot({kind:'pick',id:'equipped'},next);
- assert.equal(depleted.available,false);assert.equal(depleted.tool,null);assert.equal(depleted.count,0);assert.equal(depleted.item,old.type);
+ assert.equal(depleted.available,true);assert.equal(depleted.tool.id,next.equippedToolId);assert.equal(depleted.count,dynamic.count);assert.equal(depleted.item,old.type);
  assert.ok(dynamic.available);assert.notEqual(dynamic.tool.id,old.id);assert.equal(next.tools.length,initial.tools.length-1);
 });
 

@@ -1,0 +1,159 @@
+/** Run against a local production build. Optional EPO_PLAYWRIGHT_MODULE locates
+ * a bundled Playwright installation without changing application dependencies. */
+import assert from 'node:assert/strict';
+import {mkdirSync,readFileSync,writeFileSync,existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {APP_VERSION} from '../game/release.mjs';
+const {chromium}=await import(process.env.EPO_PLAYWRIGHT_MODULE||'playwright');
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const context=await browser.newContext({viewport:{width:1280,height:1000}}),page=await context.newPage();
+const base=process.env.EPO_QA_ORIGIN||'http://127.0.0.1:4176',reportPath='tests/browser-v275-report.json',imageRoot='public/assets/release-v275';
+mkdirSync(imageRoot,{recursive:true});
+const report=existsSync(reportPath)?JSON.parse(readFileSync(reportPath,'utf8')):{applicationVersion:APP_VERSION,checks:[],screenshots:[]};
+report.environment='Local production Worker/Wrangler with persisted D1, Chromium desktop and controlled mobile viewports.';
+report.fixture='The immersive camp uses a categorized catalog, fixed objectives, original armor PNGs, cached course sessions and the production camera. Practice explicitly lends resources and progression; all subsequent controls invoke the production engine. The normal-game death journey uses a fresh room and normal join, with no seeded resources or outcomes. The full natural victory replay is recorded separately.';
+const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+const only=process.argv.find(a=>a.startsWith('--only='))?.slice(7).split(',');
+const checks=[];
+async function check(name,fn){if(only&&!only.includes(name))return;const errorCount=errors.length;try{const evidence=await fn();assert.equal(errors.length,errorCount,errors.slice(errorCount).join('\n'));checks.push({name,passed:true,evidence});console.log('PASS',name,JSON.stringify(evidence));}catch(e){checks.push({name,passed:false,error:String(e)});await page.screenshot({path:`${imageRoot}/failure-${name}.png`,fullPage:true}).catch(()=>{});console.error('FAIL',name,e.message);}}
+const tile=(x,y)=>page.locator(`.practice-session-pane:not([hidden]) .world-region.is-primary .practice-tile[data-x="${x}"][data-y="${y}"]`);
+const quick=name=>page.locator('.practice-session-pane:not([hidden]) .practice-quick-tools button').filter({hasText:new RegExp('^'+name+'$')}).click();
+async function start(kind){await page.goto(`${base}/guide?lesson=${kind}`);await page.locator(`[data-practice-lesson="${kind}"]`).waitFor();}
+async function done(){await page.waitForFunction(()=>document.querySelector('.practice-session-pane:not([hidden]) [data-practice-complete]')?.getAttribute('data-practice-complete')==='true',null,{timeout:35000});return await page.locator('.practice-step-count').textContent();}
+async function work(){await quick('工作台');}
+const recipe=name=>page.locator('.practice-session-pane:not([hidden]) .recipe-card').filter({has:page.locator('.recipe-title b',{hasText:name})});
+async function screenshot(name){const file=`${imageRoot}/${name}.png`;await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:file,fullPage:true});if(!report.screenshots.includes(file))report.screenshots.push(file);}
+await check('inventory',async()=>{await start('inventory');await page.getByRole('button',{name:'石头，40件',exact:true}).click();await page.getByRole('button',{name:'将石头放入快捷栏 1',exact:true}).click();await page.getByRole('button',{name:'收起练习背包'}).click();await tile(0,0).click();await quick('镐子');await tile(0,0).click();return done();});
+await check('mine',async()=>{await start('mine');await tile(4,4).click();await tile(5,4).click();return done();});
+await check('torch',async()=>{await start('torch');await quick('火把');await tile(4,4).click();await quick('望远镜');await tile(3,3).click();return done();});
+await check('chest',async()=>{await start('chest');await quick('藏宝图');await tile(4,4).click();await quick('镐子');await tile(4,4).click();await page.locator('.chest-loot').waitFor();await page.waitForTimeout(400);await screenshot('chest-desktop');await page.getByRole('button',{name:'关闭宝箱收获'}).click();return done();});
+await check('armor',async()=>{await start('armor');await work();await recipe('铁护腿').getByRole('button',{name:'制作 ×1',exact:true}).click();await page.getByRole('tab',{name:'防具',exact:true}).click();await page.getByRole('button',{name:'收起练习背包'}).click();await tile(7,4).click();await quick('防具');await page.getByRole('button',{name:'修补',exact:true}).click();return done();});
+await check('web',async()=>{await start('web');await tile(4,4).click();await work();await recipe('木镐').getByRole('button',{name:'制作 ×1',exact:true}).click();await quick('查看玩家');return done();});
+await check('cargo',async()=>{await start('cargo');await quick('铁轨');for(const [x,y]of [[2,2],[3,4],[7,7]])await tile(x,y).click();await page.getByText('断电停车 · 在动力轨旁放红石块供电',{exact:true}).waitFor({timeout:25000});await screenshot('rail-stop');await quick('红石块');for(const [x,y]of [[4,5],[6,6]])await tile(x,y).click();return done();});
+await check('rail_tnt',async()=>{
+ await start('rail_tnt');await quick('一次性红石探测灯');await tile(2,4).click();await quick('铁轨');for(const [x,y]of [[2,2],[3,4],[7,7]])await tile(x,y).click();
+ await quick('红石块');for(const [x,y]of [[4,5],[6,6]])await tile(x,y).click();await page.locator('.scan-lamp.alarm').waitFor({timeout:25000});
+ await page.getByRole('button',{name:'打开经过的矿车'}).click({force:true});await quick('铁轨');
+ const holes=await page.locator('.practice-tile[title="补上炸断的铁轨"]').evaluateAll(es=>es.map(e=>({x:+e.dataset.x,y:+e.dataset.y})));
+ assert.ok(holes.length>0);for(const {x,y}of holes)await tile(x,y).click();await screenshot('rail-repaired');return {progress:await done(),repaired:holes};
+});
+await check('trade',async()=>{await start('trade');await quick('交易');await page.getByRole('button',{name:'确认上架'}).click();await page.getByLabel('单价 / 绿宝石').fill('0.45');await page.getByRole('button',{name:'确认上架'}).click();await page.getByRole('button',{name:'切换买家',exact:true}).click();await page.locator('.listings .listing').first().getByRole('button',{name:'购买',exact:true}).click();await page.getByRole('button',{name:'切换卖家',exact:true}).click();return done();});
+await check('last',async()=>{await start('last');assert.equal(await page.getByRole('dialog').count(),0);await tile(4,4).click();await page.getByText('先在引导中确认最后一镐的提示，再挥镐。',{exact:true}).waitFor();await page.getByRole('button',{name:'我已查看提示',exact:true}).click();await tile(4,4).click();return {progress:await done(),settlement:await page.locator('.practice-scene>.practice-complete').innerText()};});
+await check('craft',async()=>{await start('craft');await work();await page.getByRole('button',{name:'石镐制作 5 次',exact:true}).click();await recipe('石镐').getByRole('button',{name:'制作 ×5',exact:true}).click();return done();});
+await check('recycle',async()=>{await start('recycle');await page.getByLabel('石头回收数量',{exact:true}).fill('8');await page.getByRole('button',{name:'卖出 ×8',exact:true}).click();await page.locator('.recycling-offer').filter({hasText:'石镐'}).getByRole('button',{name:/购买/}).click();return done();});
+await check('fluid',async()=>{await start('fluid');await tile(3,3).click();await tile(6,3).click();await page.getByRole('button',{name:/^快捷栏 3：铁桶/}).click();await tile(6,3).click();await tile(3,3).click();return done();});
+await check('portal',async()=>{await start('portal');await quick('黑曜石');for(let y=0;y<4;y++)for(let x=1;x<=3;x++)if(x===1||x===3||y===0||y===3)await tile(x,y).click();await quick('打火石');await tile(2,1).click();await tile(2,1).click();await page.getByRole('button',{name:'从入口返回主世界'}).click();return done();});
+await check('blast',async()=>{await start('blast');await tile(4,4).click();return done();});
+await check('regions',async()=>{await start('regions');for(let x=0;x<8;x++)await tile(x,0).click();const links=page.locator('.practice-region-links button');await links.filter({hasNotText:'（当前）'}).first().click();await links.filter({hasNotText:'（当前）'}).first().click();return done();});
+await check('warden',async()=>{await start('warden');await tile(4,4).click();for(let i=0;i<12&&await page.locator('[data-practice-complete="false"]').count();i++){await page.getByRole('button',{name:/攻击监守者|攻击/}).first().click();await page.waitForTimeout(1450);}return done();});
+await check('endgame',async()=>{await start('endgame');await page.locator('.world-region.is-primary .practice-tile[aria-label*="传送门"]').first().click();await page.locator('.world-region.is-primary .practice-tile[aria-label*="传送门"]').first().click();for(let i=0;i<20&&await page.getByRole('button',{name:'攻击末影龙',exact:true}).count();i++){await page.getByRole('button',{name:'攻击末影龙',exact:true}).click();await page.waitForTimeout(1900);}for(let i=0;i<25&&await page.locator('[data-practice-complete="false"]').count();i++){await page.locator('.world-region.is-primary .practice-tile[data-dug="false"]').first().click();await page.waitForTimeout(450);}await screenshot('endgame-victory');return done();});
+await check('structures',async()=>{await page.goto(`${base}/structures`);await page.locator('a[href="/guide?lesson=structures&structure=amethyst_geode"]').click();await page.locator('[data-practice-lesson="structures"]').waitFor();assert.equal(await page.getByLabel('参观结构',{exact:true}).inputValue(),'amethyst_geode');await page.locator('.world-region.is-primary .practice-tile[data-dug="false"]').first().click();await done();const types=await page.getByLabel('参观结构',{exact:true}).locator('option').evaluateAll(es=>es.map(e=>e.value));for(const type of types){await page.getByLabel('参观结构',{exact:true}).selectOption(type);assert.equal(await page.locator('.world-region.is-primary .practice-tile').count(),100);}return {types,deepLink:'amethyst_geode'};});
+await check('atlas',async()=>{await page.goto(`${base}/atlas`);await page.getByRole('tab',{name:'十二种防具',exact:true}).click();await page.locator('.home-asset.armor').first().waitFor();return {armorCards:await page.locator('.home-asset.armor').count()};});
+await check('mobile',async()=>{const sizes=[];for(const width of [390,320]){await page.setViewportSize({width,height:844});await start('cargo');sizes.push(await page.evaluate(()=>({width:innerWidth,document:document.documentElement.scrollWidth,board:document.querySelector('.practice-grid').getBoundingClientRect().width,headerRight:document.querySelector('.practice-header-actions').getBoundingClientRect().right,railStatusBottom:document.querySelector('.rail-controls').getBoundingClientRect().bottom,messageTop:document.querySelector('.practice-live-message').getBoundingClientRect().top})));assert.equal(sizes.at(-1).document,width);assert.ok(sizes.at(-1).headerRight<=width);assert.ok(sizes.at(-1).railStatusBottom<=sizes.at(-1).messageTop);}await screenshot('practice-mobile');await page.setViewportSize({width:1280,height:1000});return sizes;});
+await check('natural',async()=>{
+ const room='qa-v275-'+Date.now();await page.goto(`${base}/play?room=${room}`);await page.getByPlaceholder('2—16 个字符').fill('自然开局链路');await page.getByRole('button',{name:'准备好了，开始下矿'}).click();await page.locator('.welcome-modal').waitFor({state:'hidden'});
+ const read=async()=>{const response=await page.request.get(`${base}/api/game?room=${room}`);const data=await response.json();assert.ok(data.ok);return data.state;};
+ let state=await read();const initial={balance:state.self.balance,mined:state.self.mined,tools:state.self.tools.length};assert.equal(initial.balance,3673);assert.equal(initial.mined,0);
+ await page.locator('.mc-drawer-toggle').click();await page.getByRole('tab',{name:'合成',exact:true}).click();await page.locator('.recipe-card').filter({has:page.locator('.recipe-title b',{hasText:'木镐'})}).getByRole('button',{name:'制作 ×1',exact:true}).click();await page.getByRole('button',{name:'收起背包',exact:true}).click();
+ const actions=[];let torch=false,travel=false;
+ for(let i=0;i<80&&state.self.status==='active';i++){
+  if(state.self.webUntil>Date.now())await page.waitForTimeout(Math.min(30000,state.self.webUntil-Date.now()+400));
+  if(state.self.settlementPending){await page.waitForTimeout(3500);state=await read();continue;}
+  const t=state.region.tiles.find(t=>!t.dug&&!t.bedrock&&!t.scene&&!t.lava);if(!t)break;
+  await page.locator('.world-region.is-primary').getByRole('button',{name:new RegExp('^'+(t.x+1)+','+(t.y+1)+' · ')}).click();await page.waitForTimeout(600);state=await read();actions.push({action:'mine',x:t.x,y:t.y,mined:state.self.mined,balance:state.self.balance,status:state.self.status,regions:state.regions.length});
+  if(!torch&&state.self.status==='active'&&!state.self.webUntil){await page.keyboard.press('2');await page.locator('.world-region.is-primary').getByRole('button',{name:new RegExp('^'+(t.x+1)+','+(t.y+1)+' · ')}).click();await page.keyboard.press('1');torch=true;}
+  if(!travel&&state.regions.length>1&&state.self.status==='active'&&state.self.webUntil<=Date.now()){
+   const origin=state.region.id,next=state.regions.find(r=>r.id!==origin&&r.dimension===state.region.dimension);if(next){await page.locator('.world-mini-region').filter({hasNot:page.locator('[aria-current="location"]')}).count();const destination=page.locator('.world-mini-region:not(.current)').first();await destination.click();await page.waitForTimeout(1200);state=await read();if(state.region.id===next.id){await page.locator('.world-mini-region:not(.current)').first().click();await page.waitForTimeout(1000);travel=true;state=await read();}}}
+ }
+ assert.equal(state.self.status,'settled','Natural play must reach an actual terminal state');const terminal=state.self.settlement;await screenshot('natural-death');await page.reload();await page.waitForTimeout(1200);state=await read();assert.deepEqual(state.self.settlement,terminal);assert.equal(state.self.tools.length,0);assert.equal(Object.keys(state.self.inventory).length,0);
+ if(await page.getByRole('button',{name:'查看结算档案',exact:true}).count()){await page.getByRole('button',{name:'查看结算档案',exact:true}).first().click();await page.getByRole('dialog').waitFor();}
+ return {room,fixture:false,initial,crafted:'wood_pickaxe',torch,travel,actions,terminal,refreshPreserved:true};
+});
+await check('guide_catalog',async()=>{
+ await page.goto(base+'/guide');
+ const catalog=page.getByRole('heading',{name:'操作练习',exact:true});
+ await catalog.waitFor();
+ assert.equal(await page.locator('.practice-catalog-section').count(),6);
+ assert.equal(await page.locator('.practice-lesson-card').count(),22);
+ assert.equal(await page.locator('.practice-session-pane').count(),0);
+ await screenshot('guide-catalog');
+ await page.getByRole('button',{name:'开采与领取',exact:true}).click();
+ await tile(5,4).click();assert.equal(await tile(5,4).getAttribute('data-dug'),'false');
+ await tile(0,1).click();assert.equal(await tile(0,1).getAttribute('data-dug'),'true');assert.equal(await page.locator('.practice-step-count').textContent(),'练习进度 0 / 2');
+ await tile(4,4).click();await tile(5,4).click();await done();
+ await page.getByRole('button',{name:'完成并返回',exact:true}).click();
+ assert.equal(await catalog.isVisible(),true);
+ assert.match(await page.getByRole('button',{name:'开采与领取',exact:true}).innerText(),/已完成/);
+ await page.setViewportSize({width:320,height:844});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+ await page.getByRole('button',{name:'防具与修补',exact:true}).click();
+ await page.locator('.practice-session-pane:not([hidden]) .practice-current-step').waitFor();
+ await quick('工作台');
+ assert.equal(await page.locator('.practice-session-pane:not([hidden]) .practice-current-step').isVisible(),true);
+ await page.setViewportSize({width:1280,height:1000});
+ return {sections:6,guided:20,optional:2,earlyActionBlocked:true,unrelatedMiningAllowed:true,mobileStepDuringCraft:true};
+});
+await check('rail_fire',async()=>{
+ await start('rail_fire');
+ await page.locator('.practice-current-step').getByText('用打火石烧毁 (4,6) 的动力铁轨',{exact:true}).waitFor({timeout:20000});
+ await quick('打火石');await page.waitForFunction(()=>{const cart=document.querySelector('.through-cart');return cart&&getComputedStyle(cart).pointerEvents==='none';});
+ await tile(3,5).click();
+ await tile(3,5).locator('.rail-repair-socket').waitFor();
+ await page.getByText('已停运 · 用普通铁轨修复烧毁的动力轨',{exact:true}).waitFor();
+ await screenshot('rail-fire');
+ await quick('铁轨');await tile(3,5).click();
+ assert.equal(await tile(3,5).locator('.rail-energized').count(),1);
+ return done();
+});
+await check('rail_fire_live',async()=>{
+ const room='qa-fire-'+Date.now().toString(36);
+ await page.goto(base+'/play?room='+room);
+ await page.getByPlaceholder('2—16 个字符').fill('正式矿局烧轨测试');
+ await page.getByRole('button',{name:'准备好了，开始下矿'}).click();
+ await page.locator('.welcome-modal').waitFor({state:'hidden'});
+ execFileSync(process.execPath,['scripts/seed-v274-qa.mjs','--local',room,'fire'],{stdio:'pipe'});
+ const api=base+'/api/game?room='+room;
+ const read=async()=>{const {state}=await (await page.request.get(api)).json();return state;};
+ const liveTile=page.locator('.world-region.is-primary .mine-tile[data-x="3"][data-y="5"]');
+ await liveTile.locator('.rail-energized').waitFor();
+ await page.locator('.through-cart').waitFor();
+ const before=await read();assert.ok(before.region.railNetwork.cart);
+ await page.keyboard.press('5');await liveTile.click();
+ await liveTile.locator('.rail-repair-socket').waitFor();
+ const burned=await read();assert.equal(burned.self.inventory.flint,1);assert.equal(burned.region.railNetwork.cart,null);assert.equal(burned.region.railNetwork.nextDepartureAt,null);
+ await page.keyboard.press('6');await liveTile.click();
+ await liveTile.locator('.rail-energized').waitFor();await page.locator('.through-cart').waitFor();
+ const repaired=await read();assert.notEqual(repaired.region.railNetwork.cart.id,before.region.railNetwork.cart.id);assert.ok(repaired.region.railNetwork.route);
+ return {burnedPoweredTrack:true,flintConsumed:1,routeReopened:true,cartReplaced:true,localFixture:true};
+});
+await check('freedom',async()=>{
+ await start('mine');await tile(4,4).click();await page.getByRole('button',{name:/^收起引导/}).click();await page.getByRole('button',{name:'隐藏标记',exact:true}).click();assert.equal(await page.locator('.practice-instructions').isVisible(),false);assert.equal(await page.locator('.practice-target-dot').count(),0);
+ await quick('石头');await tile(0,0).click();assert.ok(await tile(0,0).locator('.practice-deployment').count());
+ await page.getByRole('button',{name:/返回选题$/}).click();await page.getByRole('button',{name:'火把与危险',exact:true}).click();await quick('火把');await tile(4,4).click();
+ await page.getByRole('button',{name:/返回选题$/}).click();await page.getByRole('button',{name:'开采与领取',exact:true}).click();assert.equal(await tile(4,4).getAttribute('data-dug'),'true');assert.ok(await tile(0,0).locator('.practice-deployment').count());assert.equal(await page.locator('.practice-session-pane:not([hidden]) .practice-instructions').isVisible(),false);
+ await page.keyboard.press('e');assert.equal(await page.locator('.practice-session-pane:not([hidden]) .practice-workbench').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('.practice-session-pane:not([hidden]) .practice-workbench').count(),0);
+ await page.getByRole('button',{name:'重做此练习',exact:true}).click();assert.equal(await tile(4,4).getAttribute('data-dug'),'false');
+ await page.getByRole('button',{name:/返回选题$/}).click();await page.getByRole('button',{name:'火把与危险',exact:true}).click();assert.equal(await tile(4,4).locator('.tile-standing-torch').count(),1);
+ await page.goto(`${base}/guide`);await page.getByRole('button',{name:'自由远征',exact:true}).click();await page.locator('[data-practice-lesson="free"]').waitFor();assert.equal(await page.locator('.world-region.is-primary .practice-tile[data-dug="false"]').count(),100);await tile(0,0).click();assert.equal(await tile(0,0).getAttribute('data-dug'),'true');await screenshot('free-expedition');
+ return {guideOptional:true,markersOptional:true,independentConstruction:true,courseProgressPreserved:true,resetOnlyCurrent:true,keyboardScopedToActiveCourse:true,naturalFreeRegion:100};
+});
+await check('armor_experience',async()=>{
+ await start('armor');await quick('防具');const emptySlots=page.locator('.armor-equip-slot img[src*="empty_armor_slot_"]');await page.waitForFunction(()=>[...document.querySelectorAll('.armor-equip-slot img')].filter(i=>i.complete&&i.naturalWidth===16).length===4);assert.equal(await emptySlots.count(),4);await work();for(const name of ['铁头盔','铁胸甲','铁护腿','铁靴子','金头盔','金胸甲','金护腿','金靴子','钻石头盔','钻石胸甲','钻石护腿','钻石靴子'])await recipe(name).getByRole('button',{name:'制作 ×1',exact:true}).click();
+ await page.getByRole('tab',{name:'防具',exact:true}).click();assert.equal(await page.locator('.armor-item-cell').count(),12);
+ await page.locator('.armor-item-cell').filter({has:page.locator('img[src$="iron_leggings.png"]')}).click();if(await page.getByRole('button',{name:'穿戴',exact:true}).count())await page.getByRole('button',{name:'穿戴',exact:true}).click();await page.getByRole('button',{name:'收起练习背包'}).click();await tile(7,4).click();await quick('防具');await page.locator('.armor-item-cell:has(img[src$="iron_leggings.png"])').click();const meter=page.getByRole('meter',{name:'铁护腿耐久',exact:true});assert.equal(await meter.getAttribute('value'),'7');await page.getByRole('button',{name:'修补',exact:true}).click();assert.equal(await meter.getAttribute('value'),'8');
+ await page.getByRole('button',{name:'脱下',exact:true}).click();assert.equal(await page.getByRole('button',{name:'护腿槽：未装备',exact:true}).count(),1);await page.getByRole('button',{name:'穿戴',exact:true}).click();
+ for(const icon of ['gold_helmet','diamond_chestplate']){await page.locator(`.armor-item-cell:has(img[src$="${icon}.png"])`).click();await page.getByRole('button',{name:'穿戴',exact:true}).click();}
+ await page.getByRole('img',{name:/矿工已穿戴.*金头盔.*钻石胸甲|矿工已穿戴.*钻石胸甲.*金头盔/}).waitFor();
+ await page.waitForFunction(()=>['gold_1.png','diamond_1.png','iron_2.png','player_armor.json'].every(name=>performance.getEntriesByType('resource').some(entry=>entry.name.endsWith('/'+name))));
+ await page.locator('.practice-workbench').evaluate(el=>el.scrollTop=0);
+ const imageSources=await page.locator('.armor-item-cell img').evaluateAll(es=>es.map(e=>({src:e.getAttribute('src'),loaded:e.complete&&e.naturalWidth===16})));assert.ok(imageSources.every(e=>e.loaded));await screenshot('armor-desktop');
+ const mobile=[];for(const width of [390,320]){await page.setViewportSize({width,height:844});const result=await page.evaluate(()=>({width:innerWidth,document:document.documentElement.scrollWidth,bag:(()=>{const r=document.querySelector('.practice-workbench').getBoundingClientRect();return {left:r.left,right:r.right,bottom:r.bottom};})(),hotbar:document.querySelector('.configurable-hotbar').getBoundingClientRect().top}));assert.equal(result.document,width);assert.ok(result.bag.left>=0&&result.bag.right<=width&&result.bag.bottom<=result.hotbar);mobile.push(result);}await page.locator('.practice-workbench').evaluate(el=>el.scrollTop=0);await screenshot('armor-mobile');await page.setViewportSize({width:1280,height:1000});return {imageSources,emptySlots:4,repair:'7→8',wearUnequip:true,mixedOriginalModel:true,mobile};
+});
+await check('camera_freedom',async()=>{
+ await start('regions');for(let x=0;x<8;x++)await tile(x,0).click();const vp=page.locator('.world-viewport');const r=await vp.boundingBox();await page.getByRole('button',{name:/^收起引导/}).click();await page.mouse.move(r.x+r.width*.5,r.y+r.height*.5);await page.mouse.down();await page.mouse.move(r.x+r.width*.5+90,r.y+r.height*.5+35,{steps:12});await page.mouse.up();await page.waitForTimeout(500);await quick('工作台');const exposed=await vp.boundingBox();await page.mouse.move(exposed.x+35,exposed.y+exposed.height*.6);await page.mouse.down();await page.mouse.move(exposed.x+90,exposed.y+exposed.height*.6+20,{steps:8});await page.mouse.up();await page.getByRole('button',{name:'收起练习背包'}).click();return {continuousCamera:true,dragWithBackpack:true,discoveredRegions:await page.locator('.world-mini-region').count()};
+});
+await check('navigation',async()=>{const pages=[];for(const route of ['/','/guide','/structures','/atlas','/music','/rules','/versions','/downloads']){const response=await page.goto(base+route);assert.equal(response.status(),200);await page.locator('h1,h2').first().waitFor();pages.push({route,title:await page.title()});}return pages;});
+const sources=['components/game/MechanicsPractice.tsx','components/game/PracticeMine.tsx','components/game/practice-scenarios.mjs','components/game/PracticeMarket.tsx','components/game/PracticeAtlas.tsx','components/game/StructureTour.tsx','components/game/MaterialsHome.tsx','app/practice-v275.css','app/practice-game.css','app/armor.css','components/game/ArmorPanel.tsx','components/game/ChestLoot.tsx','components/game/RailTraffic.tsx','components/game/MinecraftVisuals.tsx','components/game/Icons.tsx','app/guide/page.tsx','public/assets/minecraft/manifest.json','public/assets/minecraft/sources.original.json','components/audio/AudioDock.tsx','components/game/DeepDelvers.tsx','game/release.mjs','game/engine.mjs','game/rail-network.mjs','app/globals.css','scripts/seed-v274-qa.mjs','scripts/browser-v275.mjs'];
+report.checks=[...report.checks.filter(c=>!checks.some(n=>n.name===c.name)),...checks];report.testedAt=new Date().toISOString();report.pageErrors=errors;report.testedSourceHashes=Object.fromEntries(sources.map(file=>[file,createHash('sha256').update(readFileSync(file)).digest('hex')]));report.limits=['Local build only; no remote deployment.','Controlled mobile viewport, not physical-device or load certification.','Practice resources are explicitly borrowed; natural victory uses a separate unmodified fresh-world replay.'];
+writeFileSync(reportPath,JSON.stringify(report,null,2)+'\n');await browser.close();if(checks.some(c=>!c.passed))process.exitCode=1;

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { testDatabase } from "./d1-fixture.mjs";
 import { handleGameRequest } from "../game/http.mjs";
 import { loadRoom, saveRoom } from "../game/storage.mjs";
+import { DAY, NEXT_ROUND_MS } from "../game/config.mjs";
 import { miningCredit } from "../game/economy.mjs";
 
 const NOW = 1795359600000, ORIGIN = "https://game.example";
@@ -106,17 +107,25 @@ test("reload resumes the same miner; private records cannot be read with a forge
   db.close();
 });
 
-test("elapsed 24 hours settles atomically, resets after 15 seconds, and preserves public history", async () => {
+test("a game day settles atomically, resets at the next round deadline, and preserves public history", async () => {
   const db = testDatabase(), alice = await miner(db, "阿矿");
-  const end = await request(db, { cookie: alice.cookie, now: NOW + 86400_000 });
+  const endsAt = NOW + DAY, nextRoundAt = endsAt + NEXT_ROUND_MS;
+  assert.equal(alice.state.world.endsAt, endsAt);
+  const before = await request(db, { cookie: alice.cookie, now: endsAt - 1 });
+  assert.equal(before.data.state.world.status, "active");
+  const end = await request(db, { cookie: alice.cookie, now: endsAt });
   assert.equal(end.data.state.world.status, "ended");
+  assert.equal(end.data.state.world.nextRoundAt, nextRoundAt);
   assert.equal(end.data.state.self.balance, 0);
   assert.equal(end.data.state.self.settlement.amount, alice.state.self.balance);
-  const next = await request(db, { cookie: alice.cookie, now: NOW + 86400_000 + 16_000 });
+  const waiting = await request(db, { cookie: alice.cookie, now: nextRoundAt - 1 });
+  assert.equal(waiting.data.state.world.status, "ended");
+  assert.equal(waiting.data.state.world.id, end.data.state.world.id);
+  const next = await request(db, { cookie: alice.cookie, now: nextRoundAt });
   assert.equal(next.data.state.world.status, "active");
   assert.equal(next.data.state.self, null);
   assert.notEqual(next.data.state.world.id, end.data.state.world.id);
-  const response = await handleGameRequest(new Request(`${ORIGIN}/api/history?room=world`), { DB: db }, { now: NOW + 86400_000 + 16_000 });
+  const response = await handleGameRequest(new Request(`${ORIGIN}/api/history?room=world`), { DB: db }, { now: nextRoundAt });
   const history = await response.json();
   assert.equal(history.rounds.length, 1);
   assert.equal(history.rounds[0].id, end.data.state.world.id);
@@ -129,7 +138,7 @@ test("two buyers competing for one listing transfer the escrow and payment exact
   const listed = await request(db, { cookie: seller.cookie, action: { type: "list", item: "stick", quantity: 2, price: 47 }, now: NOW + 1000 });
   assert.equal(listed.status, 200, listed.data.error);
   assert.equal(listed.data.state.self.inventory.stick, 4);
-  const listingId = listed.data.state.market[0].id;
+  const listingId = listed.data.state.ownListings[0].id;
   const race = await Promise.all([
     request(db, { cookie: a.cookie, action: { type: "purchase", listingId }, now: NOW + 2000 }),
     request(db, { cookie: b.cookie, action: { type: "purchase", listingId }, now: NOW + 2000 }),
@@ -149,7 +158,7 @@ test("two buyers competing for one listing transfer the escrow and payment exact
 test("settlement cancels escrow and prevents post-settlement sales or account reuse", async () => {
   const db = testDatabase(), seller = await miner(db, "卖家"), buyer = await miner(db, "买家");
   const listed = await request(db, { cookie: seller.cookie, action: { type: "list", item: "stick", quantity: 2, price: 47 }, now: NOW + 1000 });
-  const listingId = listed.data.state.market[0].id;
+  const listingId = listed.data.state.ownListings[0].id;
   const settled = await request(db, { cookie: seller.cookie, action: { type: "settle", confirm: true }, now: NOW + 2000 });
   assert.equal(settled.status, 200);
   assert.equal(settled.data.state.self.status, "settled");

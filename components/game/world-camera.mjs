@@ -1,3 +1,5 @@
+import {gameDurationMs} from '../../game/time.mjs';
+
 /** Camera intent only: never reads hidden tiles or changes world state. */
 const finite=value=>Number.isFinite(Number(value))?Number(value):0;
 export const regionPoint=r=>({x:finite(r?.gx??r?.x??0),y:finite(r?.gy??r?.depth??0)});
@@ -10,8 +12,8 @@ const bounded=(v,n)=>Math.max(-n,Math.min(n,v));
 export function cameraTransition(from,to,{dimensionChanged=false,reducedMotion=false}={}){
  const span=distance(from,to);
  if(reducedMotion||(!dimensionChanged&&span<.001))return {kind:'instant',duration:0};
- if(dimensionChanged||span>1.8)return {kind:'fade',duration:400,coverDuration:140};
- return {kind:'pan',duration:Math.min(580,Math.max(240,280+span*150))};
+ if(dimensionChanged||span>1.8)return {kind:'fade',duration:gameDurationMs(400),coverDuration:gameDurationMs(140)};
+ return {kind:'pan',duration:gameDurationMs(Math.min(580,Math.max(240,280+span*150)))};
 }
 
 /** A bounded smoothstep has zero velocity at each endpoint and no overshoot. */

@@ -1,11 +1,18 @@
 import {
-  VERSION,RULES_VERSION,WORLD_SCHEMA_VERSION,ORDINARY_MATERIALS,SIZE,DAY,HOUR,ONLINE_WINDOW,START_BALANCE,START_WOOD_PICKS,
-  POST_DRAGON_REWARD,PORTAL_CAPACITY,ITEM_NAMES,PICKS,RECIPES,CATALOG,MIN_TRADE_BALANCE,
+  VERSION,RULES_VERSION,MINING_MS,webSafeActions,WORLD_SCHEMA_VERSION,ORDINARY_MATERIALS,SIZE,DAY,HOUR,ONLINE_WINDOW,START_BALANCE,START_WOOD_PICKS,
+  POST_DRAGON_REWARD,PORTAL_CAPACITY,ITEM_NAMES,PICKS,RECIPES,CATALOG,MIN_TRADE_BALANCE,RAIL_SUPPLIES,
   ENCHANTMENTS,WEAPONS,ACHIEVEMENTS,BIOMES,STRUCTURES,RULE_SUMMARY,
-  BIOME_RISKS,STRUCTURE_RISKS,EXPLOSION_FUSE_MS,EXPLOSION_DISPLAY_MS,AMETHYST_REGROW_MS,END_EYES_REQUIRED,PLACEABLE_ITEMS,CART_CARGO_ITEMS
+  BIOME_RISKS,STRUCTURE_RISKS,EXPLOSION_FUSE_MS,EXPLOSION_DISPLAY_MS,WEB_MS,TIME_TRAP_MS,AMETHYST_REGROW_MS,END_EYES_REQUIRED,PLACEABLE_ITEMS,CART_CARGO_ITEMS
 } from './config.mjs';
+import {gameDurationMs} from './time.mjs';
 import {createStructureScene} from './structures.mjs';
 import {miningCredit,explosionCharge,finalizeRewardPoints,ECONOMY_POLICY,LEGACY_REWARD_POLICY,EXPLOSION_POLICY} from './economy.mjs';
+import {damageRails,createRailState,upgradeRailPower} from './rail-network.mjs';
+import {pearlSchedule,pearlChance,expansionDestination,pearlFrontExhausted} from './pearl-expansion.mjs';
+import {ARMOR,useArmor} from './armor.mjs';
+import {finds} from './finds.mjs';
+import {diamondAccess} from './progression.mjs';
+import {mineshaftFloorPlan,freeFloor,railOverlay,prepareRailCommand,advanceHostRail,safeHostRail,installPoweredRails} from './rail-host.mjs';
 import {isRail,cartAt,railView,ensureTransport,advanceCarts,safeCart,safeLegacyCart,manageCart,settleCartCargo} from './transport.mjs';
 import {initializeInventoryState,configureHotbar,configureInventory} from './inventory-state.mjs';
 import {recordPearlDiscovery,pruneRegionDiscoveries,publicRegionDiscoveries} from './region-discoveries.mjs';
@@ -79,10 +86,22 @@ function addTool(w,p,type,tool=null) {
 }
 function addItem(w,p,id,n=1,originTier=null) {
   if(isPick(id))for(let i=0;i<n;i++)addTool(w,p,id);
+  else if(Object.hasOwn(ARMOR,id)){
+    const definition=ARMOR[id],armor=p.armor??=([]);
+    for(let i=0;i<n;i++){
+      const equipped=!armor.some(piece=>piece.equipped&&ARMOR[piece.type].slot===definition.slot);
+      armor.push({id:uniqueId(w,'armor'),type:id,durability:definition.durability,equipped});
+    }
+  }
   else if(id==='shield'){if(!Number.isSafeInteger(n)||n<1||!Number.isSafeInteger((p.shield||0)+n))error('盾牌数量无效。');p.shield=(p.shield||0)+n;}
   else put(p,id,n,originTier);
 }
 function firstPearlAt(w) {
+  if(!w.refinedExpedition)return historicalFirstPearlAt(w);
+  const roll=random(w);
+  return range(w,8,roll<.7?13:17);
+}
+function historicalFirstPearlAt(w) {
   const roll=random(w);
   return roll<.1?range(w,1,5):roll<.4?range(w,6,10):roll<.8?range(w,11,20):range(w,21,23);
 }
@@ -119,7 +138,7 @@ function collectEndEye(w,p,r,now){
 function rawReward(w,kind,region=null) {
   const ranges={stick:[3,6,13,47],coal:[2,5,19,53],copper:[2,4,43,129],iron:[2,4,73,213],redstone:[2,5,31,117],lapis:[1,3,7,39],gold:[1,2,317,783],diamond:[1,2,823,1691],emerald:[0,0,2837,7483],amethyst:[1,3,51,163],obsidian:[1,3,67,137],empty:[0,0,7,33],copper_block:[1,3,93,237],tuff:[2,4,47,137],calcite:[2,5,53,149],smooth_basalt:[1,3,61,167],amethyst_block:[1,3,137,317],amethyst_cluster:[1,2,167,337],cobblestone:[2,5,31,97],mossy_cobblestone:[1,3,47,137],stone_bricks:[2,4,67,173],quartz:[2,4,97,237],ancient_debris:[1,1,437,997]};
   if(ranges[kind]){const [a,b,c,d]=ranges[kind];return {kind,quantity:kind==='obsidian'&&isProgressionWorld(w)?1:range(w,a,b),amount:range(w,c,d)};}
-  if(kind==='chest')return {kind,quantity:1,amount:range(w,4517,11063),loot:{stick:range(w,10,18),coal:range(w,5,11),iron:range(w,3,7),gold:range(w,1,4),diamond:range(w,1,2),...(!isProgressionWorld(w)||region&&permitsGeology(w,region,'obsidian')?{obsidian:range(w,isProgressionWorld(w)?1:2,isProgressionWorld(w)?2:5)}:{})}};
+  if(kind==='chest')return {kind,quantity:1,amount:range(w,4517,11063),loot:{stick:range(w,10,18),coal:range(w,5,11),iron:range(w,3,7),gold:range(w,1,4),...(region&&permitsGeology(w,region,'diamond')?{diamond:range(w,1,2)}:{}),...(!isProgressionWorld(w)||region&&permitsGeology(w,region,'obsidian')?{obsidian:range(w,isProgressionWorld(w)?1:2,isProgressionWorld(w)?2:5)}:{})}};
   if(kind==='lava')return {kind,amount:range(w,837,1691),burnDamage:range(w,97,157),burnSteps:3};
   if(kind==='tnt')return {kind,percent:range(w,14,23)};
   if(kind==='creeper')return {kind,percent:range(w,11,19)};
@@ -165,24 +184,53 @@ function normalReward(w,region){
   if(region.structure?.id==='stronghold')weights.push(['stone_bricks',16],['lapis',18]);
   if(['stronghold','dungeon','trail_ruins','ancient_city'].includes(region.structure?.id))weights.push(['gold',8],['diamond',5]);
   if(nether)weights.push(['gold',12],['redstone',6]);
+  if(!permitsGeology(w,region,'diamond')){
+    for(const entry of weights)if(entry[0]==='diamond')entry[1]=0;
+  }
   let n=random(w)*weights.reduce((s,v)=>s+v[1],0);
-  for(const [kind,weight]of weights){n-=weight;if(n<0)return rawReward(w,kind);}
+  for(const [kind,weight]of weights){n-=weight;if(n<0){
+    const reward=rawReward(w,kind);
+    if(kind==='emerald'&&random(w)<.02)reward.jackpot=true;
+    return reward;
+  }}
   return rawReward(w,'coal');
 }
 function extraLoot(w,region){
-  const pool=isProgressionWorld(w)?['shield','shield','map','trap1',...(region.depth>=1?['scope','trap2']:[]),...(permitsGeology(w,region,'lava')?['bucket']:[]),...(region.dimension==='nether'?['trap3']:[])]:['shield','shield','map','scope','bucket','trap1','trap2','trap3'];
-  return random(w)<(region?.structure?.id==='trail_ruins'?.52:region?.structure?.id==='stronghold'?.18:.10)?[{kind:choose(w,pool),quantity:1}]:[];
+  const pool=['shield','shield','shield','shield','scope','scope','scope','map','trap1',
+    ...(region.depth>=1?['trap2']:[]),...(permitsGeology(w,region,'lava')?['bucket']:[]),...(region.dimension==='nether'?['trap3']:[])];
+  return random(w)<(region?.structure?.id==='trail_ruins'?.52:region?.structure?.id==='stronghold'?.24:.16)?[{kind:choose(w,pool),quantity:1}]:[];
 }
-function ordinaryOutcome(outcome){return outcome&&!['tnt','lava','web','water','creeper'].includes(outcome.kind);}
+function ordinaryOutcome(outcome){return outcome&&!Object.hasOwn(finds,outcome.kind)&&!['tnt','lava','web','water','creeper'].includes(outcome.kind);}
+function explosiveTile(r,t){
+  if(t.outcome?.kind==='chest'||t.treasure)return null;
+  if(t.outcome?.kind==='tnt'||t.secondaryTnt)return 'tnt';
+  if(t.outcome?.kind==='creeper')return 'creeper';
+  if(t.trap)return 'trap';
+  if(!ordinaryOutcome(t.outcome))return null;
+  const roll=random({rng:hashSeed(`${r.layoutSeed||r.id}:creeper:${t.x}:${t.y}`)});
+  return roll<regionRisk(r).creeper?'creeper':null;
+}
 function makeOutcome(w,region) {
   const risk=regionRisk(region);let roll=random(w);
   for(const kind of ['tnt','lava','web','water']){roll-=risk[kind];if(roll<0)return rawReward(w,kind);}
+  if(region.dimension==='overworld'){
+    const biome=region.biome.id;
+    if(biome==='swamp'&&roll<.14)return {kind:'swamp'};
+    if(biome==='lush_caves'&&roll<.08)return {kind:'glow_berries'};
+    if(biome==='dripstone_caves'&&roll<.06)return {kind:'pointed_dripstone'};
+    if(w.refinedExpedition){
+      if(['swamp','lush_caves'].includes(biome)&&roll>=.14&&roll<.175)return {kind:'flowering_azalea'};
+      if(region.structure?.id==='amethyst_geode'&&roll>=.18&&roll<.215)return {kind:'resonant_amethyst'};
+    }
+    if((biome==='swamp'||['dungeon','trail_ruins','trial_chamber'].includes(region.structure?.id))&&roll>.34&&roll<.365)
+      return {kind:'poison_pot'};
+  }
   return normalReward(w,region);
 }
 function newRegion(w,{dimension='overworld',gx=0,gy=0,depth=gy,forceBiome=null,forceStructure=null,forceMaterial=null,forceStratum=null},now) {
   const stratum=forceStratum||(dimension!=='overworld'?dimension:isProgressionWorld(w)?layerStratum(depth):depth===0?'shallow':depth===1?'middle':depth===2?(random(w)<.78?'middle':'deep'):depth===3?(random(w)<.46?'middle':'deep'):'deep');
   const pool=BIOMES[dimension==='nether'?'nether':dimension==='end'?'end':stratum];
-  const biome=clone(forceBiome||choose(w,pool));
+  const biome=clone(forceBiome||choose(w,!Object.keys(w.regions).length&&stratum==='shallow'?pool.filter(b=>b.id==='surface'):pool));
   let structure=forceStructure?clone(forceStructure):null;
   if(!structure&&forceStructure!==false&&dimension==='overworld'&&Object.keys(w.regions).length){
     const order=['trail_ruins','mineshaft','trial_chamber','amethyst_geode','dungeon','stronghold','ancient_city'];
@@ -196,7 +244,7 @@ function newRegion(w,{dimension='overworld',gx=0,gy=0,depth=gy,forceBiome=null,f
   const material=biome.id==='deep_dark'?'sculk':forceMaterial||choose(w,structure?.materials||biome.materials);
   const id=uniqueId(w,dimension==='overworld'?'r':dimension==='nether'?'n':'e');
   const actualStratum=biome.id==='deep_dark'&&depth>=2||structure?.strata?.length===1&&structure.strata[0]==='deep'?'deep':stratum;
-  const r={id,name:`${dimension==='overworld'?(actualStratum==='shallow'?'浅层':actualStratum==='middle'?'中层':'深层'):dimension==='nether'?'下界':'末地'} · ${structure?.name||biome.name}`,dimension,gx,gy,depth,stratum:actualStratum,size:SIZE,biome,material,structure,generationVersion:7,layoutSeed:hashSeed(`${w.id}:${id}:layout-v7`),locked:false,noise:0,tiles:[],monsters:[],portals:[],pearlCount:0,pearlAttempts:0,firstPearlAt:firstPearlAt(w),dug:0,total:0,createdAt:now,nextSpawnAt:now+30_000};
+  const r={id,name:`${dimension==='overworld'?(actualStratum==='shallow'?'浅层':actualStratum==='middle'?'中层':'深层'):dimension==='nether'?'下界':'末地'} · ${structure?.name||biome.name}`,dimension,gx,gy,depth,stratum:actualStratum,size:SIZE,biome,material,structure,generationVersion:7,layoutSeed:hashSeed(`${w.id}:${id}:layout-v7`),locked:false,noise:0,tiles:[],monsters:[],portals:[],pearlCount:0,pearlAttempts:0,firstPearlAt:firstPearlAt(w),dug:0,total:0,createdAt:now};
   if(isProgressionWorld(w)){r.generationVersion=8;r.geology=geologyRules(w);}
   r.nextSpawnAt=now+regionRisk(r).spawnIntervalMs;
   for(let y=0;y<SIZE;y++)for(let x=0;x<SIZE;x++){
@@ -212,7 +260,9 @@ function newRegion(w,{dimension='overworld',gx=0,gy=0,depth=gy,forceBiome=null,f
     }
     r.tiles.push(tile);
   }
-  for(const {x,y,scene}of createStructureScene(structure?.id||(dimension==='end'?'end_altar':''),SIZE,now,r.layoutSeed)){
+  const shaft=isProgressionWorld(w)&&structure?.id==='mineshaft'?mineshaftFloorPlan(SIZE):null;
+  if(shaft)r.railNetwork=shaft.railNetwork;
+  for(const {x,y,scene}of shaft?.cells??createStructureScene(structure?.id||(dimension==='end'?'end_altar':''),SIZE,now,r.layoutSeed)){
     const t=r.tiles[y*SIZE+x];if(!t.bedrock)r.total--;t.bedrock=false;t.dug=true;t.scene=scene;t.outcome=null;t.secondaryTnt=null;t.bonusItems=[];delete t.outcrop;
   }
   if(structure?.id==='stronghold'){
@@ -238,6 +288,25 @@ export function migrateWorld(w,now=w.startedAt){
     else if(previous===7&&w.interactionVersion!==1)e.damagePolicyVersion=7;
   }
   for(const p of array(w.players))initializeInventoryState(p);
+  // Never re-roll a paid cell or touch an existing wallet during a geology upgrade.
+  for(const r of array(w.regions)){
+    upgradeRailPower(r.railNetwork,now);
+    if(permitsGeology(w,r,'diamond'))continue;
+    for(const t of r.tiles){
+      if(t.dug)continue;
+      if(t.outcome?.kind==='diamond'){
+        t.outcome=rawReward({rng:hashSeed(`${w.id}:${r.id}:${t.x}:${t.y}:iron`)},'iron');
+        for(const p of array(w.players))delete p.scans?.[`${r.id}:${t.x}:${t.y}`];
+      }
+      if(t.outcome?.loot)delete t.outcome.loot.diamond;
+      if(t.bonusItems)t.bonusItems=t.bonusItems.filter(b=>b.kind!=='diamond');
+    }
+  }
+  for(const l of w.market||[])if(l.item==='redstone_block'&&active(w.players[l.sellerId]))put(w.players[l.sellerId],'redstone',9*l.quantity);
+  w.market=(w.market||[]).filter(l=>l.item!=='redstone_block');
+  for(const p of array(w.players))if(inv(p,'redstone_block')>0){
+    put(p,'redstone',inv(p,'redstone_block')*9);delete p.inventory.redstone_block;
+  }
   // Schema nine reconciles both schema-eight builds. No geology, paid receipt,
   // wallet, portal visit or inventory quantity is regenerated by this upgrade.
   if(previous>=6){for(const r of array(w.regions))ensureTransport(r,now);w.schemaVersion=WORLD_SCHEMA_VERSION;return true;}
@@ -333,7 +402,7 @@ export function migrateWorld(w,now=w.startedAt){
 function getTile(r,x,y){if(!Number.isInteger(x)||!Number.isInteger(y)||x<0||y<0||x>=r.size||y>=r.size)error('请选择矿区内的方格。');return r.tiles[y*r.size+x];}
 function getPlayer(w,id){const p=w.players[id];if(!p)error('请先输入矿工名加入本局。');return p;}
 function getRegion(w,p){const r=w.regions[p.regionId];if(!r)error('矿区不存在。');return r;}
-function requireActive(w,p,now){if(w.status!=='active')error('本局已结算，请等待新一局。');if(!active(p))error('你已经结算，本局不能重新入场；可观看或加入另一房间。');if(p.settlementPending)error('正在等待已触发的爆炸清算，随后自动结算。');if(p.webUntil>now)error(`被束缚中，还需 ${Math.ceil((p.webUntil-now)/1000)} 秒。`);}
+function requireActive(w,p,now,action){if(w.status!=='active')error('本局已结算，请等待新一局。');if(!active(p))error('你已经结算，本局不能重新入场；可观看或加入另一房间。');if(p.settlementPending)error('正在等待已触发的爆炸清算，随后自动结算。');if(p.webUntil>now&&!webSafeActions.has(action))error(`被束缚中，还需 ${Math.ceil((p.webUntil-now)/1000)} 秒。`);}
 function credit(w,p,amount,r,{fixed=false,cause='开采',now=w.startedAt}={}) {
   if(p.pendingBankruptcy)return 0;
   if(w.dragon.defeatedAt&&!fixed)return 0;
@@ -347,14 +416,15 @@ function shieldBlock(p,kind,now) {
 function lose(p,amount,cause='风险',now=Date.now()){const n=Math.min(p.balance,Math.max(0,Math.round(amount)));p.balance-=n;p.totalLost+=n;balanceEvent(p,-n,cause,now);if(p.balance<=0)p.pendingBankruptcy=true;return n;}
 function explosion(w,p,r,percent,kind,now,baseBalance=p.balance,damagePolicyVersion=EXPLOSION_POLICY.version) {
   if(shieldBlock(p,kind,now))return 0;
-  return lose(p,explosionCharge({baseBalance,percent,kind,region:r,blastGuard:!!p.enchants.blast_guard,damagePolicyVersion}),nameOf(kind),now);
+  const damage=explosionCharge({baseBalance,percent,kind,region:r,blastGuard:!!p.enchants.blast_guard,damagePolicyVersion});
+  return lose(p,useArmor(p,'chestplate',damage,{immunity:true}),nameOf(kind),now);
 }
 function pendingExplosions(w,p){return (w.explosions||[]).filter(e=>e.status==='fusing'&&e.targetIds.includes(p.id));}
 function startExplosion(w,p,r,outcome,now){
   const event={id:uniqueId(w,'blast'),type:outcome.kind,regionId:r.id,x:p.x,y:p.y,startedAt:now,explodeAt:now+EXPLOSION_FUSE_MS,status:'fusing',resolvedAt:null,hp:outcome.kind==='creeper'?34:null,maxHp:outcome.kind==='creeper'?34:null,triggeredByName:p.name,targetIds:[p.id],baseBalances:{[p.id]:p.balance},losses:{},percent:outcome.percent||(outcome.kind==='tnt'?18:14),damagePolicyVersion:EXPLOSION_POLICY.version};
   w.explosions.push(event);
   notice(p,event.type==='creeper'?'嘶——！':'引信燃起！','danger',now);
-  log(w,`${p.name} 触发了${nameOf(event.type)}，3 秒引信开始。`,'danger',now);
+  log(w,`${p.name} 触发了${nameOf(event.type)}，${EXPLOSION_FUSE_MS/1000} 秒引信开始。`,'danger',now);
   return event;
 }
 function resolveExplosion(w,e,now,{force=false}={}){
@@ -363,6 +433,7 @@ function resolveExplosion(w,e,now,{force=false}={}){
   // authority, and repeated tick at the same or a later time cannot reapply loss.
   e.status='exploded';e.resolvedAt=now;e.hp=0;
   const r=w.regions[e.regionId];
+  if(e.type==='tnt'&&r?.railNetwork)damageRails(r.railNetwork,e.x,e.y,now);
   for(const id of e.targetIds){
     const p=w.players[id];if(!active(p))continue;
     const amount=explosion(w,p,r,e.percent,e.type,now,e.baseBalances[id],e.damagePolicyVersion??0);e.losses[id]=amount;
@@ -381,14 +452,15 @@ function applyLava(w,p,r,outcome,now) {
   const scale=(r.dimension==='nether'?1.5:1)*Math.pow(1.2,stacks-1);
   const guard=p.enchants.lava_guard?.65:1;
   const amount=outcome.amount||range(w,837,1691);
-  const lost=lose(p,Math.round(amount*scale*guard),'岩浆',now);
+  const damage=useArmor(p,'boots',Math.round(amount*scale*guard),{immunity:true});
+  const lost=lose(p,damage,'岩浆',now);
   p.burn=p.enchants.fire_resistance?null:{steps:outcome.burnSteps||3,damage:Math.round((outcome.burnDamage||127)*scale),stacks};
   return {loss:lost,blocked:false};
 }
 function clearBurn(p,now){if(p.burn)notice(p,'水流扑灭了持续灼烧。','safe',now);p.burn=null;}
 function monsterDef(type){return ({warden:{name:'监守者',hp:280,damage:947,xp:300,interval:8_000},zombie:{name:'僵尸',hp:58,damage:213,xp:45,interval:8_000},skeleton:{name:'骷髅',hp:64,damage:271,xp:55,interval:9_000},spider:{name:'蜘蛛',hp:43,damage:179,xp:35,interval:7_000},ghast:{name:'恶魂',hp:93,damage:341,xp:80,interval:9_000},blaze:{name:'烈焰人',hp:88,damage:313,xp:75,interval:8_000},enderman:{name:'末影人',hp:112,damage:397,xp:95,interval:7_000},breeze:{name:'旋风人',hp:104,damage:337,xp:85,interval:7_000},bogged:{name:'沼骸',hp:82,damage:299,xp:70,interval:8_000}})[type];}
 function spawnMonster(w,r,type,x,y,now) {
-  const def=monsterDef(type);const m={id:uniqueId(w,'mob'),type,name:def.name,hp:def.hp,maxHp:def.hp,x,y,lastAttackAt:now,nextAttackAt:now+def.interval};
+  const def=monsterDef(type);const m={id:uniqueId(w,'mob'),type,name:def.name,hp:def.hp,maxHp:def.hp,x,y,lastAttackAt:now,nextAttackAt:now+gameDurationMs(def.interval)};
   r.monsters.push(m);return m;
 }
 function award(w,p,id,now) {
@@ -398,7 +470,7 @@ function award(w,p,id,now) {
   w.firsts[id]=p.id;
   const amount=def.reward;p.balance+=amount;p.totalEarned+=amount;balanceEvent(p,amount,def.name,now);
   const record={...def,playerId:p.id,playerName:p.name,at:now};w.achievements.push(record);p.achievements.push(id);
-  log(w,`${p.name} 达成「${def.name}」。`,'achievement',now);
+  if(id!=='first_trade')log(w,`${p.name} 达成「${def.name}」。`,'achievement',now);
   return true;
 }
 function maybeBucket(w,p,id,now){if(id==='bucket'){p.portalUnlocked=true;award(w,p,'first_bucket',now);}}
@@ -411,9 +483,20 @@ function pickCost(t,r){
 }
 function toolUsable(t,r,tile=null){
   const d=PICKS[t.type];if(!d||t.durability<pickCost(t,r))return false;
+  if(r.dimension==='overworld'&&stratumOf(r)==='middle'&&d.tier<1)return false;
   if(tile?.outcrop)return r.dimension==='nether'&&d.tier>=tile.outcrop.minTier;
   if(r.dimension==='nether')return d.nether||(!tile&&r.tiles.some(t=>!t.dug&&t.outcrop&&d.tier>=t.outcrop.minTier));
   return (r.dimension!=='overworld'||stratumOf(r)!=='deep'||d.tier>=2)&&(r.dimension!=='end'||d.tier>=2);
+}
+// Continue from the last hand-selected tier. A missing tier is skipped, never
+// an excuse to reorder the backpack or discard a tool usable on another floor.
+function refillPick(p,r,type){
+  const tier=PICKS[type].tier,tiers=Object.keys(PICKS).length;
+  const rank=t=>(PICKS[t.type].tier-tier+tiers)%tiers;
+  const best=tools=>tools.reduce((a,b)=>!a||rank(b)<rank(a)?b:a,null);
+  const remaining=p.tools.filter(t=>t.durability>0);
+  const next=best(remaining.filter(t=>toolUsable(t,r)))||best(remaining);
+  p.equippedToolId=next?.id||null;
 }
 function consumePick(w,p,r,t,now) {
   const cost=pickCost(t,r);t.durability-=cost;
@@ -425,7 +508,7 @@ function consumePick(w,p,r,t,now) {
     else refund+=(t.enchants.salvage||0);
     if(refund)put(p,'stick',refund);
     p.tools=p.tools.filter(x=>x.id!==t.id);
-    p.equippedToolId=(p.tools.find(x=>toolUsable(x,r))||p.tools[0])?.id||null;
+    refillPick(p,r,t.type);
     notice(p,`${nameOf(t.type)} 已崩坏${refund?`，回收 ${refund} 根木棍`:''}。`,'warning',now);
   }
 }
@@ -444,7 +527,7 @@ function settlePlayer(w,p,reason,now,{force=false}={}) {
   const record={id:uniqueId(w,'settlement'),economyVersion:w.economyPolicyVersion||'2.5.2',payoutMode:isProgressionWorld(w)?'fixed_1_to_1':'cohort_curve',playerId:p.id,name:p.name,amount:Math.max(0,p.balance),balance:Math.max(0,p.balance),at:now,reason,mined:p.mined,level:p.level,totalEarned:p.totalEarned,totalLost:p.totalLost,rewardPoints:null,payoutStatus:'pending_round'};
   w.settlements.push(record);p.settlement=record;p.status='settled';p.settledAt=now;p.settlementPending=null;
   w.market=w.market.filter(l=>l.sellerId!==p.id);
-  p.inventory={};p.tools=[];p.supplyCredits={};p.equippedToolId=null;p.shield=0;p.burn=null;p.mapTarget=null;p.scans={};p.weapon=null;p.enchants={};p.webUntil=0;p.bucketContent=null;p.level=0;p.xp=0;p.levelUnlocked=false;p.netherUnlocked=false;p.endUnlocked=false;p.weaponUnlocked=false;p.enchantUnlocked=false;p.eyeContribution=0;p.portalUnlocked=false;p.returnAnchor=null;p.endReturnAnchor=null;p.pearlThrows=0;p.pearlDiscoveries=0;
+  p.inventory={};p.tools=[];p.armor=[];p.chestReceipt=null;p.supplyCredits={};p.equippedToolId=null;p.shield=0;p.burn=null;p.mapTarget=null;p.scans={};p.weapon=null;p.enchants={};p.webUntil=0;p.poisonSteps=0;delete p.poisonTicks;p.mineReadyAt=0;p.tntStreak=0;p.bucketContent=null;p.level=0;p.xp=0;p.levelUnlocked=false;p.netherUnlocked=false;p.endUnlocked=false;p.weaponUnlocked=false;p.enchantUnlocked=false;p.eyeContribution=0;p.portalUnlocked=false;p.returnAnchor=null;p.endReturnAnchor=null;p.pearlThrows=0;p.pearlDiscoveries=0;
   // A cart is a persistent world fixture. Settlement retires its owner's cargo
   // once and releases the empty, stationary vehicle instead of leaving a locked
   // obstruction or crediting either its contents or chassis to the wallet.
@@ -468,14 +551,15 @@ function totalBlocks(w){return array(w.regions).reduce((n,r)=>n+r.total,0);}
 function dugBlocks(w){return array(w.regions).reduce((n,r)=>n+r.dug,0);}
 function checkEnd(w,now){
   if(w.status!=='active')return;
-  if(now>=w.endsAt){endWorld(w,'24 小时限时到达',now);return;}
+  if(now>=w.endsAt){endWorld(w,'24 游戏小时限时到达',now);return;}
   if(w.dragon.defeatedAt){
     if((w.postDragonDug||0)>=w.postDragonTarget){endWorld(w,'屠龙后 5% 固定地图收尾目标完成',now);return;}
     if((w.newPlayersAfterDragon||0)>(w.oldPlayersAtDragon||0)){endWorld(w,'屠龙后新玩家人数超过老玩家人数',now);}
   }
 }
-export function createWorld({now=Date.now(),seed=1,id=`round-${now}`,policyVersion=PROGRESSION_VERSION}={}) {
-  const w={schemaVersion:WORLD_SCHEMA_VERSION,id,startedAt:now,endsAt:now+DAY,status:'active',endedAt:null,endReason:null,revision:0,rng:hashSeed(seed),sequence:0,players:{},regions:{},logs:[],market:[],achievements:[],firsts:{},settlements:[],explosions:[],expansionCount:0,deepThrows:0,deepDiscoveries:0,endThrowAt:0,endRegionId:null,netherUnlocked:false,endUnlocked:false,rewardPenalty:0,postDragonTarget:null,postDragonDug:0,oldPlayersAtDragon:0,newPlayersAfterDragon:0,dragon:{unlockedAt:null,defeatedAt:null,hp:500,maxHp:500,multiplier:.5,stage:0,appliedDebuffs:{},globalTwelveHour:false,lastHitAt:null}};
+export function createWorld({now=Date.now(),seed=1,id=`round-${now}`,policyVersion=PROGRESSION_VERSION,refinedExpedition=policyVersion===PROGRESSION_VERSION}={}) {
+  const w={schemaVersion:WORLD_SCHEMA_VERSION,id,startedAt:now,endsAt:now+DAY,gameHourMs:HOUR,status:'active',endedAt:null,endReason:null,revision:0,rng:hashSeed(seed),sequence:0,players:{},regions:{},logs:[],market:[],achievements:[],firsts:{},settlements:[],explosions:[],expansionCount:0,deepThrows:0,deepDiscoveries:0,endThrowAt:0,endRegionId:null,netherUnlocked:false,endUnlocked:false,rewardPenalty:0,postDragonTarget:null,postDragonDug:0,oldPlayersAtDragon:0,newPlayersAfterDragon:0,dragon:{unlockedAt:null,defeatedAt:null,hp:500,maxHp:500,multiplier:.5,stage:0,appliedDebuffs:{},globalTwelveHour:false,lastHitAt:null}};
+  w.refinedExpedition=refinedExpedition;
   if(policyVersion===PROGRESSION_VERSION){w.economyPolicyVersion=PROGRESSION_VERSION;w.firstNetherPortalBuiltAt=null;}
   w.endThrowAt=range(w,5,10);
   w.endGate=makeEndGate(w);
@@ -513,7 +597,7 @@ function initLavaFields(w,r) {
     r.lavaFields.push({id:uniqueId(w,'lava'),x:t.x,y:t.y,cells:[t.y*r.size+t.x,...selected.map(c=>c.y*r.size+c.x)],revealed:false,base:clone(t.outcome)});
   }
 }
-function revealLavaField(r,f){f.revealed=true;for(const i of f.cells){const t=r.tiles[i];if(!t.bedrock&&!t.scene&&!t.outcrop&&!t.deployment&&!t.portal&&!t.torch&&!cartAt(r,t.x,t.y))t.lava={sourceId:f.id,warning:!t.dug};}}
+function revealLavaField(r,f){f.revealed=true;for(const i of f.cells){const t=r.tiles[i];if(!railOverlay(r,t.x,t.y)&&!t.bedrock&&!t.scene&&!t.outcrop&&!t.treasure&&!['swamp','chest'].includes(t.revealed?.kind)&&t.outcome?.kind!=='chest'&&!t.deployment&&!t.portal&&!t.torch&&!cartAt(r,t.x,t.y))t.lava={sourceId:f.id,warning:!t.dug};}}
 function removeLavaCell(r,t){const i=t.y*r.size+t.x;for(const f of r.lavaFields||[])f.cells=f.cells.filter(c=>c!==i);t.lava=null;if(t.outcome?.kind==='lava')t.outcome=rawEmpty();}
 function rawEmpty(){return {kind:'empty',amount:0,quantity:0};}
 function invalidatePrivateTargets(w,r,t,miner,now){
@@ -531,6 +615,19 @@ function pearlEligibility(w,r){
   return clamp(1/(1+Math.max(0,count-6)*.065+Math.max(0,r.gy-4)*.35+Math.max(0,Math.abs(r.gx)-8)*.18),.08,1)*(w.endUnlocked?.5:1);
 }
 function awardPearl(w,p,r,now){
+  if(!w.refinedExpedition)return historicalAwardPearl(w,p,r,now);
+  const {cap,attempts}=pearlSchedule(r);
+  if(w.dragon.defeatedAt||(!isProgressionWorld(w)&&r.dimension==='end')||r.pearlCount>=cap)return null;
+  r.pearlAttempts++;
+  const ordinal=r.pearlFirstPending?0:attempts.indexOf(r.pearlAttempts);
+  delete r.pearlFirstPending;
+  if(ordinal<0||random(w)>=pearlChance(w,r,ordinal))return null;
+  r.pearlCount++;
+  const expanded=expandFromPearl(w,p,r,now);
+  notice(p,'裂隙延伸，新的矿区显现。','explore',now);
+  return expanded;
+}
+function historicalAwardPearl(w,p,r,now){
   if(w.dragon.defeatedAt||(!isProgressionWorld(w)&&r.dimension==='end')||r.pearlCount>=5)return null;
   const pacing=isProgressionWorld(w)?pearlPacing(w,r):null;
   const eligible=pearlEligibility(w,r);if(!pacing&&eligible<1&&random(w)>=eligible)return null;
@@ -554,8 +651,47 @@ function rewardOutcome(w,p,r,outcome,now){
     result.amount=-applyLava(w,p,r,outcome,now).loss;
   }else if(outcome.kind==='web'){
     if(p.enchants.web_guard)notice(p,'蛛网行者附魔抵消了蛛网。','safe',now);
-    else if(!shieldBlock(p,'web',now))p.webUntil=now+15_000;
+    else if(!shieldBlock(p,'web',now)){
+      const duration=useArmor(p,'chestplate',WEB_MS,{immunity:true});
+      if(duration)p.webUntil=now+duration;
+    }
   }else if(outcome.kind==='water')clearBurn(p,now);
+  else if(outcome.kind==='swamp'){
+    clearBurn(p,now);p.poisonSteps=0;delete p.poisonTicks;
+    addItem(w,p,'stick',2);result.bonusItems=[{kind:'stick',quantity:2,name:'木棍'}];
+    notice(p,'睡莲净化了毒素与灼烧，捡到 2 根木棍。','safe',now);
+  }else if(outcome.kind==='flowering_azalea'){
+    const sticks=range(w,2,4);
+    put(p,'stick',sticks);put(p,'torch',1);
+    result.bonusItems=[{kind:'stick',quantity:sticks,name:'木棍'},{kind:'torch',quantity:1,name:'火把'}];
+    notice(p,'杜鹃花根下藏着一束引火木。','loot',now);
+  }else if(outcome.kind==='resonant_amethyst'){
+    let regrown=0;
+    for(const {scene} of r.tiles){
+      if(scene?.kind!=='budding_amethyst'||!scene.renewable||scene.readyAt<=now)continue;
+      scene.readyAt=now;scene.ready=true;regrown++;
+    }
+    put(p,'amethyst',1);
+    result.bonusItems=[{kind:'amethyst',quantity:1,name:nameOf('amethyst')}];
+    notice(p,regrown?`晶洞回响，${regrown} 处晶簇重新长成！`:'晶洞传来回声，捡到一枚紫水晶。','loot',now);
+  }else if(outcome.kind==='glow_berries'){
+    let count=0;
+    for(const t of r.tiles){
+      if(t.dug||t.bedrock||Math.max(Math.abs(t.x-p.x),Math.abs(t.y-p.y))!==1)continue;
+      const kind=explosiveTile(r,t);
+      if(!kind)continue;
+      const label=kind==='trap'?'trap'+t.trap.tier:kind;
+      p.scans[`${r.id}:${t.x}:${t.y}`]={kind:label,name:nameOf(label),description:'发光浆果照出'+nameOf(label),at:now};count++;
+    }
+    notice(p,`发光浆果照出邻近 ${count} 处危险，仅你可见。`,'safe',now);
+  }else if(outcome.kind==='pointed_dripstone'){
+    put(p,'iron',2);result.bonusItems=[{kind:'iron',quantity:2,name:'铁锭'}];
+    notice(p,'滴水石锥磨损了一次镐，裂缝中露出 2 枚铁锭。','warning',now);
+  }else if(outcome.kind==='poison_pot'){
+    notice(p,'毒罐破裂！立即损失一把随机镐，接下来两格各额外损失一把。','danger',now);
+  }else if(outcome.kind==='emerald'&&outcome.jackpot&&!w.dragon.defeatedAt){
+    result.amount=credit(w,p,Math.round(2500*(1-(w.rewardPenalty||0))),r,{fixed:true,cause:'稀有绿宝石矿',now});
+  }
   else {
     if(outcome.quantity&&outcome.kind!=='emerald'&&outcome.kind!=='empty'){addItem(w,p,outcome.kind,outcome.quantity,r.dimension==='overworld'?stratumOf(r):r.dimension);maybeBucket(w,p,outcome.kind,now);}
     result.amount=credit(w,p,outcome.amount||0,r,{cause:nameOf(outcome.kind),now});
@@ -567,9 +703,9 @@ function triggerTrap(w,p,r,t,now){
   const trap=t.trap;t.trap=null;
   const result={tier:trap.tier,kind:`trap${trap.tier}`,name:nameOf(`trap${trap.tier}`),amount:0,blocked:false,triggeredAt:now,spent:true};
   if(shieldBlock(p,`trap${trap.tier}`,now)){result.blocked=true;return result;}
-  if(trap.tier===1)result.amount=-lose(p,237,nameOf(`trap${trap.tier}`),now);
-  if(trap.tier===2)result.amount=-lose(p,Math.round(p.balance*.14*(p.enchants.blast_guard?.7:1)),nameOf(`trap${trap.tier}`),now);
-  if(trap.tier===3&&!p.enchants.web_guard)p.webUntil=Math.max(p.webUntil,now+20_000);
+  if(trap.tier===1)result.amount=-lose(p,useArmor(p,'helmet',237),result.name,now);
+  if(trap.tier===2)result.amount=-lose(p,useArmor(p,'helmet',Math.round(p.balance*.14*(p.enchants.blast_guard?.7:1))),result.name,now);
+  if(trap.tier===3&&!p.enchants.web_guard)p.webUntil=Math.max(p.webUntil,now+useArmor(p,'helmet',TIME_TRAP_MS));
   notice(p,'机关被触发了！','danger',now);
   return result;
 }
@@ -586,40 +722,57 @@ function worstLoss(w,p,r){
 }
 function warnings(w,p,r){
   if(!active(p))return {};
-  const t=equipped(p);const lastPick=p.tools.reduce((n,t)=>n+t.durability,0)<=1||(p.tools.length===1&&t&&t.durability<=pickCost(t,r));
-  const bankruptRisk=p.balance<=worstLoss(w,p,r);
+  const t=equipped(p);
+  const poisonLoss=p.poisonTicks?.[0]??Number(p.poisonSteps>0);
+  const lastPick=!!t&&p.tools.length<=poisonLoss+Number(t.durability<=pickCost(t,r));
+  const bankruptRisk=p.balance<700;
   const toolBreaking=!!t&&t.durability<=pickCost(t,r);
-  return {lastPick,bankruptRisk,toolBreaking,worstLoss:worstLoss(w,p,r),message:lastPick?(isProgressionWorld(w)?'这可能是最后一镐。可以回收普通方块补充工具；若无可用补给则自动结算。':'这可能是最后一镐。镐子耗尽会自动结算，你可以现在退出保住余额。'):bankruptRisk?'单次 TNT、岩浆、陷阱或叠加伤害可能使余额归零。你可以先结算。':toolBreaking?'当前镐子下次开采后会崩坏，请留意备用镐。':''};
+  return {lastPick,bankruptRisk,toolBreaking,worstLoss:worstLoss(w,p,r),message:lastPick?'最后一次挥镐。':bankruptRisk?'余额低于 7 绿宝石，继续开采可能破产。':''};
 }
-function mine(w,p,a,now){
+function mine(w,p,a,now,tool=equipped(p)){
   const r=getRegion(w,p),t=getTile(r,a.x,a.y);
   if(r.locked)error('监守者封锁了这片矿区。击杀它后才能继续开采；仍可离开。');
   if(t.bedrock)error('基岩不可破坏，也不能部署工具。');
   if(t.scene)error(t.scene.renewable?'紫水晶母岩不可挖取，请采收成熟晶簇。':'这里是结构基础场景，不能挖取；可在允许的地面部署火把。');
   if(t.dug)error('这个方格已经开奖，请选择其他普通方块。');
-  const tool=equipped(p);if(!tool)error('没有可用镐子。');
-  if(!toolUsable(tool,r,t))error(t.outcrop?.minTier===5?'远古残骸需要钻石镐或下界合金镐。':r.dimension==='nether'?'普通下界岩需要铁镐或更高等级；木镐可采石英／金矿露头。':stratumOf(r)==='deep'||r.dimension==='end'?'深层和末地需要铜镐或更高等级。':'当前镐子剩余耐久不足以挖掘这里。');
-  const warning=warnings(w,p,r);
-  if((warning.lastPick||warning.bankruptRisk)&&a.confirm!==true){const e=new Error(`${warning.message} 若仍要挖掘，请确认风险后重试。`);e.code='CONFIRM_REQUIRED';throw e;}
-  if(now-p.lastMineAt<300)error('挥镐稍慢一点，每次挖掘至少间隔 0.3 秒。');
+  if(!tool)error('没有可用镐子。');
+  if(!toolUsable(tool,r,t))error(t.outcrop?.minTier===5?'远古残骸需要钻石镐或下界合金镐。':r.dimension==='nether'?'普通下界岩需要铁镐或更高等级；木镐可采石英／金矿露头。':stratumOf(r)==='deep'||r.dimension==='end'?'深层和末地需要铜镐或更高等级。':stratumOf(r)==='middle'&&tool.type==='wood_pickaxe'?'中层需要石镐或更高等级。':'当前镐子剩余耐久不足以挖掘这里。');
+  if(now<(p.mineReadyAt||0)||pendingExplosions(w,p).length)error('上一格或引信尚未结算，请在结清后重新点击。');
+  p.equippedToolId=tool.id;
   initLavaFields(w,r);
   const index=t.y*r.size+t.x;
   const field=r.lavaFields.find(f=>f.cells.includes(index));
   const wasLavaVisible=!!t.lava;
   let outcome=clone(t.outcome||rawEmpty());
   const ownMap=p.mapTarget?.regionId===r.id&&p.mapTarget.x===t.x&&p.mapTarget.y===t.y;
-  const netherOverride=r.dimension==='nether'&&field;
-  if(ownMap&&!netherOverride)outcome=rawReward(w,'chest',r);
+  if(ownMap)outcome=rawReward(w,'chest',r);
+  const safeChest=ownMap||outcome.kind==='chest'||!!t.treasure;
+  // Old treasure targets may still contain a stale hazard. Reserving this
+  // square protects every miner; only the map owner receives the private chest.
+  if(safeChest){
+    t.secondaryTnt=null;t.trap=null;t.lava=null;
+    if(!ordinaryOutcome(outcome))outcome=rawEmpty();
+  }
+  let hazard=safeChest?null:w.refinedExpedition?explosiveTile(r,t):t.secondaryTnt?'tnt':null;
+  // This streak counts actual player-triggered mining fuses only. A cart
+  // neither consumes nor grants the protection, even on a shared mine floor.
+  if(p.tntStreak>=9&&(hazard==='tnt'||outcome.kind==='tnt')){
+    if(outcome.kind==='tnt')outcome=rawEmpty();
+    hazard=null;t.secondaryTnt=null;
+    notice(p,'连续九格遭遇 TNT，本格已排险。','safe',now);
+  }
+  const netherOverride=!safeChest&&r.dimension==='nether'&&field;
   if(netherOverride){outcome=clone(field.base);outcome.kind='lava';revealLavaField(r,field);}
   // Burn advances only on successful new block openings, before the new outcome; water cancels immediately.
   let burnLoss=0;
-  if(outcome.kind==='water')clearBurn(p,now);
-  else if(p.burn&&!p.enchants.fire_resistance&&outcome.kind!=='lava'){
-    burnLoss=lose(p,p.burn.damage,'灼烧',now);p.burn.steps--;
+  if(['water','swamp'].includes(outcome.kind))clearBurn(p,now);
+  else if(!safeChest&&p.burn&&!p.enchants.fire_resistance&&outcome.kind!=='lava'){
+    burnLoss=lose(p,useArmor(p,'boots',p.burn.damage,{immunity:true}),'灼烧',now);p.burn.steps--;
     if(p.burn.steps<=0)p.burn=null;
   }
   p.x=t.x;p.y=t.y;
-  const trap=triggerTrap(w,p,r,t,now);
+  const trap=safeChest||hazard==='creeper'||hazard==='tnt'?null:triggerTrap(w,p,r,t,now);
+  if(outcome.kind==='creeper')outcome=rawEmpty();
   const result=rewardOutcome(w,p,r,outcome,now);
   if(isProgressionWorld(w)&&outcome.kind==='lava')p.progression.lavaFound=true;
   if(w.dragon.defeatedAt){
@@ -629,7 +782,7 @@ function mine(w,p,a,now){
   if(!netherOverride&&t.material!=='bedrock')put(p,t.material,1,r.dimension==='overworld'?stratumOf(r):r.dimension);
   if(r.dimension==='overworld'){
     if(field&&outcome.kind==='lava')revealLavaField(r,field);
-    else if(field&&wasLavaVisible){result.lavaLoss=applyLava(w,p,r,field.base,now).loss;}
+    else if(!safeChest&&field&&wasLavaVisible){result.lavaLoss=applyLava(w,p,r,field.base,now).loss;}
     // New spills become visible only after the ordinary block pays out.
     for(const f of r.lavaFields){if(!f.revealed&&Math.abs(f.x-t.x)+Math.abs(f.y-t.y)<=1)revealLavaField(r,f);}
   }else if(isProgressionWorld(w)&&r.dimension==='nether'&&!netherOverride){
@@ -641,20 +794,39 @@ function mine(w,p,a,now){
   if(!netherOverride&&ordinaryOutcome(outcome)){
     result.bonusItems=(ownMap?[]:(t.bonusItems||[])).map(item=>({kind:item.kind,name:nameOf(item.kind),quantity:item.quantity||1}));
     for(const item of result.bonusItems){addItem(w,p,item.kind,item.quantity);maybeBucket(w,p,item.kind,now);}
-    if(t.secondaryTnt){const charge=startExplosion(w,p,r,t.secondaryTnt,now);result.eventId=charge.id;result.eventType='tnt';result.keepsReward=true;}
+    if(hazard==='tnt'&&t.secondaryTnt){const charge=startExplosion(w,p,r,t.secondaryTnt,now);result.eventId=charge.id;result.eventType='tnt';result.keepsReward=true;}
   }
-  // Creepers are an independent regional encounter after a successful ordinary
-  // payout. They are never hidden tile contents and cannot be predicted by scope.
-  const creeperEligible=!['tnt','lava','web'].includes(outcome.kind)&&!netherOverride&&!trap&&!result.lavaLoss&&!burnLoss&&!result.eventId;
-  if(creeperEligible&&random(w)<regionRisk(r).creeper){
+  const historicalEncounter=!w.refinedExpedition&&!['tnt','lava','web'].includes(outcome.kind)&&!trap&&!burnLoss&&!result.eventId&&!safeChest;
+  if(!netherOverride&&!result.lavaLoss&&(hazard==='creeper'||historicalEncounter&&random(w)<regionRisk(r).creeper)){
     const encounter=startExplosion(w,p,r,rawReward(w,'creeper'),now);
     result.encounterId=encounter.id;
   }
-  t.dug=true;t.trap=null;t.revealed={...result,at:now,by:p.name,burnLoss,...(outcome.kind==='web'?{expiresAt:now+15_000}:{}),...(trap?{trapTriggered:trap}:{}),...(ownMap&&!netherOverride?{privateTreasure:true}:{})};
+  t.dug=true;t.trap=null;t.revealed={...result,at:now,by:p.name,burnLoss,...(outcome.kind==='web'?{expiresAt:now+WEB_MS}:{}),...(trap?{trapTriggered:trap}:{}),...(ownMap&&!netherOverride?{privateTreasure:true}:{})};
   // Public reveal never includes private treasure details: the opening event owns the reward.
-  t.outcome=null;t.secondaryTnt=null;t.bonusItems=[];r.dug++;p.mined++;p.lastMineAt=now;
+  if(result.kind==='chest')p.chestReceipt={regionId:r.id,x:t.x,y:t.y,at:now,items:clone(result.loot),emeralds:result.amount};
+  t.outcome=null;t.secondaryTnt=null;t.bonusItems=[];delete t.treasure;r.dug++;p.mined++;p.lastMineAt=now;p.mineReadyAt=now+MINING_MS;
+  p.tntStreak=result.eventType==='tnt'?(p.tntStreak||0)+1:0;
   invalidatePrivateTargets(w,r,t,p,now);
-  consumePick(w,p,r,tool,now);
+  // Each pot has its own two follow-up hits, including back-to-back pots.
+  const ticks=p.poisonTicks||Array(p.poisonSteps||0).fill(1);
+  const poisonHits=ticks.shift()||0;
+  const newPoison=outcome.kind==='poison_pot';
+  if(newPoison)for(let i=0;i<2;i++)ticks[i]=(ticks[i]||0)+1;
+  p.poisonSteps=ticks.length;
+  if(ticks.length)p.poisonTicks=ticks;
+  else delete p.poisonTicks;
+  // Draw before normal wear so the pick in hand can be selected even on
+  // its final strike. Each unique pick can disappear only once.
+  for(let i=0;i<poisonHits+Number(newPoison)&&p.tools.length;i++){
+    const lost=choose(w,p.tools);
+    p.tools=p.tools.filter(t=>t!==lost);
+    notice(p,`毒素腐蚀了${nameOf(lost.type)}，剩余 ${p.poisonSteps} 格。`,'danger',now);
+  }
+  if(!p.tools.includes(tool))refillPick(p,r,tool.type);
+  else {
+    if(outcome.kind==='pointed_dripstone')tool.durability-=pickCost(tool,r);
+    consumePick(w,p,r,tool,now);
+  }
   const foundEye=collectEndEye(w,p,r,now);if(foundEye){t.revealed.bonusEye=true;t.revealed.bonusItems=[...(t.revealed.bonusItems||[]),{kind:'ender_eye',name:nameOf('ender_eye'),quantity:1,contributed:true}];}
   const pearl=netherOverride&&!isProgressionWorld(w)?null:awardPearl(w,p,r,now);
   t.revealed.collection={claimed:true,material:netherOverride?null:t.material,quantity:netherOverride?0:1,rewardKind:result.kind,rewardQuantity:result.quantity,rewardAmount:result.amount+(result.postDragonAmount||0),bonusPearl:pearl,bonusItems:result.bonusItems||[]};
@@ -670,19 +842,22 @@ function mine(w,p,a,now){
   const tntMessage='引信燃起！';
   if(result.bonusItems?.length)notice(p,result.bonusItems.map(item=>`${item.name} ×${item.quantity}`).join(' · '),'loot',now);
   if(['lava','chest','emerald','diamond'].includes(outcome.kind))log(w,`${p.name} 挖出了${result.name}。`,balanceChange<0?'danger':'reward',now);
+  if(w.refinedExpedition&&!p.tools.length&&p.balance>0&&!p.pendingBankruptcy)settlePlayer(w,p,'镐子耗尽',now);
   autoSettle(w,p,now);checkEnd(w,now);
   return result.eventType==='tnt'?tntMessage:pearl?'裂隙延伸。':`获得${result.name}${result.quantity?' ×'+result.quantity:''}。`;
 }
 function placeTorch(w,p,a,now){
   const r=getRegion(w,p),t=getTile(r,a.x,a.y);
+  if(railOverlay(r,t.x,t.y)||isRail(t))error('铁轨上不能放置物品。');
+  if(t.revealed?.kind==='chest')error('已开启的宝箱占用此格。');
   if(t.bedrock||!t.dug)error('火把只能放在已经挖空的普通方格。');
   if(t.scene&&!t.scene.allowsTools)error('这处受保护的结构不能放置物品。');
-  if(t.torch||t.lava||t.portal||['water','lava'].includes(t.revealed?.kind))error('该格已被火把、液体或传送门占用。');
+  if(!freeFloor(t)||cartAt(r,t.x,t.y))error('该格已被物件、液体或功能装置占用。');
   if(inv(p,'torch')<1)error('没有火把；1 木棍 + 2 煤炭可以合成。');
   let count=0;
   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
     const x=t.x+dx,y=t.y+dy;if(x<0||y<0||x>=r.size||y>=r.size)continue;
-    const n=r.tiles[y*r.size+x];if(!n.dug&&!n.bedrock&&(n.outcome?.kind==='tnt'||n.secondaryTnt))count++;
+    const n=r.tiles[y*r.size+x];if(!n.dug&&!n.bedrock&&(w.refinedExpedition?explosiveTile(r,n):n.outcome?.kind==='tnt'||n.secondaryTnt))count++;
   }
   const level=count===0?'green':count<=2?'yellow':count<=4?'orange':count<=6?'red':'black';
   take(p,'torch',1);t.torch={count,level,color:level,placedAt:now,ownerId:p.id,ownerName:p.name};
@@ -692,8 +867,10 @@ function placeTorch(w,p,a,now){
 function placeTrap(w,p,a,now){
   const r=getRegion(w,p),t=getTile(r,a.x,a.y),tier=Number(a.tier);
   if(![1,2,3].includes(tier))error('陷阱等级必须为 1、2 或 3。');
+  if(railOverlay(r,t.x,t.y)||isRail(t))error('铁轨和红石装置上不能放置陷阱。');
   if(t.bedrock||t.dug)error('陷阱只能伪装在尚未开采的普通方块中。');
   if(t.trap)error('此处无法部署陷阱，请选择另一个方块。');
+  if(t.treasure||t.outcome?.kind==='chest'||w.refinedExpedition&&explosiveTile(r,t))error('此处不能布置陷阱。');
   if(t.lava||r.locked)error('岩浆或封锁区域不能部署陷阱。');
   take(p,`trap${tier}`,1);t.trap={tier,ownerId:p.id,placedAt:now};
   return '陷阱部署成功；只有你能看到标记，下一名其他开采者会触发。';
@@ -704,10 +881,14 @@ function scope(w,p,a,now){
   take(p,'scope',1);initLavaFields(w,r);
   const mineLava=r.dimension==='nether'&&r.lavaFields.some(f=>f.cells.includes(t.y*r.size+t.x));
   const ownMap=p.mapTarget?.regionId===r.id&&p.mapTarget.x===t.x&&p.mapTarget.y===t.y;
-  const kind=mineLava?'lava':ownMap?'chest':t.outcome?.kind||'empty';
-  const scan={kind,name:nameOf(kind),secondaryTnt:!!t.secondaryTnt,description:`${nameOf(kind)}${t.secondaryTnt?'，背后藏着 TNT':''}${t.trap?'，另有机关':''}。`,...(t.trap?{trap:{tier:t.trap.tier,name:nameOf(`trap${t.trap.tier}`)}}:{}),at:now};
+  const safeChest=ownMap||t.treasure||t.outcome?.kind==='chest';
+  const hazard=safeChest?null:w.refinedExpedition?explosiveTile(r,t):t.secondaryTnt?'tnt':null;
+  const kind=ownMap?'chest':safeChest?(ordinaryOutcome(t.outcome)?t.outcome.kind:'empty'):mineLava?'lava':hazard==='creeper'?'creeper':t.outcome?.kind||'empty';
+  const secondaryTnt=hazard==='tnt'&&kind!=='tnt',trap=!safeChest&&hazard!=='tnt'&&hazard!=='creeper'?t.trap:null;
+  const description=`${nameOf(kind)}${secondaryTnt?'，背后藏着 TNT':''}${trap?'，另有机关':''}。`;
+  const scan={kind,name:nameOf(kind),secondaryTnt,description,...(trap?{trap:{tier:trap.tier,name:nameOf(`trap${trap.tier}`)}}:{}),at:now};
   p.scans[`${r.id}:${t.x}:${t.y}`]=scan;
-  return `仅你可见：${nameOf(kind)}${t.secondaryTnt?'，背后藏着 TNT':''}${t.trap?'，另有机关':''}。`;
+  return `仅你可见：${description}`;
 }
 function useMap(w,p,a,now){
   if(p.mapTarget)error('你已有一张生效中的藏宝图，请先开采目标。');
@@ -717,10 +898,11 @@ function useMap(w,p,a,now){
   const options=[];
   for(const r of array(w.regions).filter(v=>reachable.has(v.id)&&v.structure)){
     initLavaFields(w,r);
-    for(const t of r.tiles)if(!t.dug&&!t.bedrock&&!t.scene&&!t.lava&&!(r.dimension==='nether'&&r.lavaFields.some(f=>f.cells.includes(t.y*r.size+t.x))))options.push({r,t});
+    for(const t of r.tiles)if(!t.dug&&!t.bedrock&&!t.scene&&!t.lava&&!t.treasure&&!t.trap&&ordinaryOutcome(t.outcome)&&!r.lavaFields.some(f=>f.cells.includes(t.y*r.size+t.x)))options.push({r,t});
   }
   if(!options.length)error('地图所指区域超过可探测区域');
   const {r,t}=choose(w,options);take(p,'map',1);
+  t.treasure=true;t.secondaryTnt=null;
   p.mapTarget={regionId:r.id,regionName:r.name,x:t.x,y:t.y,createdAt:now};
   return `仅你可见：藏宝图指向${r.name}第 ${t.x+1} 列、第 ${t.y+1} 行。若别人先挖，私人宝箱会失效。`;
 }
@@ -740,11 +922,10 @@ function movePlayer(w,p,r,now){
 }
 function unlockEnd(w,p,now){
   p.endUnlocked=true;p.enchantUnlocked=true;
-  if(!w.endUnlocked){w.endUnlocked=true;w.dragon.unlockedAt=now;updateDragon(w,now);log(w,'末地已开启，附魔之力苏醒；末影珍珠有效抽取概率减半。','danger',now);}
+  if(!w.endUnlocked){w.endUnlocked=true;w.dragon.unlockedAt=now;updateDragon(w,now);log(w,'末地已开启，附魔之力苏醒；末影珍珠的出现概率降低。','danger',now);}
   award(w,p,'first_end',now);
 }
-function expandFromPearl(w,p,r,now,{legacy=false}={}){
-  if(w.dragon.defeatedAt||w.status!=='active'||(!isProgressionWorld(w)&&r.dimension==='end'))return null;
+function historicalExpansionDestination(w,r){
   const occupied=new Set(array(w.regions).filter(n=>n.dimension===r.dimension).map(n=>`${n.gx}:${n.gy}`));
   const options=[['left',-1,0],['right',1,0],['down',0,1]].map(([dir,dx,dy])=>{
     let gx=r.gx+dx,gy=r.gy+dy;while(occupied.has(`${gx}:${gy}`)){gx+=dx;gy+=dy;}
@@ -757,7 +938,13 @@ function expandFromPearl(w,p,r,now,{legacy=false}={}){
   const downward=options[2];
   let chosen;if((w.expansionCount+1)%3===0&&downward.gy<(isProgressionWorld(w)?expansionBudget(w).recommendedDepth:6))chosen=downward;
   else{let n=random(w)*options.reduce((sum,v)=>sum+v.weight,0);chosen=options.find(v=>(n-=v.weight)<0)||options[2];}
-  const {dir,gx,gy}=chosen;
+  return chosen;
+}
+function expandFromPearl(w,p,r,now,{legacy=false}={}){
+  if(w.dragon.defeatedAt||w.status!=='active'||(!isProgressionWorld(w)&&r.dimension==='end'))return null;
+  const {dir,gx,gy}=w.refinedExpedition
+    ?expansionDestination(array(w.regions),r,()=>random(w))
+    :historicalExpansionDestination(w,r);
   const next=newRegion(w,{dimension:r.dimension,gx,gy,depth:r.dimension==='overworld'?gy:r.depth},now);
   if(isProgressionWorld(w)&&r.dimension==='end')next.name=`末地 · 外岛 ${gx},${gy}`;
   w.expansionCount++;p.pearlDiscoveries=(p.pearlDiscoveries||0)+1;
@@ -793,6 +980,7 @@ function craft(w,p,a,now){
   updateProgression(w,p);if(!recipeUnlocked(w,p,recipe.id))error('这个配方尚未解锁，请先完成下一步探索并发现对应材料。');
   const quantity=a.quantity===undefined?1:a.quantity;
   if(!Number.isSafeInteger(quantity)||quantity<1||quantity>99)error('合成数量必须为 1–99 的整数。');
+  if(Object.hasOwn(ARMOR,recipe.id)&&(p.armor?.length||0)+quantity>48)error('防具栏最多存放 48 件。');
   const output=(recipe.quantity||1)*quantity;
   const costs=Object.fromEntries(Object.entries(recipe.costs).map(([id,n])=>[id,n*quantity]));
   if(!Number.isSafeInteger(output)||Object.values(costs).some(n=>!Number.isSafeInteger(n)||n<1)||(!isPick(recipe.id)&&!Number.isSafeInteger(inv(p,recipe.id)+output)))error('合成数量超出安全范围。');
@@ -805,9 +993,26 @@ function craft(w,p,a,now){
   if(!costsReady(p,materials))takeCosts(p,materials); // reports exact missing ingredient before any mutation
   takeCosts(p,materials);
   const ids=new Set(consumed.map(t=>t.id));p.tools=p.tools.filter(t=>!ids.has(t.id));
-  if(ids.has(p.equippedToolId))p.equippedToolId=p.tools[0]?.id||null;
-  addItem(w,p,recipe.id,output);maybeBucket(w,p,recipe.id,now);
+  const replacingHand=ids.has(p.equippedToolId);
+  addItem(w,p,recipe.id,output);
+  if(replacingHand)refillPick(p,getRegion(w,p),consumed[0].type);
+  maybeBucket(w,p,recipe.id,now);
   return `已自动消耗材料，合成 ${recipe.name} ×${output}。`;
+}
+function manageArmor(p,a){
+  const piece=p.armor?.find(entry=>entry.id===a.armorId);
+  if(!piece)error('背包中找不到这件防具。');
+  const definition=ARMOR[piece.type];
+  if(a.type==='armor_repair'){
+    if(piece.durability>=definition.durability)error('防具耐久已满。');
+    take(p,definition.material,1);
+    piece.durability=Math.min(definition.durability,piece.durability+Math.ceil(definition.durability*.4));
+    return `${definition.name}已修补。`;
+  }
+  const equipped=!piece.equipped;
+  for(const entry of p.armor)if(ARMOR[entry.type].slot===definition.slot)entry.equipped=false;
+  piece.equipped=equipped;
+  return equipped?`已穿戴${definition.name}。`:`已脱下${definition.name}。`;
 }
 function tradeGate(p){if(p.balance<MIN_TRADE_BALANCE)error(`余额低于最低可交易商品 ${money(MIN_TRADE_BALANCE)}，无法进入交易行。`);}
 function recycle(w,p,a,now){
@@ -857,7 +1062,7 @@ function listing(w,p,a,now){
     if(all.length<quantity)error('只能上架未使用、未附魔的完整镐子，数量不足。');
     if(p.tools.length<=quantity)error('不能上架自己的最后一把镐子，请先补充工具。');
     tools=all.slice(0,quantity);const ids=new Set(tools.map(t=>t.id));p.tools=p.tools.filter(t=>!ids.has(t.id));
-    if(ids.has(p.equippedToolId))p.equippedToolId=p.tools[0]?.id||null;
+    if(ids.has(p.equippedToolId))refillPick(p,getRegion(w,p),a.item);
   }else take(p,a.item,quantity);
   w.market.push({id:uniqueId(w,'listing'),item:a.item,name:product.name,quantity,price,sellerId:p.id,sellerName:p.name,createdAt:now,tools});
   return `已托管并上架 ${product.name} ×${quantity}，单价 ${money(price)}。`;
@@ -866,12 +1071,15 @@ function purchase(w,p,a,now){
   tradeGate(p);const i=w.market.findIndex(l=>l.id===a.listingId);if(i<0)error('这笔挂单已经成交或撤回，请刷新交易行。');
   const entry=w.market[i];if(entry.sellerId===p.id)error('不能购买自己的挂单。');
   const seller=w.players[entry.sellerId];if(!active(seller)||seller.settlementPending)error('卖家已经结算或正在清算，挂单不可用。');
+  if(entry.item==='redstone_block')error('红石块已经停止交易。');
+  if(!diamondAccess(w,p,entry.item))error('到达深层后才可购买钻石及高级镐。');
+  if(entry.item==='powered_rail')error('动力铁轨是矿井固定设备。');
   if(entry.item==='pearl')error('珍珠发现后会自动扩区，不能存储或交易。');
   const total=entry.price*entry.quantity;pay(p,total,`交易${entry.name}`,now);
   seller.balance+=total;balanceEvent(seller,total,`售出${entry.name}`,now);w.market.splice(i,1);returnEscrow(w,p,entry);maybeBucket(w,p,entry.item,now);
   notice(seller,`${entry.name} ×${entry.quantity} 已售出。`,'trade',now);
   award(w,seller,'first_trade',now);
-  log(w,`${p.name} 与 ${seller.name} 成交 ${entry.name} ×${entry.quantity}。`,'trade',now);
+  log(w,`交易行成交 ${entry.name} ×${entry.quantity}。`,'trade',now);
   autoSettle(w,p,now);return `成交成功，花费 ${money(total)} 绿宝石。`;
 }
 function cancelListing(w,p,a,now){
@@ -881,8 +1089,8 @@ function cancelListing(w,p,a,now){
 function useBucket(w,p,a,now){
   if(inv(p,'bucket')<1)error('需要铁桶：3 铁锭可合成。');
   const r=getRegion(w,p),t=getTile(r,a.x,a.y);if(t.bedrock)error('基岩不能收集液体或倒入液体。');
-  if(t.scene)error('结构基础场景不能被液体覆盖。');
-  if(t.deployment||t.portal||t.torch||cartAt(r,t.x,t.y))error('先移开地面上的物件；液体不能覆盖方块、铁轨、火把、矿车或传送门。');
+  if(t.scene||['chest','swamp'].includes(t.revealed?.kind))error('结构、沼泽和宝箱不能被液体覆盖。');
+  if(railOverlay(r,t.x,t.y)||isRail(t)||t.deployment||t.portal||t.torch||cartAt(r,t.x,t.y))error('先移开地面上的物件；液体不能覆盖方块、铁轨、火把、矿车或传送门。');
   const collection=t.revealed?.collection?{collection:clone(t.revealed.collection)}:{};
   initLavaFields(w,r);
   const lava=!!t.lava||(t.dug&&t.revealed?.kind==='lava');
@@ -917,22 +1125,55 @@ function useBucket(w,p,a,now){
 function placeObsidian(w,p,a,now){
   return placeItem(w,p,{...a,item:'obsidian'},now);
 }
+function canStartRailNetwork(w,r){
+  return isProgressionWorld(w)&&[9,10,11].includes(r.size)&&!r.carts?.length&&!r.tiles.some(isRail);
+}
+function railRandom(w,r){
+  const stream={rng:hashSeed(`${w.rng}:${r.id}:${r.railNetwork.dispatchCount}`)};
+  return ()=>random(stream);
+}
+function railCommand(w,p,r,a,now){
+  const plan=prepareRailCommand(r,p,a,now,railRandom(w,r));
+  for(const [id,q] of Object.entries(plan.inventoryDelta)){if(q>0)put(p,id,q);else take(p,id,-q);}
+  r.railNetwork=plan.railNetwork;
+  if(plan.haul){
+    const amount=credit(w,p,plan.haul.emeralds,r,{fixed:true,cause:'矿车宝箱',now});
+    p.chestReceipt={regionId:r.id,at:now,items:plan.haul.items,emeralds:amount,source:'cart'};
+    return '宝箱已领取 · '+Object.entries(plan.haul.items).map(([id,q])=>nameOf(id)+' ×'+q).join('、')+(amount?' · '+money(amount)+' 绿宝石':'');
+  }
+  if(plan.penalty){explosion(w,p,r,18,'tnt',now);autoSettle(w,p,now);}
+  return plan.message;
+}
 function placeItem(w,p,a,now){
-  if(a.item==='minecart')return manageCart(w,p,getRegion(w,p),{...a,mode:'place'},now);
+  const region=getRegion(w,p);
+  const t=getTile(region,a.x,a.y);
+  if(a.item==='powered_rail')error('动力铁轨固定在矿井中，内置红石并永久通电。');
+  if(a.item==='redstone_block')error('动力铁轨已内置红石，无需放置红石块。');
+  if(!region.railNetwork&&RAIL_SUPPLIES.includes(a.item)&&canStartRailNetwork(w,region)){
+    const network=createRailState(region.size);network.rails={};
+    const draft={...region,railNetwork:network};
+    const result=railCommand(w,p,draft,{...a,type:'place'},now);
+    region.railNetwork=draft.railNetwork;return result;
+  }
+  if(RAIL_SUPPLIES.includes(a.item)&&(region.railNetwork||a.item!=='rail'))
+    return railCommand(w,p,region,{...a,type:'place'},now);
+  if(railOverlay(region,t.x,t.y))error('铁轨和红石装置上不能放置物品。');
+  if(a.item==='minecart')return manageCart(w,p,region,{...a,mode:'place'},now);
   if(a.item==='torch')return placeTorch(w,p,a,now);
   if(!PLACEABLE_ITEMS.includes(a.item))error('这种物品不能当作方块放置，请查看物品说明。');
-  const r=getRegion(w,p),t=getTile(r,a.x,a.y);
+  const r=region;
   if(a.item==='obsidian'&&!permitsGeology(w,r,'obsidian'))error(`黑曜石施工需在第${geologyRules(w).obsidianMinLayer}层及以下。`);
   if(r.locked)error('监守者封锁了矿区，先解除封锁才能施工。');
   if(t.bedrock||!t.dug)error('先挖空这块地面。');
   if(t.scene&&!t.scene.allowsTools)error('这处受保护的结构不能放置物品。');
-  if(t.portal||t.lava||t.torch||t.deployment||isRail(t)||cartAt(r,t.x,t.y)||['water','lava'].includes(t.revealed?.kind))error('这里已有方块、铁轨、物件或液体，请先清理。');
+  if(!freeFloor(t)||isRail(t)||cartAt(r,t.x,t.y))error('这里已有方块、铁轨、物件或液体，请先清理。');
   take(p,a.item,1);t.deployment={kind:a.item,placedAt:now,ownerId:p.id,ownerName:p.name};
   return a.item==='rail'?'铁轨已铺设，相邻轨道会自动接成直轨或弯轨。':`${nameOf(a.item)}已就位。`;
 }
 function retrieveItem(w,p,a,now){
   const r=getRegion(w,p),t=getTile(r,a.x,a.y);
   if(r.locked)error('监守者封锁了矿区，先解除封锁才能回收。');
+  if(railOverlay(r,t.x,t.y))return railCommand(w,p,r,{type:'remove',x:t.x,y:t.y},now);
   if(t.portal)error('传送门使用中，不能把门框拆回背包。');
   if(t.torch){
     if(t.torch.ownerId?t.torch.ownerId!==p.id:!t.torch.ownerName||t.torch.ownerName!==p.name)error('只能回收自己放置、归属明确的火把。');
@@ -952,8 +1193,8 @@ function useItem(w,p,a,now){
     const r=getRegion(w,p),t=getTile(r,a.x,a.y);
     const tool=a.toolId?p.tools.find(tool=>tool.id===a.toolId&&tool.type===item):p.tools.find(tool=>tool.id===p.equippedToolId&&tool.type===item)||p.tools.find(tool=>tool.type===item&&toolUsable(tool,r,t))||p.tools.find(tool=>tool.type===item);
     if(!tool)error(`背包里没有这把${nameOf(item)}。`);
-    if(t.dug&&(t.deployment||t.torch))return retrieveItem(w,p,a,now);
-    p.equippedToolId=tool.id;return mine(w,p,a,now);
+    if(t.dug&&(t.deployment||t.torch||railOverlay(r,t.x,t.y)))return retrieveItem(w,p,a,now);
+    return mine(w,p,a,now,tool);
   }
   if(PLACEABLE_ITEMS.includes(item)||item==='minecart'||item==='torch')return placeItem(w,p,a,now);
   if(item==='bucket')return useBucket(w,p,a,now);
@@ -971,9 +1212,10 @@ function useItem(w,p,a,now){
 function portalFootprint(r,x,y,width,height){
   const cells=[];
   for(let dy=0;dy<height;dy++)for(let dx=0;dx<width;dx++){
-    const t=getTile(r,x+dx,y+dy);if(t.bedrock||!t.dug||t.lava||t.portal||t.torch||t.scene||cartAt(r,t.x,t.y)||['water','lava'].includes(t.revealed?.kind))error('整块矩形区域必须已经挖空，并且没有基岩、液体、火把、基础场景、矿车或其他传送门。');cells.push(t);
+    const t=getTile(r,x+dx,y+dy);if(t.bedrock||!t.dug||t.lava||t.portal||t.torch||t.scene||cartAt(r,t.x,t.y)||['water','lava','swamp','chest'].includes(t.revealed?.kind))error('整块矩形区域必须已经挖空，并且没有基岩、液体、火把、基础场景、矿车或其他传送门。');cells.push(t);
   }
   const frame=cells.filter(t=>t.x===x||t.x===x+width-1||t.y===y||t.y===y+height-1);
+  if(cells.some(t=>railOverlay(r,t.x,t.y)||isRail(t)))error('门框不能覆盖铁轨或红石设备。');
   if(cells.some(t=>t.deployment&&(!frame.includes(t)||t.deployment.kind!=='obsidian')))error('门内空间需保持挖空，门框只能使用黑曜石。');
   return {x,y,width,height,cells,frame};
 }
@@ -1029,8 +1271,27 @@ function ignite(w,p,a,now){
   if(a.portalId)portal=findPortal(w,p,a.portalId).portal;
   else{
     const target=getTile(r,a.x,a.y);
+    if(target.torch){
+      if(r.locked)error('先解除区域封锁才能操作。');
+      take(p,'flint');target.torch=null;
+      return '已烧毁火把，原地面恢复。';
+    }
     portal=(target.portal?r.portals.find(v=>v.id===target.portal):null)||r.portals.find(v=>!v.collapsed&&a.x>=v.x&&a.x<v.x+v.width&&a.y>=v.y&&a.y<v.y+v.height);
     if(!portal){
+      if(railOverlay(r,target.x,target.y)?.type==='rail')
+        return railCommand(w,p,r,{type:'burn',x:target.x,y:target.y},now);
+      if(isRail(target)){
+        if(r.locked)error('监守者封锁了矿区，先解除封锁才能操作铁轨。');
+        if(inv(p,'flint')<1)error('背包里没有打火石。');
+        take(p,'flint',1);
+        if(target.deployment?.kind==='rail')target.deployment=null;
+        if(target.scene?.kind==='rail'||target.scene?.kind==='minecart')
+          target.scene={...target.scene,kind:'walkway',allowsTools:true};
+        if(target.scene?.decoration==='minecart')delete target.scene.decoration;
+        const cart=cartAt(r,target.x,target.y);
+        if(cart){cart.moving=false;cart.status='blocked';}
+        return '铁轨已烧毁。旧货运矿车保留原有货物。';
+      }
       if(r.dimension!=='overworld')error('黑曜石下界门只能在主世界点燃。');
       if(!permitsGeology(w,r,'obsidian'))error(`下界门需在第${geologyRules(w).obsidianMinLayer}层及以下建造。`);
       if(r.locked)error('监守者封锁了矿区，先解除封锁才能点燃门框。');
@@ -1172,16 +1433,18 @@ function hitDragon(w,p,a,now){
   autoSettle(w,p,now);return `对末影龙造成 ${hit} 伤害；反击扣除 ${money(loss)} 绿宝石。`;
 }
 function updateDragon(w,now){
-  const d=w.dragon,twelve=now-w.startedAt>=12*HOUR;
+  // Pre-speed rounds keep their original deadlines and never incur an early penalty.
+  const hour=w.gameHourMs??3_600_000;
+  const d=w.dragon,twelve=now-w.startedAt>=12*hour;
   if(twelve)w.rewardPenalty=Math.max(w.rewardPenalty,.5);
   d.globalTwelveHour=twelve;
   if(!d.unlockedAt||d.defeatedAt)return;
   const elapsed=now-d.unlockedAt;
-  const stage=elapsed>=8.5*HOUR?4:elapsed>=4.5*HOUR?3:elapsed>=2.5*HOUR?2:elapsed>=.5*HOUR?1:0;
+  const stage=elapsed>=8.5*hour?4:elapsed>=4.5*hour?3:elapsed>=2.5*hour?2:elapsed>=.5*hour?1:0;
   const base=[.5,1,1.5,2,3][stage],multiplier=base+(twelve?1:0),newMax=Math.round(1000*multiplier);
   if(newMax>d.maxHp)d.hp+=newMax-d.maxHp;
   d.maxHp=newMax;d.hp=Math.min(d.hp,newMax);d.multiplier=multiplier;d.stage=stage;d.globalTwelveHour=twelve;
-  const penalties=[{key:'fourHalf',at:d.unlockedAt+4.5*HOUR,loss:.5},{key:'eightHalf',at:d.unlockedAt+8.5*HOUR,loss:.1}];
+  const penalties=[{key:'fourHalf',at:d.unlockedAt+4.5*hour,loss:.5},{key:'eightHalf',at:d.unlockedAt+8.5*hour,loss:.1}];
   for(const event of penalties){
     if(now>=event.at&&!d.appliedDebuffs[event.key]){
       d.appliedDebuffs[event.key]=true;
@@ -1196,13 +1459,27 @@ export function tick(w,now=Date.now()){
   migrateWorld(w,now);
   pruneRegionDiscoveries(w,now);
   if(w.status!=='active')return;
+  if(isProgressionWorld(w)&&w.refinedExpedition===undefined){
+    w.refinedExpedition=true;
+    for(const r of array(w.regions)){
+      if(!r.pearlCount&&r.pearlAttempts>=pearlSchedule(r).attempts[0])r.pearlFirstPending=true;
+    }
+  }
   if(now>=w.endsAt){checkEnd(w,now);return;}
   for(const event of w.explosions)resolveExplosion(w,event,now);
   finishPendingSettlements(w,now);
-  for(const p of array(w.players))autoSettle(w,p,now);
+  for(const p of array(w.players)){
+    if(p.weapon){
+      const def=WEAPONS.find(weapon=>weapon.id===p.weapon.id);
+      if(def)p.weapon.cooldown=def.cooldown;
+    }
+    autoSettle(w,p,now);
+  }
   if(w.explosions.some(e=>e.status!=='fusing'&&now-e.resolvedAt>EXPLOSION_DISPLAY_MS))w.explosions=w.explosions.filter(e=>e.status==='fusing'||now-e.resolvedAt<=EXPLOSION_DISPLAY_MS);
   updateDragon(w,now);
   for(const r of array(w.regions)){
+    if(r.structure?.id==='mineshaft'&&r.railNetwork&&!r.railNetwork.cart)installPoweredRails(r.railNetwork);
+    if(r.railNetwork)advanceHostRail(r,now,railRandom(w,r));
     advanceCarts(r,now);
     const present=array(w.players).filter(p=>online(p,now)&&p.regionId===r.id);
     const veterans=present.filter(p=>p.levelUnlocked);
@@ -1214,10 +1491,13 @@ export function tick(w,now=Date.now()){
       if(now<m.nextAttackAt)continue;
       const targets=present.filter(p=>online(p,now)&&(m.type==='warden'||p.levelUnlocked));
       if(!targets.length)continue;
-      const def=monsterDef(m.type);m.lastAttackAt=now;m.nextAttackAt=now+def.interval;
+      const def=monsterDef(m.type);m.lastAttackAt=now;m.nextAttackAt=now+gameDurationMs(def.interval);
       for(const p of targets){
         let amount=0;
-        if(!shieldBlock(p,m.type,now))amount=lose(p,Math.round(def.damage*(r.dimension==='nether'?1.5:1)),m.name,now);
+        if(!shieldBlock(p,m.type,now)){
+          const damage=Math.round(def.damage*(r.dimension==='nether'?1.5:1));
+          amount=lose(p,m.type==='warden'?damage:useArmor(p,'leggings',damage),m.name,now);
+        }
         notice(p,`${m.name}袭来！`,'danger',now);autoSettle(w,p,now);
       }
     }
@@ -1228,15 +1508,15 @@ export function act(w,playerId,action,now=Date.now()){
   tick(w,now);const p=getPlayer(w,playerId);
   updateProgression(w,p);
   if(!action||typeof action.type!=='string')error('缺少有效操作。');
-  // Cash out is always available while immobilised, because it is the player's risk exit.
   if(action.type==='settle'){
+    if(p.webUntil>now)error(`被束缚中，还需 ${Math.ceil((p.webUntil-now)/1000)} 秒。`);
     if(!active(p))return '你已经结算。';if(action.confirm!==true)error('请确认提前结算；背包和装备会清空。');
     if(p.settlementPending)return '已经提交结算，等待已触发爆炸清算后自动完成。';
     const r=settlePlayer(w,p,'主动提前退出',now);return r?`已结算 ${money(r.amount)} 绿宝石。`:'已提交结算；已触发的爆炸到点清算后自动完成，不能通过退出取消。';
   }
   if(action.type==='configure_hotbar')return configureHotbar(p,action);
   if(action.type==='configure_inventory'||action.type==='reorder_inventory')return configureInventory(p,action);
-  requireActive(w,p,now);p.lastSeen=now;
+  requireActive(w,p,now,action.type);p.lastSeen=now;
   let message;
   switch(action.type){
     case 'use_item':message=useItem(w,p,action,now);break;
@@ -1249,6 +1529,8 @@ export function act(w,playerId,action,now=Date.now()){
     case 'pearl':error('珍珠发现后已自动开辟公开新区，不再存储或手动投掷。请免费点击相邻区域移动。');break;
     case 'travel':message=travel(w,p,action,now);break;
     case 'craft':message=craft(w,p,action,now);break;
+    case 'armor_equip':
+    case 'armor_repair':message=manageArmor(p,action);break;
     case 'recycle':message=recycle(w,p,action,now);break;
     case 'supply':message=supply(w,p,action,now);break;
     case 'equip':{const tool=p.tools.find(t=>t.id===action.toolId);if(!tool)error('背包中没有这把镐子。');p.equippedToolId=tool.id;message=`已装备${nameOf(tool.type)}。`;break;}
@@ -1267,6 +1549,8 @@ export function act(w,playerId,action,now=Date.now()){
     case 'obsidian':message=placeObsidian(w,p,action,now);break;
     case 'place':message=placeItem(w,p,action,now);break;
     case 'retrieve':case 'recover':message=retrieveItem(w,p,action,now);break;
+    case 'rail_rotate':message=railCommand(w,p,getRegion(w,p),{type:'rotate',x:action.x,y:action.y,shape:action.shape},now);break;
+    case 'rail_claim':if(action.regionId!==p.regionId)error('矿车已离开当前区域。');message=railCommand(w,p,getRegion(w,p),{type:'claim',cartId:action.cartId},now);break;
     case 'cart':message=manageCart(w,p,getRegion(w,p),action,now);break;
     case 'load_cart':case 'unload_cart':message=manageCart(w,p,getRegion(w,p),{...action,mode:action.type==='load_cart'?'load':'unload'},now);break;
     case 'move_cart':message=manageCart(w,p,getRegion(w,p),{...action,mode:action.mode||'start'},now);break;
@@ -1285,22 +1569,34 @@ export function act(w,playerId,action,now=Date.now()){
   p.lastActionAt=now;autoSettle(w,p,now);checkEnd(w,now);
   return message;
 }
+function publicAchievements(w,p){
+  return w.achievements.map(record=>{
+    if(record.id!=='first_trade'||record.playerId===p?.id)return clone(record);
+    const {playerId,playerName,...anonymous}=record;
+    return anonymous;
+  });
+}
+function publicListing(l){
+  return {id:l.id,item:l.item,name:l.name,quantity:l.quantity,price:l.price,total:l.price*l.quantity,createdAt:l.createdAt};
+}
 function safePortal(portal,p){return {requiresEyes:!!portal.requiresEyes,id:portal.id,type:portal.type,x:portal.x,y:portal.y,width:portal.width,height:portal.height,offGrid:!!portal.offGrid,active:portal.active,collapsed:portal.collapsed,uses:portal.uses,capacity:portal.capacity,ownerName:portal.ownerName||null,alreadyUsed:!!p&&portal.type==='nether'&&portal.visitors.includes(p.id),lostPercent:portal.lostPercent??null,recovered:portal.recovered??null};}
 function safeMonster(m){return {id:m.id,type:m.type,name:m.name,hp:m.hp,maxHp:m.maxHp,x:m.x,y:m.y,nextAttackAt:m.nextAttackAt};}
 function safeRevealed(revealed,now){
   const result=clone(revealed);
+  delete result.loot;
   if(['creeper','tnt'].includes(result.kind)){result.historicalEvent=result.kind;result.kind='empty';result.name='已炸空';}
   if(result.kind==='web'&&result.expiresAt<=now){result.expired=true;result.name='蜘蛛网残迹';}
   return result;
 }
 function safeExplosion(e,p){return {id:e.id,type:e.type,regionId:e.regionId,x:e.x,y:e.y,startedAt:e.startedAt,explodeAt:e.explodeAt,status:e.status,resolvedAt:e.resolvedAt,hp:e.hp,maxHp:e.maxHp,triggeredByName:e.triggeredByName,targetsSelf:!!p&&e.targetIds.includes(p.id),lossSelf:p&&Object.hasOwn(e.losses,p.id)?e.losses[p.id]:null};}
 function safeStructure(s){if(!s)return null;return {id:s.id,name:s.name,description:s.description,materials:clone(s.materials||[])};}
-function safeRisk(r){const risk=regionRisk(r);delete risk.rewardMultiplier;return {...risk,creeperIsAdditional:true,maxActiveMonsters:4,legacyGeneration:r.generationVersion<6};}
+function safeRisk(w,r){const risk=regionRisk(r);delete risk.rewardMultiplier;return {...risk,creeperIsAdditional:!w.refinedExpedition,maxActiveMonsters:4,legacyGeneration:r.generationVersion<6};}
 function safeRegionSummary(v,r){return {id:v.id,name:v.name,dimension:v.dimension,depth:v.depth,stratum:stratumOf(v),gx:v.gx,gy:v.gy,biome:clone(v.biome),material:v.material,structure:safeStructure(v.structure),dug:v.dug,total:v.total,locked:v.locked,adjacent:r.dimension===v.dimension&&Math.abs(r.gx-v.gx)+Math.abs(r.gy-v.gy)===1};}
 function safeDragon(w,now){
   const d=w.dragon;
-  const times=d.unlockedAt?[.5,2.5,4.5,8.5].map(h=>d.unlockedAt+h*HOUR).filter(t=>t>now):[];
-  if(w.startedAt+12*HOUR>now)times.push(w.startedAt+12*HOUR);
+  const hour=w.gameHourMs??3_600_000;
+  const times=d.unlockedAt?[.5,2.5,4.5,8.5].map(h=>d.unlockedAt+h*hour).filter(t=>t>now):[];
+  if(w.startedAt+12*hour>now)times.push(w.startedAt+12*hour);
   return {unlockedAt:d.unlockedAt,defeatedAt:d.defeatedAt,hp:d.hp,maxHp:d.maxHp,stage:d.stage,multiplier:d.multiplier,rewardPenalty:w.rewardPenalty,nextStageAt:times.length?Math.min(...times):null,globalTwelveHour:d.globalTwelveHour,slayerName:d.slayerName||null};
 }
 function safeRegion(w,r,p,now){
@@ -1308,7 +1604,9 @@ function safeRegion(w,r,p,now){
   const visibleEvents=(w.explosions||[]).filter(e=>e.regionId===r.id&&(e.status==='fusing'||now-e.resolvedAt<=EXPLOSION_DISPLAY_MS)).map(e=>safeExplosion(e,p));
   const summaries=array(w.regions).map(v=>safeRegionSummary(v,r));
   const neighbors=Object.fromEntries([['left',-1,0],['right',1,0],['up',0,-1],['down',0,1]].map(([key,dx,dy])=>[key,summaries.find(v=>v.dimension===r.dimension&&v.gx===r.gx+dx&&v.gy===r.gy+dy)||null]));
-  return {id:r.id,name:r.name,dimension:r.dimension,depth:r.depth,stratum:stratumOf(r),gx:r.gx,gy:r.gy,size:r.size,biome:clone(r.biome),material:r.material,structure:safeStructure(r.structure),layoutSeed:r.layoutSeed||0,locked:r.locked,noise:r.noise,pearlAttempts:r.pearlAttempts,pearlCount:r.pearlCount,dug:r.dug,total:r.total,risk:safeRisk(r),neighbors,explosions:visibleEvents,portals:r.portals.map(portal=>safePortal(portal,p)),carts:(r.carts||[]).map(c=>safeCart(c,p,w.players)),minecarts:(r.carts||[]).map(c=>safeLegacyCart(c,p,w.players)),monsters:mobs.map(safeMonster),tiles:r.tiles.map(t=>{
+  const peers=summaries.filter(v=>v.dimension===r.dimension);
+  const bedrockFloor=r.dimension==='overworld'&&r.gy>=Math.max(...peers.map(v=>v.gy))&&pearlFrontExhausted(w,r);
+  return {railNetwork:safeHostRail(r),railConstruction:!!r.railNetwork||canStartRailNetwork(w,r),bedrockFloor,id:r.id,name:r.name,dimension:r.dimension,depth:r.depth,stratum:stratumOf(r),gx:r.gx,gy:r.gy,size:r.size,biome:clone(r.biome),material:r.material,structure:safeStructure(r.structure),layoutSeed:r.layoutSeed||0,locked:r.locked,noise:r.noise,pearlAttempts:r.pearlAttempts,pearlCount:r.pearlCount,dug:r.dug,total:r.total,risk:safeRisk(w,r),neighbors,explosions:visibleEvents,portals:r.portals.map(portal=>safePortal(portal,p)),carts:(r.carts||[]).map(c=>safeCart(c,p,w.players)),minecarts:(r.carts||[]).map(c=>safeLegacyCart(c,p,w.players)),monsters:mobs.map(safeMonster),tiles:r.tiles.map(t=>{
     const o={x:t.x,y:t.y,material:t.material,dug:t.dug,collected:!!t.dug&&!t.scene,bedrock:t.bedrock};
     if(t.materialOverride)o.materialOverride=t.materialOverride;
     if(t.scene)o.scene={...clone(t.scene),...(t.scene.renewable?{ready:now>=t.scene.readyAt}:{})};
@@ -1342,15 +1640,16 @@ export function view(w,playerId=null,now=Date.now()){
   const craftingInventory=p?{...clone(p.inventory)}:{};if(p)for(const t of p.tools)craftingInventory[t.type]=(craftingInventory[t.type]||0)+1;
   const canEnchant=!!p&&(p.enchantUnlocked||p.endUnlocked)&&(r.dimension==='end'||r.dimension==='overworld'&&r.structure?.id==='stronghold');
   const self=p?{
-    id:p.id,name:p.name,balance:p.balance,regionId:p.regionId,x:p.x,y:p.y,inventory:clone(p.inventory),hotbar:clone(p.hotbar),hotbarConfigured:!!p.hotbarConfigured,inventoryOrder:clone(p.inventoryOrder||[]),inventoryLayout:clone(p.inventoryLayout||null),craftingInventory,eyeContribution:p.eyeContribution||0,weaponUnlocked:!!(p.weaponUnlocked||p.netherUnlocked),enchantUnlocked:!!(p.enchantUnlocked||p.endUnlocked),canEnchant,enchantLocation:r.dimension==='end'?'末地祭坛':r.structure?.id==='stronghold'?'要塞图书馆':null,rewardPolicy:clone(isProgressionWorld(w)?ECONOMY_POLICY:LEGACY_REWARD_POLICY),tools:p.tools.map(t=>({...clone(t),durability:Math.floor(t.durability/pickCost(t,r)),maxDurability:Math.floor(t.maxDurability/pickCost(t,r)),rawDurability:t.durability,usable:toolUsable(t,r)})),equippedToolId:p.equippedToolId,shield:p.shield,shieldStored:inv(p,'shield'),balanceEvents:clone(p.balanceEvents||[]),webUntil:p.webUntil,burn:clone(p.burn),enchants:clone(p.enchants),level:p.level,levelUnlocked:p.levelUnlocked,xp:p.xp,weapon:clone(p.weapon),netherUnlocked:p.netherUnlocked,endUnlocked:p.endUnlocked,portalUnlocked:p.portalUnlocked,status:p.status,mined:p.mined,pearlDiscoveries:p.pearlDiscoveries||0,pearlProgress:{attempts:r.pearlAttempts,count:r.pearlCount,cap:5,maxFirst:isProgressionWorld(w)?pearlPacing(w,r).maxFirst:23,halved:w.endUnlocked,eligibilityRate:pearlEligibility(w,r),subsequentRate:isProgressionWorld(w)?pearlPacing(w,r).subsequentRate:.024,softDepth:isProgressionWorld(w)?expansionBudget(w).recommendedDepth:5,softWidth:isProgressionWorld(w)?expansionBudget(w).recommendedWidth:10,deepDiscoveries:w.deepDiscoveries||0},mapTarget:clone(p.mapTarget),scans:clone(p.scans),notices:clone(p.notices),settlement:clone(p.settlement),settlementPending:clone(p.settlementPending||null),bucketContent:p.bucketContent,canReturn:!!(r.dimension==='nether'?p.returnAnchor:r.dimension==='end'?p.endReturnAnchor:false),achievements:clone(p.achievements),lastSeen:p.lastSeen,totalEarned:p.totalEarned,totalLost:p.totalLost
+    id:p.id,name:p.name,balance:p.balance,regionId:p.regionId,x:p.x,y:p.y,inventory:clone(p.inventory),armor:clone(p.armor||[]),chestReceipt:clone(p.chestReceipt||null),hotbar:clone(p.hotbar),hotbarConfigured:!!p.hotbarConfigured,inventoryOrder:clone(p.inventoryOrder||[]),inventoryLayout:clone(p.inventoryLayout||null),craftingInventory,eyeContribution:p.eyeContribution||0,weaponUnlocked:!!(p.weaponUnlocked||p.netherUnlocked),enchantUnlocked:!!(p.enchantUnlocked||p.endUnlocked),canEnchant,enchantLocation:r.dimension==='end'?'末地祭坛':r.structure?.id==='stronghold'?'要塞图书馆':null,rewardPolicy:clone(isProgressionWorld(w)?ECONOMY_POLICY:LEGACY_REWARD_POLICY),tools:p.tools.map(t=>({...clone(t),durability:Math.floor(t.durability/pickCost(t,r)),maxDurability:Math.floor(t.maxDurability/pickCost(t,r)),rawDurability:t.durability,usable:toolUsable(t,r)})),equippedToolId:p.equippedToolId,shield:p.shield,shieldStored:inv(p,'shield'),balanceEvents:clone(p.balanceEvents||[]),mineReadyAt:Math.max(p.mineReadyAt||0,...pendingExplosions(w,p).map(e=>e.explodeAt)),poisonSteps:p.poisonSteps||0,tntStreak:p.tntStreak||0,webUntil:p.webUntil,burn:clone(p.burn),enchants:clone(p.enchants),level:p.level,levelUnlocked:p.levelUnlocked,xp:p.xp,weapon:clone(p.weapon),netherUnlocked:p.netherUnlocked,endUnlocked:p.endUnlocked,portalUnlocked:p.portalUnlocked,status:p.status,mined:p.mined,pearlDiscoveries:p.pearlDiscoveries||0,pearlProgress:{attempts:r.pearlAttempts,count:r.pearlCount,cap:w.refinedExpedition?pearlSchedule(r).cap:5,maxFirst:w.refinedExpedition?17:isProgressionWorld(w)?pearlPacing(w,r).maxFirst:23,firstChance:w.refinedExpedition?pearlChance(w,r,0):1,halved:!w.refinedExpedition&&w.endUnlocked,eligibilityRate:w.refinedExpedition?pearlChance(w,r,0):pearlEligibility(w,r),subsequentRate:w.refinedExpedition?pearlChance(w,r,1):isProgressionWorld(w)?pearlPacing(w,r).subsequentRate:.024,thirdChance:w.refinedExpedition&&r.structure?pearlChance(w,r,2):0,deepDiscoveries:w.deepDiscoveries||0},mapTarget:clone(p.mapTarget),scans:clone(p.scans),notices:clone(p.notices),settlement:clone(p.settlement),settlementPending:clone(p.settlementPending||null),bucketContent:p.bucketContent,canReturn:!!(r.dimension==='nether'?p.returnAnchor:r.dimension==='end'?p.endReturnAnchor:false),achievements:clone(p.achievements),lastSeen:p.lastSeen,totalEarned:p.totalEarned,totalLost:p.totalLost
   }:null;
   return {
     version:VERSION,rulesVersion:RULES_VERSION,placeableItems:[...PLACEABLE_ITEMS],cartMaterials:[...CART_CARGO_ITEMS],
-    world:{id:w.id,economyVersion:w.economyPolicyVersion||'2.5.2',payoutMode:isProgressionWorld(w)?'fixed_1_to_1':'cohort_curve',geology:geologyRules(w),expansionBudget:expansionBudget(w),status:w.status,startedAt:w.startedAt,endsAt:w.endsAt,now,endedAt:w.endedAt,dug:dugBlocks(w),total:totalBlocks(w),playersOnline:array(w.players).filter(p=>online(p,now)).length,playerCount:array(w.players).length,dragon:safeDragon(w,now),endGate:w.endGate?{eyes:w.endGate.eyes,required:END_EYES_REQUIRED,netherExcavations:w.endGate.netherExcavations,surveyedRegions:w.endGate.surveyedRegions?.length||0,requiredRegions:isProgressionWorld(w)?3:0,contributors:Object.values(w.endGate.contributors).map(c=>({playerId:c.playerId,name:c.name,eyes:c.eyes})).sort((a,b)=>b.eyes-a.eyes),opened:w.endGate.opened,portalRegionId:w.endGate.portalRegionId,builderName:w.endGate.builderName||null}:null,rewardSettlement:clone(w.rewardSettlement||null),endDiscovered:!!w.endRegionId,endUnlocked:w.endUnlocked,netherUnlocked:w.netherUnlocked,postDragonTarget:w.postDragonTarget,postDragonDug:w.postDragonDug,rewardMultiplier:1-(w.rewardPenalty||0),endReason:w.endReason,achievements:clone(w.achievements),settlements:clone(w.settlements),winners:clone(w.winners||[]),deepDiscoveries:w.deepDiscoveries||0,expansionCount:w.expansionCount,newPlayersAfterDragon:w.newPlayersAfterDragon,oldPlayersAtDragon:w.oldPlayersAtDragon},
+    world:{id:w.id,economyVersion:w.economyPolicyVersion||'2.5.2',payoutMode:isProgressionWorld(w)?'fixed_1_to_1':'cohort_curve',geology:geologyRules(w),expansionBudget:expansionBudget(w),status:w.status,startedAt:w.startedAt,endsAt:w.endsAt,now,endedAt:w.endedAt,dug:dugBlocks(w),total:totalBlocks(w),playersOnline:array(w.players).filter(p=>online(p,now)).length,playerCount:array(w.players).length,dragon:safeDragon(w,now),endGate:w.endGate?{eyes:w.endGate.eyes,required:END_EYES_REQUIRED,netherExcavations:w.endGate.netherExcavations,surveyedRegions:w.endGate.surveyedRegions?.length||0,requiredRegions:isProgressionWorld(w)?3:0,contributors:Object.values(w.endGate.contributors).map(c=>({playerId:c.playerId,name:c.name,eyes:c.eyes})).sort((a,b)=>b.eyes-a.eyes),opened:w.endGate.opened,portalRegionId:w.endGate.portalRegionId,builderName:w.endGate.builderName||null}:null,rewardSettlement:clone(w.rewardSettlement||null),endDiscovered:!!w.endRegionId,endUnlocked:w.endUnlocked,netherUnlocked:w.netherUnlocked,postDragonTarget:w.postDragonTarget,postDragonDug:w.postDragonDug,rewardMultiplier:1-(w.rewardPenalty||0),endReason:w.endReason,achievements:publicAchievements(w,p),settlements:clone(w.settlements),winners:clone(w.winners||[]),deepDiscoveries:w.deepDiscoveries||0,expansionCount:w.expansionCount,newPlayersAfterDragon:w.newPlayersAfterDragon,oldPlayersAtDragon:w.oldPlayersAtDragon},
     self,progression:progressionView(w,p),recycling:recyclingView(w,p),region,worldRegions,events:visibleEvents,regionDiscoveries:publicRegionDiscoveries(w,now),
     regions:summaries,
     leaderboard:array(w.players).map(v=>({id:v.id,name:v.name,balance:v.status==='settled'?v.settlement?.amount||0:v.balance,level:v.level,status:v.status,regionId:v.regionId,online:online(v,now)})).sort((a,b)=>b.balance-a.balance),
-    market:w.market.map(l=>({id:l.id,item:l.item,name:l.name,quantity:l.quantity,price:l.price,total:l.price*l.quantity,sellerId:l.sellerId,sellerName:l.sellerName,createdAt:l.createdAt})),
-    logs:clone(w.logs.slice(-40)),recipes:clone(RECIPES.filter(v=>recipeUnlocked(w,p,v.id))),catalog:clone(CATALOG.filter(v=>productUnlocked(w,p,v.id))),enchantments:clone(ENCHANTMENTS),weapons:clone(WEAPONS),achievements:ACHIEVEMENTS.map(a=>({...clone(a),awarded:w.achievements.find(b=>a.id===b.id)||null})),warning:p?warnings(w,p,r):{},ruleSummary:clone(RULE_SUMMARY),tradeMinimum:MIN_TRADE_BALANCE
+    market:w.market.filter(l=>l.sellerId!==p?.id&&diamondAccess(w,p,l.item)&&!['powered_rail','redstone_block'].includes(l.item)).map(publicListing).sort((a,b)=>a.price-b.price||a.createdAt-b.createdAt),
+    ownListings:p?w.market.filter(l=>l.sellerId===p.id).map(publicListing):[],
+    logs:clone(w.logs.slice(-40)),recipes:clone(RECIPES.filter(v=>recipeUnlocked(w,p,v.id))),catalog:clone(CATALOG.filter(v=>productUnlocked(w,p,v.id))),enchantments:clone(ENCHANTMENTS),weapons:clone(WEAPONS),achievements:ACHIEVEMENTS.map(a=>({...clone(a),awarded:publicAchievements(w,p).find(b=>a.id===b.id)||null})),warning:p?warnings(w,p,r):{},ruleSummary:clone(RULE_SUMMARY),tradeMinimum:MIN_TRADE_BALANCE
   };
 }

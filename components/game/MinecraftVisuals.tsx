@@ -1,23 +1,56 @@
 'use client';
-import {useEffect,useRef,useState,type CSSProperties} from 'react';
+import {memo,useEffect,useRef,useState,type CSSProperties} from 'react';
 import {assembleSecondaryPose} from './SecondaryEntityPoses';
+import {ARMOR, ARMOR_SLOTS} from '../../game/armor.mjs';
+import {GAME_SPEED,gameDurationMs} from '../../game/time.mjs';
 
 type TextureEntry={url:string,itemUrl?:string,blockUrl?:string,width?:number,height?:number,frameWidth?:number,frameHeight?:number,frames?:number,animated?:boolean,tint?:string,fps?:number,ticksPerFrame?:number};
 type EntityLayer={texture:string,model:string,geometry?:string,textureWidth?:number,textureHeight?:number,opacity?:number};
 type EntityEntry=EntityLayer&{layers?:EntityLayer[]};
 type Manifest={gameTextures?:Record<string,TextureEntry>,entities?:Record<string,EntityEntry>};
 let manifestPromise:Promise<Manifest>|null=null;
+let loadedTextures:Manifest['gameTextures'];
 const imageCache=new Map<string,Promise<HTMLImageElement>>(),modelCache=new Map<string,Promise<any>>();
 function manifest(){if(!manifestPromise)manifestPromise=fetch('/assets/minecraft/manifest.json').then(r=>{if(!r.ok)throw new Error('原版材质清单尚未就绪');return r.json() as Promise<Manifest>;}).catch(e=>{manifestPromise=null;throw e;});return manifestPromise;}
 function image(url:string){let p=imageCache.get(url);if(!p){p=new Promise<HTMLImageElement>((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('材质加载失败'));im.src=url;});imageCache.set(url,p);}return p;}
+// Keep the small mining sprites in memory. Reusing an HTTP URL in a new img
+// can otherwise revalidate the texture in the middle of a crack frame.
+const miningSprites=new Map<string,string>();
+export async function preloadBlockTextures(kinds:readonly string[]){
+ const {gameTextures}=await manifest();
+ loadedTextures=gameTextures;
+ await Promise.allSettled(kinds.map(async kind=>{
+  const entry=gameTextures?.[kind];
+  if(!entry)return;
+  const url=entry.blockUrl||entry.url;
+  if(miningSprites.has(url))return;
+  const sprite=await image(url);
+  if(miningSprites.has(url))return;
+  const canvas=document.createElement('canvas');
+  canvas.width=sprite.naturalWidth;canvas.height=sprite.naturalHeight;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  ctx.drawImage(sprite,0,0);
+  miningSprites.set(url,canvas.toDataURL());
+ }));
+}
 function model(url:string){let p=modelCache.get(url);if(!p){p=fetch(url).then(r=>{if(!r.ok)throw new Error('模型加载失败');return r.json();});modelCache.set(url,p);}return p;}
+import {findTexture} from '../../game/finds.mjs';
 const alias:Record<string,string>={end_stone:'endstone',redstone_ore:'redstone',lapis_ore:'lapis',copper_ore:'copper',iron_ore:'iron',gold_ore:'gold',diamond_ore:'diamond',emerald_ore:'emerald',coal_ore:'coal',mineral:'stone',empty:'stone',mining:'crack_4',miner:'steve',small_shield:'shield',water_bucket:'bucket_water',lava_bucket:'bucket_lava'};
 const basic:Record<string,string>={stone:'stone',dirt:'dirt',sand:'sand',red_sand:'red_sand',bedrock:'bedrock',deepslate:'deepslate/deepslate',netherrack:'netherrack',endstone:'end_stone',moss:'moss_block',dripstone:'dripstone_block',sculk:'sculk',terracotta:'hardened_clay',sandstone:'sandstone_normal',obsidian:'obsidian',basalt:'basalt_side',soul_sand:'soul_sand',crimson:'crimson_nylium_top',warped:'warped_nylium_top',web:'web',tnt:'tnt_side',water:'water_still_grey',lava:'lava_still',portal:'portal'};
-export function MinecraftTexture({kind,asBlock=false,size=32,animated=true,className='',style,title}:{kind:string,asBlock?:boolean,size?:number|string,animated?:boolean,className?:string,style?:CSSProperties,title?:string}){
- const key=alias[kind]||kind;const [entry,setEntry]=useState<TextureEntry|null>(null);const [failed,setFailed]=useState(false);
- useEffect(()=>{let live=true;setEntry(null);setFailed(false);void manifest().then(m=>{if(live)setEntry(m.gameTextures?.[key]||null);}).catch(()=>{if(live)setFailed(true);});return()=>{live=false;};},[key]);
+export const MinecraftTexture=memo(function MinecraftTexture({kind,asBlock=false,size=32,animated=true,className='',style,title,mining=false}:{kind:string,asBlock?:boolean,size?:number|string,animated?:boolean,className?:string,style?:CSSProperties,title?:string,mining?:boolean}){
+ const key=alias[kind]||kind;
+ const [textures,setTextures]=useState(()=>loadedTextures);
+ const [failed,setFailed]=useState(false);
+ useEffect(()=>{
+  if(textures)return;
+  let live=true;
+  void manifest().then(m=>{loadedTextures=m.gameTextures;if(live)setTextures(loadedTextures);}).catch(()=>{if(live)setFailed(true);});
+  return()=>{live=false;};
+ },[textures]);
+ const entry=textures?.[key];
  const isFluid=['water','lava','portal'].includes(key);
- const url=entry?((asBlock||isFluid)?(entry.blockUrl||entry.url):(entry.itemUrl||entry.url)):basic[key]?`/assets/minecraft/blocks/${basic[key]}.png`:null;
+ const url=findTexture(key)||(entry?((asBlock||isFluid)?(entry.blockUrl||entry.url):(entry.itemUrl||entry.url)):basic[key]?`/assets/minecraft/blocks/${basic[key]}.png`:null);
  const frames=entry?.animated||isFluid?Math.max(1,entry?.frames||(isFluid?32:(entry?.height||16)/(entry?.frameHeight||entry?.width||16))):1;
  const fps=entry?.fps||(entry?.ticksPerFrame?20/entry.ticksPerFrame:10);
  const tint=entry?.tint||(key==='water'&&url?.includes('water_still_grey')?'#427bd6':undefined);
@@ -27,8 +60,9 @@ export function MinecraftTexture({kind,asBlock=false,size=32,animated=true,class
  // transparent padding in presentation so a placed torch reads at board scale.
  if(key==='torch')return <span className={`mc-texture mc-torch-sprite ${className}`} style={dimensions} role="img" aria-label={title||'火把'} title={title}><span className="mc-torch-core" style={{backgroundImage:`url('${url}')`}}/><i className="mc-torch-flame"/><i className="mc-torch-ember"/></span>;
  if(frames>1||isFluid)return <span className={`mc-texture mc-block-texture mc-${key} ${animated&&frames>1?'mc-animated-texture':''} ${className}`} style={{...dimensions,backgroundImage:`url('${url}')`,backgroundSize:`100% ${frames*100}%`,backgroundColor:tint,backgroundBlendMode:tint?'multiply':undefined,'--texture-frames':frames,'--texture-duration':`${frames/fps}s`,'--texture-end':`${frames>1?100*frames/(frames-1):100}%`} as CSSProperties} role="img" aria-label={title||key} title={title}/>;
- return <img src={url} alt={title||''} title={title} draggable={false} className={`mc-texture ${asBlock?'mc-block-texture':''} mc-${key} ${className}`} style={dimensions} onError={()=>setFailed(true)} data-texture-unavailable={failed||undefined}/>;
-}
+ const sprite=mining?miningSprites.get(url):undefined;
+ return <img src={sprite||url} decoding={mining?'sync':undefined} data-texture-source={sprite?url:undefined} alt={title||''} title={title} draggable={false} className={`mc-texture ${asBlock?'mc-block-texture':''} mc-${key} ${className}`} style={dimensions} onError={()=>setFailed(true)} data-texture-unavailable={failed||undefined}/>;
+});
 
 type V=[number,number,number];type P={x:number,y:number,z:number};type Face={points:V[],uv:number[],light:number,depth?:number,screen?:P[]};
 function rotate(p:V,pivot:V,angles:V):V{let [x,y,z]=p.map((v,i)=>v-pivot[i]) as V;let r=(angles[0]||0)*Math.PI/180,c=Math.cos(r),s=Math.sin(r);[y,z]=[y*c-z*s,y*s+z*c];r=(angles[1]||0)*Math.PI/180;c=Math.cos(r);s=Math.sin(r);[x,z]=[x*c+z*s,-x*s+z*c];r=(angles[2]||0)*Math.PI/180;c=Math.cos(r);s=Math.sin(r);[x,y]=[x*c-y*s,x*s+y*c];return [x+pivot[0],y+pivot[1],z+pivot[2]];}
@@ -131,9 +165,34 @@ function paintFace(ctx:CanvasRenderingContext2D,texture:HTMLImageElement,face:Fa
  if(uw<0){u+=uw;uw=-uw;pts=[pts[1],pts[0],pts[3],pts[2]];}if(vh<0){v+=vh;vh=-vh;pts=[pts[3],pts[2],pts[1],pts[0]];}
  const [a,b,,d]=pts;ctx.save();ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(const p of pts.slice(1))ctx.lineTo(p.x,p.y);ctx.closePath();ctx.clip();ctx.transform((b.x-a.x)/uw,(b.y-a.y)/uw,(d.x-a.x)/vh,(d.y-a.y)/vh,a.x,a.y);ctx.drawImage(tintedAtlas(texture,face.light,hit),u,v,uw,vh,0,0,uw,vh);ctx.restore();
 }
-export function MinecraftEntity({type,width=160,height=180,hitKey,attacking=false,interactive=false,onClick,className='',label}:{type:string,width?:number,height?:number,hitKey?:number|string,attacking?:boolean,interactive?:boolean,onClick?:()=>void,className?:string,label?:string}){
+type ArmorBone={name:string;parent?:string;inflate?:number;reset?:boolean;cubes?:Array<{inflate?:number}>};
+type ArmorGeometry={bones:ArmorBone[];texturewidth:number;textureheight:number};
+function equippedGeometry(source:Record<string,ArmorGeometry>,slot:string){
+ const base='geometry.player.armor.base';
+ const layer=`geometry.player.armor${slot==='leggings'?2:1}`;
+ const geometry=source[base];
+ const shell=new Map(source[`${layer}:${base}`].bones.map(bone=>[bone.name,bone]));
+ const hidden=new Set(source[`geometry.player.armor.${slot}:${layer}`].bones.filter(bone=>bone.reset).map(bone=>bone.name));
+ return {...geometry,bones:geometry.bones.map(bone=>({...bone,cubes:hidden.has(bone.name)?[]:bone.cubes?.map(cube=>({...cube,inflate:shell.get(bone.name)?.inflate??cube.inflate}))}))};
+}
+
+export function MinecraftEntity({type,width=160,height=180,hitKey,attacking=false,interactive=false,onClick,className='',label,armor}:{type:string,width?:number,height?:number,hitKey?:number|string,attacking?:boolean,interactive?:boolean,onClick?:()=>void,className?:string,label?:string,armor?:Readonly<Record<string,string>>}){
  const key=alias[type]||type;const canvas=useRef<HTMLCanvasElement|null>(null),hitAt=useRef(0),lastHit=useRef(hitKey),attackRef=useRef(attacking);attackRef.current=attacking;
+ const armorKey=key==='steve'?ARMOR_SLOTS.map(slot=>armor?.[slot.id]||'').join('|'):'';
+ const wornLayers=useRef<Array<{geo:ArmorGeometry;skin:HTMLImageElement;tw:number;th:number;opacity:number}>>([]);
+ const redrawPreview=useRef<(() => void)|null>(null);
  const [loaded,setLoaded]=useState(false),[failed,setFailed]=useState(false);
+ useEffect(()=>{
+  let live=true;
+  const pieces=armorKey.split('|').filter(Boolean).map(id=>ARMOR[id]).filter(Boolean);
+  if(!pieces.length){wornLayers.current=[];redrawPreview.current?.();return;}
+  void model('/assets/minecraft/models/entity/player_armor.json').then(source=>Promise.all(pieces.map(async piece=>{
+   const skin=await image(`/assets/minecraft/entity/armor/${piece.material}_${piece.slot==='leggings'?2:1}.png`);
+   const geo=equippedGeometry(source,piece.slot);
+   return {geo,skin,tw:skin.width,th:skin.height,opacity:1};
+  }))).then(layers=>{if(live){wornLayers.current=layers;redrawPreview.current?.();}}).catch(()=>{if(live){wornLayers.current=[];redrawPreview.current?.();}});
+  return()=>{live=false;};
+ },[armorKey]);
  useEffect(()=>{if(lastHit.current!==hitKey){lastHit.current=hitKey;hitAt.current=performance.now();}},[hitKey]);
  useEffect(()=>{let cancelled=false,raf=0;setLoaded(false);setFailed(false);
   void manifest().then(async m=>{const entry=m.entities?.[key];if(!entry)throw new Error('缺少原版实体');const [raw,skin]=await Promise.all([model(entry.model),image(entry.texture)]);if(cancelled)return;const original=normalizeGeometry(raw,entry.geometry);if(!original?.bones)throw new Error('实体模型格式无效');const geo=key==='dragon'?assembleDragonDisplayPose(original):['spider','blaze'].includes(key)?{...original,bones:assembleSecondaryPose(key,original.bones)}:original;const node=canvas.current,ctx=node?.getContext('2d');if(!node||!ctx)return;const dpr=Math.min(2,window.devicePixelRatio||1);node.width=Math.round(width*dpr);node.height=Math.round(height*dpr);ctx.imageSmoothingEnabled=false;
@@ -142,12 +201,12 @@ export function MinecraftEntity({type,width=160,height=180,hitKey,attacking=fals
    if(cancelled)return;
    const renderLayers=[{geo,skin,tw,th,opacity:1},...extraLayers];setLoaded(true);
    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0;
-   const render=(time:number)=>{if(cancelled)return;if(time-last<45&&!reduced){raf=requestAnimationFrame(render);return;}last=time;const hit=Math.max(0,1-(time-hitAt.current)/430);const swing=attackRef.current?Math.sin(time*.018)*.15:0;const yaw=key==='shield'?.35:(key==='dragon'?-.55:-.35)+Math.sin(time*.00065)*.04+swing,pitch=key==='dragon'?.7:.12;
-    const projected=renderLayers.flatMap(layer=>cubeFaces(layer.geo,reduced?0:time,key).map(f=>({...f,skin:layer.skin,tw:layer.tw,th:layer.th,opacity:layer.opacity,screen:f.points.map(p=>project(p,yaw,pitch))})));const all=projected.flatMap(f=>f.screen);if(!all.length)return;const xs=all.map(p=>p.x),ys=all.map(p=>p.y),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);const fit=Math.min((width-12)/(maxx-minx||1),(height-14)/(maxy-miny||1));const bob=reduced?0:Math.sin(time*.0018)*(key==='ghast'?3:1.2);const recoil=hit>0?Math.sin(hit*18)*hit*3:0;const top=['dragon','spider'].includes(key)?(height-(maxy-miny)*fit)/2:6;
+   const render=(time:number)=>{if(cancelled)return;if(time-last<45&&!reduced){raf=requestAnimationFrame(render);return;}last=time;const phase=time*GAME_SPEED;const hit=Math.max(0,1-(time-hitAt.current)/gameDurationMs(430));const swing=attackRef.current?Math.sin(phase*.018)*.15:0;const yaw=key==='shield'?.35:(key==='dragon'?-.55:-.35)+Math.sin(phase*.00065)*.04+swing,pitch=key==='dragon'?.7:.12;
+    const projected=[...renderLayers,...wornLayers.current].flatMap(layer=>cubeFaces(layer.geo,reduced?0:phase,key).map(f=>({...f,skin:layer.skin,tw:layer.tw,th:layer.th,opacity:layer.opacity,screen:f.points.map(p=>project(p,yaw,pitch))})));const all=projected.flatMap(f=>f.screen);if(!all.length)return;const xs=all.map(p=>p.x),ys=all.map(p=>p.y),minx=Math.min(...xs),maxx=Math.max(...xs),miny=Math.min(...ys),maxy=Math.max(...ys);const fit=Math.min((width-12)/(maxx-minx||1),(height-14)/(maxy-miny||1));const bob=reduced?0:Math.sin(phase*.0018)*(key==='ghast'?3:1.2);const recoil=hit>0?Math.sin(hit*18)*hit*3:0;const top=['dragon','spider'].includes(key)?(height-(maxy-miny)*fit)/2:6;
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,width,height);ctx.imageSmoothingEnabled=false;ctx.save();ctx.fillStyle='rgba(0,0,0,.27)';ctx.beginPath();ctx.ellipse(width/2,height-7,width*.27,Math.max(2,height*.023),0,0,Math.PI*2);ctx.fill();ctx.restore();
     const draw=projected.filter(f=>{const [a,b,c]=f.screen;return (b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x)>0;});draw.sort((a,b)=>b.screen.reduce((n,p)=>n+p.z,0)-a.screen.reduce((n,p)=>n+p.z,0));for(const f of draw){f.screen=f.screen.map(p=>({x:(p.x-(minx+maxx)/2)*fit+width/2+recoil,y:(p.y-miny)*fit+top+bob,z:p.z}));ctx.globalAlpha=f.opacity;paintFace(ctx,f.skin,f,f.skin.width/f.tw,f.skin.height/f.th,hit);ctx.globalAlpha=1;}if(!reduced)raf=requestAnimationFrame(render);
-   };raf=requestAnimationFrame(render);
-  }).catch(()=>{if(!cancelled)setFailed(true);});return()=>{cancelled=true;cancelAnimationFrame(raf);};
+   };if(reduced)redrawPreview.current=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(render);};raf=requestAnimationFrame(render);
+  }).catch(()=>{if(!cancelled)setFailed(true);});return()=>{cancelled=true;redrawPreview.current=null;cancelAnimationFrame(raf);};
  },[key,width,height]);
  const content=<><canvas ref={canvas} width={width} height={height} style={{width,height}} className="mc-entity-canvas" aria-label={label||key} role="img"/>{!loaded&&<span className="mc-entity-loading">{failed?'模型未就绪':'加载实体…'}</span>}</>;
  return interactive?<button type="button" className={`mc-entity ${className}`} onClick={onClick} aria-label={label||`与${key}交互`} style={{width,height}}>{content}</button>:<span className={`mc-entity ${className}`} style={{width,height}} onClick={onClick}>{content}</span>;

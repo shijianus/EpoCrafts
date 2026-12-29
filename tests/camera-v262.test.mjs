@@ -5,10 +5,10 @@ import {cameraTransition,cameraFrame,cameraDestination,cameraClickBlocked,region
 
 test('nearby travel pans while distant regions and dimension changes use a bounded fade',()=>{
  const from={x:0,y:0};
- assert.equal(cameraTransition(from,{x:1,y:0}).kind,'pan');
+ assert.deepEqual(cameraTransition(from,{x:1,y:0}),{kind:'pan',duration:215});
  assert.equal(cameraTransition(from,{x:1,y:1}).kind,'pan');
  const far=cameraTransition(from,{x:100,y:200});
- assert.equal(far.kind,'fade');assert.ok(far.duration<=500);assert.ok(far.coverDuration<far.duration);
+ assert.deepEqual(far,{kind:'fade',duration:200,coverDuration:70});
  assert.equal(cameraTransition(from,from,{dimensionChanged:true}).kind,'fade');
 });
 test('reduced motion removes both camera flight and dimension fade',()=>{

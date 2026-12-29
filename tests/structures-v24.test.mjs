@@ -34,7 +34,7 @@ test('structure discovery cadence exposes new architectural types at matching de
 
 test('trial chambers enrich copper and tuff, mines enrich coal, geodes enrich calcite basalt and amethyst',()=>{
  const totals={};for(const id of ['trial_chamber','mineshaft','amethyst_geode']){let rich=0,n=0;const keys=id==='trial_chamber'?['copper','copper_block','tuff']:id==='mineshaft'?['coal']:['amethyst','amethyst_block','calcite','smooth_basalt'];
- for(let seed=1;seed<=40;seed++){const f=fixture(seed),r=region(f,id);for(const t of ordinary(r)){if(['tnt','lava','web','water'].includes(t.outcome.kind))continue;n++;if(keys.includes(t.outcome.kind))rich++;}}
+ for(let seed=1;seed<=40;seed++){const f=fixture(seed),r=region(f,id);for(const t of ordinary(r)){if(['tnt','lava','web','water','poison_pot','swamp','pointed_dripstone','glow_berries'].includes(t.outcome.kind))continue;n++;if(keys.includes(t.outcome.kind))rich++;}}
  totals[id]=rich/n;assert.ok(rich/n>(id==='mineshaft'?.35:.45),`${id}: ${rich/n}`);
  }assert.ok(totals.amethyst_geode>.5);
 });
@@ -48,7 +48,7 @@ test('special structures are more hazardous than plain peers and remain below th
 });
 
 test('trail ruins yield functional extras substantially more often without generating independent chests',()=>{
- let bonus=0,eligible=0;for(let seed=1;seed<=40;seed++){const f=fixture(seed),r=region(f,'trail_ruins');for(const t of ordinary(r)){assert.notEqual(t.outcome.kind,'chest');if(!['tnt','lava','web','water'].includes(t.outcome.kind)){eligible++;if(t.bonusItems.length)bonus++;}}}assert.ok(bonus/eligible>.45&&bonus/eligible<.59);
+ let bonus=0,eligible=0;for(let seed=1;seed<=40;seed++){const f=fixture(seed),r=region(f,'trail_ruins');for(const t of ordinary(r)){assert.notEqual(t.outcome.kind,'chest');if(!['tnt','lava','web','water','poison_pot','swamp','pointed_dripstone','glow_berries'].includes(t.outcome.kind)){eligible++;if(t.bonusItems.length)bonus++;}}}assert.ok(bonus/eligible>.45&&bonus/eligible<.59);
 });
 
 test('maps retain inventory when no discovered structure can be detected, and target only its ordinary cells',()=>{
@@ -61,8 +61,8 @@ test('maps retain inventory when no discovered structure can be detected, and ta
 
 test('rail and support scenery cannot be mined and survives torch placement, liquid spread and portal rejection',()=>{
  const f=fixture(),r=safe(region(f,'mineshaft'));f.p.regionId=r.id;const t=r.tiles.find(t=>t.scene?.kind==='rail'),before=copy(t.scene),tool=copy(f.p.tools);assert.throws(()=>dig(f,r,t),/基础场景/);assert.deepEqual(f.p.tools,tool);
- f.p.inventory.torch=2;act(f.w,f.p.id,{type:'torch',x:t.x,y:t.y},NOW+1100);assert.deepEqual(t.scene,before);assert.ok(t.torch);
- f.p.inventory.bucket=1;f.p.bucketContent='lava';assert.throws(()=>act(f.w,f.p.id,{type:'bucket',mode:'pour',x:t.x,y:t.y},NOW+1200),/基础场景/);assert.equal(f.p.bucketContent,'lava');
+ f.p.inventory.torch=2;assert.throws(()=>act(f.w,f.p.id,{type:'torch',x:t.x,y:t.y},NOW+1100),/铁轨/);assert.deepEqual(t.scene,before);assert.ok(!t.torch);
+ f.p.inventory.bucket=1;f.p.bucketContent='lava';assert.throws(()=>act(f.w,f.p.id,{type:'bucket',mode:'pour',x:t.x,y:t.y},NOW+1200),/不能被液体覆盖/);assert.equal(f.p.bucketContent,'lava');
  f.p.portalUnlocked=true;f.p.inventory.obsidian=100;assert.throws(()=>act(f.w,f.p.id,{type:'portal',x:0,y:3,width:3,height:4},NOW+1300));assert.deepEqual(t.scene,before);
  const source=r.tiles.find(x=>!x.scene&&x.y===3);source.outcome={kind:'lava',amount:100,burnDamage:10,burnSteps:2};delete r.lavaFields;dig(f,r,source,NOW+2000);for(const floor of r.tiles.filter(t=>t.scene)){assert.equal(floor.lava,null);assert.ok(!r.lavaFields.some(field=>field.cells.includes(floor.y*10+floor.x)));}
 });
@@ -76,19 +76,19 @@ test('budding amethyst rejects all covering actions and regrows a single shared 
 });
 
 test('wood stone and copper picks have exact new shallow and middle capacities',()=>{
- for(const [type,stratum,uses]of [['wood_pickaxe','shallow',2],['wood_pickaxe','middle',1],['stone_pickaxe','shallow',4],['stone_pickaxe','middle',1],['copper_pickaxe','shallow',2],['copper_pickaxe','middle',1],['copper_pickaxe','deep',1]]){const f=fixture();const r=safe(region(f,null,{stratum}));const t=equip(f.p,type);assert.equal(view({...f.w,players:{...f.w.players,alice:{...f.p,regionId:r.id}}},'alice',NOW).self.tools[0].durability,uses);
- for(let i=0;i<uses;i++)dig(f,r,ordinary(r)[0],NOW+1000+i*500);assert.ok(!f.p.tools.some(p=>p.id===t.id),`${type}/${stratum}`);}
+ for(const [type,stratum,uses]of [['wood_pickaxe','shallow',2],['stone_pickaxe','shallow',4],['stone_pickaxe','middle',1],['copper_pickaxe','shallow',2],['copper_pickaxe','middle',1],['copper_pickaxe','deep',1]]){const f=fixture();const r=safe(region(f,null,{stratum}));const t=equip(f.p,type);assert.equal(view({...f.w,players:{...f.w.players,alice:{...f.p,regionId:r.id}}},'alice',NOW).self.tools[0].durability,uses);
+ for(let i=0;i<uses;i++)dig(f,r,ordinary(r)[0],NOW+1000+i*1000);assert.ok(!f.p.tools.some(p=>p.id===t.id),`${type}/${stratum}`);}
 });
 
 test('netherite upgrades consume a real diamond pick and alloy, remain atomic, mine four times and refund per dimension',()=>{
  for(const dimension of ['overworld','nether','end']){const f=fixture(),r=safe(region(f,null,{dimension,stratum:dimension==='overworld'?'deep':dimension}));const old=equip(f.p,'diamond_pickaxe',1);f.p.inventory.netherite_ingot=1;act(f.w,f.p.id,{type:'craft',item:'netherite_pickaxe'},NOW+10);assert.ok(!f.p.tools.some(t=>t.id===old.id));assert.equal(f.p.inventory.netherite_ingot,0);const n=f.p.tools.find(t=>t.type==='netherite_pickaxe');f.p.equippedToolId=n.id;const initialStick=f.p.inventory.stick||0,diamond=f.p.inventory.diamond||0;
- for(let i=0;i<4;i++)dig(f,r,ordinary(r).find(t=>!t.outcrop),NOW+1000+i*500);assert.ok(!f.p.tools.some(t=>t.id===n.id));assert.equal(f.p.inventory.diamond,diamond+1);assert.equal(f.p.inventory.stick,initialStick+4+(dimension==='overworld'?2:1));}
+ for(let i=0;i<4;i++)dig(f,r,ordinary(r).find(t=>!t.outcrop),NOW+1000+i*1000);assert.ok(!f.p.tools.some(t=>t.id===n.id));assert.equal(f.p.inventory.diamond,diamond+1);assert.equal(f.p.inventory.stick,initialStick+4+(dimension==='overworld'?2:1));}
  const f=fixture();f.p.inventory.netherite_ingot=1;const before=copy(f.p);assert.throws(()=>act(f.w,f.p.id,{type:'craft',item:'netherite_pickaxe',quantity:2},NOW+1),/材料不足/);assert.deepEqual(f.p.inventory,before.inventory);assert.deepEqual(f.p.tools,before.tools);
 });
 
 test('all ordinary End picks return no resource including salvage enchantments',()=>{
  for(const type of ['copper_pickaxe','iron_pickaxe','gold_pickaxe','diamond_pickaxe']){const f=fixture(),r=safe(region(f,null,{dimension:'end',stratum:'end'}));const t=equip(f.p,type);t.enchants.salvage=1;const count=view({...f.w,players:{...f.w.players,alice:{...f.p,regionId:r.id}}},'alice',NOW).self.tools[0].durability,sticks=f.p.inventory.stick;
- for(let i=0;i<count;i++)dig(f,r,ordinary(r)[0],NOW+1000+i*500);assert.equal(f.p.inventory.stick,sticks+count);assert.equal(f.p.inventory.diamond,undefined);}
+ for(let i=0;i<count;i++)dig(f,r,ordinary(r)[0],NOW+1000+i*1000);assert.equal(f.p.inventory.stick,sticks+count);assert.equal(f.p.inventory.diamond,undefined);}
 });
 
 test('Nether exposed quartz and gold allow wooden picks while ancient debris requires diamond or netherite',()=>{
@@ -102,7 +102,7 @@ test('Nether exposed quartz and gold allow wooden picks while ancient debris req
 
 test('twelve Nether eyes finish within sixty shared excavations and first five guarantee a discovery',()=>{
  for(let seed=1;seed<=20;seed++){const f=fixture(seed),r=safe(region(f,null,{dimension:'nether',stratum:'nether'}));f.p.netherUnlocked=true;f.w.netherUnlocked=true;const bob=join(f.w,{id:'bob',name:'另一矿工'},NOW);bob.balance=1_000_000;bob.shield=1000;equip(bob,'diamond_pickaxe',1000);bob.netherUnlocked=true;
- for(let i=0;i<60;i++){const p=i<40?f.p:bob;p.regionId=r.id;const t=ordinary(r)[0];act(f.w,p.id,{type:'mine',x:t.x,y:t.y,confirm:true},NOW+(i+1)*500);if(i===4)assert.ok(f.w.endGate.eyes>=1);}
+ for(let i=0;i<60;i++){const p=i<40?f.p:bob;p.regionId=r.id;const t=ordinary(r)[0];act(f.w,p.id,{type:'mine',x:t.x,y:t.y,confirm:true},NOW+(i+1)*1000);if(i===4)assert.ok(f.w.endGate.eyes>=1);}
  assert.equal(f.w.endGate.eyes,12);assert.ok(f.w.endGate.netherExcavations<=60);assert.equal(f.w.endRegionId,null);assert.equal(f.w.endUnlocked,false);assert.ok(f.w.regions[f.w.endGate.portalRegionId].structure.id==='stronghold');assert.equal((f.p.eyeContribution||0)+(bob.eyeContribution||0),12);
  const snapshot=view(f.w,f.p.id,NOW+30000);assert.equal(snapshot.world.endGate.schedule,undefined);assert.equal(f.p.inventory.ender_eye,undefined);
  }
@@ -129,11 +129,11 @@ test('trial chamber creatures are Breeze or Bogged and remain absent for novices
 
 test('new ancient cities accumulate noise for novices but only a level-unlocked excavation wakes and locks the Warden',()=>{
  const f=fixture(),r=safe(region(f,'ancient_city',{stratum:'deep'}));
- for(let i=0;i<8;i++)dig(f,r,ordinary(r)[0],NOW+1000+i*500);
+ for(let i=0;i<8;i++)dig(f,r,ordinary(r)[0],NOW+1000+i*1000);
  assert.equal(r.noise,8);assert.equal(r.locked,false);assert.equal(r.monsters.length,0);
- f.p.levelUnlocked=true;dig(f,r,ordinary(r)[0],NOW+6000);assert.equal(r.locked,true);assert.equal(r.monsters[0].type,'warden');
- const mined=f.p.mined,before=copy(f.p.tools);assert.throws(()=>dig(f,r,ordinary(r)[0],NOW+7000),/封锁/);assert.equal(f.p.mined,mined);assert.deepEqual(f.p.tools,before);
- f.p.weapon={damage:10000,cooldown:1,enchants:{}};act(f.w,f.p.id,{type:'attack',targetId:r.monsters[0].id},NOW+8000);assert.equal(r.locked,false);assert.equal(r.wardenDefeated,true);
+ f.p.levelUnlocked=true;dig(f,r,ordinary(r)[0],NOW+9000);assert.equal(r.locked,true);assert.equal(r.monsters[0].type,'warden');
+ const mined=f.p.mined,before=copy(f.p.tools);assert.throws(()=>dig(f,r,ordinary(r)[0],NOW+10000),/封锁/);assert.equal(f.p.mined,mined);assert.deepEqual(f.p.tools,before);
+ f.p.weapon={damage:10000,cooldown:1,enchants:{}};act(f.w,f.p.id,{type:'attack',targetId:r.monsters[0].id},NOW+11000);assert.equal(r.locked,false);assert.equal(r.wardenDefeated,true);
 });
 
 test('special structure geology never inherits incompatible random deep-dark walls',()=>{

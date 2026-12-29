@@ -1,0 +1,96 @@
+{
+  "applicationVersion": "2.7.4",
+  "testedAt": "2026-12-06T23:29:50.309Z",
+  "environment": "Local production Vinext build served by native Cloudflare Worker/Wrangler and persisted SQLite/D1 at http://127.0.0.1:4176. Desktop browser with two isolated contexts; 1280×900 and controlled 390×844 viewports.",
+  "room": "qa-v274-review",
+  "fixture": "Both players joined through the normal browser form. scripts/seed-v274-qa.mjs is an explicit local-only QA setup: chest and web stages provide materials/history and chosen tiles; rails stage supplies a fresh unconnected mine and 100.00 test balance; TNT stage searches a production RNG seed for the next cart. Shop purchases, mining, crafting, listing, buying, track construction, power, claims and repair all use the real interface and HTTP actions. These fixtures are not evidence of natural progression or income.",
+  "checks": [
+    {
+      "name": "Soft mining cues and last pick",
+      "passed": true,
+      "evidence": "At 6.99 the balance warning appeared inline with zero confirmation dialogs. The last-pick fixture also had zero pre-action dialogs; one real mining click settled immediately with reason 镐子耗尽 and zero remaining tools."
+    },
+    {
+      "name": "Safe treasure, contents and opened state",
+      "passed": true,
+      "evidence": "A local chest tile deliberately retained secondary TNT. Clicking it produced no explosion or loss, a private receipt for iron×4/gold×2/diamond×1 plus the awarded emeralds, and a 27-slot animated chest display. The shared tile retained one opened-chest visual; private contents were not public."
+    },
+    {
+      "name": "Web permits crafting and player views",
+      "passed": true,
+      "evidence": "A real mined web blocked mining. During a longer explicit QA web timer, the player crafted an iron chestplate, opened the armor panel and opened the ranking dialog with 32 seconds of freeze still left. Server tests independently cover inventory arrangement and blocked travel/mining."
+    },
+    {
+      "name": "Anonymous market, multiple prices and settlement",
+      "passed": true,
+      "evidence": "The seller posted coal at 0.40 and 0.45 through the form. The buyer saw the cheapest first with sort=price, and no sellerName or sellerId in its public offers. The seller saw its offers under own listings and none in public listings. Buying the 0.40 offer reduced the buyer from 36.73 to 36.33 and automatically credited the seller a +0.40 sale event; the 0.45 offer remained."
+    },
+    {
+      "name": "Real track construction and power stops",
+      "passed": true,
+      "evidence": "The player purchased 3 rails, 2 redstone blocks and 2 detectors through the shop. Placing both detectors and all three gaps created a locked 21-cell route. Cart-1 stopped at the first unpowered rail with speed 0 and no exit. One redstone block resumed that same cart; it stopped at the second unpowered rail at (6.199991,7.5). The second block resumed it again. Browser requestAnimationFrame sampling captured 15 distinct positions in 650ms and then the server recorded cart-1 exiting with no cart remaining."
+    },
+    {
+      "name": "TNT claim and rail repair",
+      "passed": true,
+      "evidence": "The seeded production RNG dispatched cart-3. Clicking it while on-board charged the player 8.65 after iron-chestplate protection and destroyed 4 ordinary rails around server position (2,2). Both powered rails survived, route became null and departures stopped. The chestplate fell from 8 to 7 durability. Buying and placing 4 replacement rails in Auto mode restored the 21-cell route and a scheduled departure."
+    },
+    {
+      "name": "Readable flat map and desktop/mobile chest clearance",
+      "passed": true,
+      "evidence": "The continuous view renders one playable surface per region and no legacy RegionScenery faces. The compact progression hint is a collapsed details element, 39.2px tall. At 1280×900 the chest bottom was 694 and hotbar top 738.4; at 390×844 the chest remained within x=29..361 with bottom 651.45 and hotbar top 729. Mobile document width was exactly 390, with no horizontal overflow."
+    }
+  ],
+  "screenshots": [
+    "public/assets/release-v274/chest-desktop.png",
+    "public/assets/release-v274/chest-mobile.png",
+    "public/assets/release-v274/mineshaft.png"
+  ],
+  "automaticEvidence": [
+    "tests/refinement-v274.test.mjs",
+    "tests/expedition-refinement.test.mjs",
+    "tests/rail-network.test.mjs",
+    "tests/results.xml",
+    "tests/balance-v271-report.json",
+    "tests/shared-expedition-v271-report.json"
+  ],
+  "economicScope": "200 independent per-stage strategy samples, plus 4 shared-world replays involving 4 recruits each. Actual expenses, failures and bankruptcy are retained; both reports assert accounting conservation and unchanged source fingerprints, including the newly separated pearl, armor and railway modules. This does not establish achieved target incomes or long-term player-market balance.",
+  "lint": {
+    "fullRepositoryPassed": false,
+    "note": "Repository-wide ESLint reports existing explicit-any, legacy React-hook/ref rules and other errors. The targeted check of new armor/chest/rail modules and V2.7.4 tests had zero errors and two image-element warnings. TypeScript noEmit and the production build passed."
+  },
+  "limits": [
+    "Local browser/Worker verification only; no remote deployment was performed.",
+    "Controlled mobile viewport, not a physical-phone certification.",
+    "No long-running concurrent load or real 24-hour wall-clock test."
+  ],
+  "finalBuildSmoke": {
+    "pending": false,
+    "at": "2026-12-06T23:32:47.323Z",
+    "title": "深矿小队 · 探险修整 v2.7.4",
+    "apiVersion": "2.7.4",
+    "newPageScriptErrors": [],
+    "helpVerified": [
+      "最后一镐耗尽即结算",
+      "绿色统计 TNT、苦力怕与玩家陷阱",
+      "蛛网期间仍可合成、修补和查看玩家",
+      "断电制动与补电续行"
+    ]
+  },
+  "testedSourceHashes": {
+    "game/engine.mjs": "b389bb25be2f825e60cb31e21b02a49fd365a4c1a3be23c0e9a7f7f7ce6ba799",
+    "game/config.mjs": "bfbb2d5ce556d9d196a5a86b9c6eba47a69dfaae89e578aa40cbc99e27bd55a6",
+    "game/release.mjs": "c0e5426c084cbdd51ff9e6ffd9f6e37a5a1ba39ff2c0b576d4287ff09d583059",
+    "game/armor.mjs": "f2d2eaec58147c2fb88c3fc595249dfafaada30805a8af560099c04575ad1b48",
+    "game/pearl-expansion.mjs": "64c4c9c9a03a5dbeb92ead0fc8c2476ba7246a0ed66a78ae91c20f4819a47bc5",
+    "game/rail-network.mjs": "c6dd20bc1f239a6c23a3be80641d9fe45cabe193de776df7cbedffeef6fac37f",
+    "game/rail-host.mjs": "924defc0596c446be2ca6936bdd6f27a5e9182c9d915b7372f8e01ba95df648d",
+    "components/game/DeepDelvers.tsx": "24c67fe78840075d7cf79b60ef66cab95e32c8d06c1e2358c04962998d8e7bc7",
+    "components/game/RailTraffic.tsx": "430aa4d1c62458b47dc44a7606c1c2970704b506de89eb9faf309e2c9e6ea684",
+    "components/game/ChestLoot.tsx": "913cbe84a3a1858fd64b7119a74cb729628ee4c0b20a9de0fdf31e7ffb4844ce",
+    "components/game/ArmorPanel.tsx": "748f698fa6c68f2f2c6c09603a7f4ae0293c56e030a1aac0e8bbbd4d5e5f9535",
+    "components/game/ProgressionGuide.tsx": "c001c00ffe3cfab30364a8fba1712934062d306e0197bc666c43e927f7526854",
+    "components/game/Rulebook.tsx": "89ed6bdaca51d4d6f52b9dd574db28cc125ade32758a00e40f2c0aaf534d2912",
+    "app/globals.css": "3246d8ddf8cc293a8a4e8d6b27925a69abdebe03556adc69821531c07ea2bb99"
+  }
+}

@@ -16,7 +16,7 @@ test('every ruin has its own exterior silhouette before any block is revealed',(
 });
 
 test('all generated biomes map to scenery and their terrain remains identifiable',()=>{
- const expected={surface:'surface',stone_caves:'cave',lush_caves:'lush',dripstone_caves:'dripstone',deep_dark:'ancient_city',deepslate:'deep',nether_wastes:'nether',crimson_forest:'crimson',warped_forest:'warped',soul_sand_valley:'soul',basalt_deltas:'basalt',end_islands:'end'};
+ const expected={swamp:'lush',surface:'surface',stone_caves:'cave',lush_caves:'lush',dripstone_caves:'dripstone',deep_dark:'ancient_city',deepslate:'deep',nether_wastes:'nether',crimson_forest:'crimson',warped_forest:'warped',soul_sand_valley:'soul',basalt_deltas:'basalt',end_islands:'end'};
  for(const [stratum,biomes] of Object.entries(BIOMES))for(const biome of biomes){
   const dimension=['nether','end'].includes(stratum)?stratum:'overworld';
   assert.equal(regionScenery({biome,stratum,dimension,material:biome.materials[0]}).key,expected[biome.id]);

@@ -9,8 +9,8 @@
 .world-viewport .world-camera,
 .world-viewport.is-snapping .world-camera,
 .world-viewport.is-dragging .world-camera{transition:none!important}
-.world-transition-veil{position:absolute;inset:0;z-index:7;background:#0b1514;opacity:0;pointer-events:none;transition:opacity 140ms ease-in;will-change:opacity}
+.world-transition-veil{position:absolute;inset:0;z-index:7;background:#0b1514;opacity:0;pointer-events:none;transition:opacity calc(140ms / var(--game-speed)) ease-in;will-change:opacity}
 .world-transition-veil.cover{opacity:1;pointer-events:auto}
-.world-transition-veil.reveal{opacity:0;transition-duration:260ms;transition-timing-function:ease-out;pointer-events:auto}
+.world-transition-veil.reveal{opacity:0;transition-duration:calc(260ms / var(--game-speed));transition-timing-function:ease-out;pointer-events:auto}
 .world-transit-label{position:absolute;left:50%;top:14px;transform:translateX(-50%);z-index:8;max-width:calc(100% - 32px);padding:8px 14px;border:1px solid #8ba66c66;background:#11241de8;color:#e6ead0;font-size:14px;line-height:1.4;text-align:center;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(prefers-reduced-motion:reduce){.world-transition-veil{transition:none!important}.world-transit-label{display:none}}

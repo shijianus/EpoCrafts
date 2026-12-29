@@ -1,0 +1,44 @@
+/* Current-engine practice uses a full board and in-memory inventory. */
+.practice-v275{grid-template-columns:minmax(0,1fr) minmax(290px,360px);gap:28px;align-items:start}
+.practice-v275 .practice-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:1px;aspect-ratio:1;padding:0;border:3px solid #4d5940;box-shadow:0 0 0 3px #11170e;position:relative}
+.practice-v275 .practice-tile{aspect-ratio:1;min-width:0;min-height:0;padding:0;border:0;position:relative;background:#141b14;overflow:visible}
+.practice-v275 .practice-tile:disabled{opacity:1;cursor:default}
+.practice-v275 .practice-tile.target:after{inset:0;border:1px solid #cfdb9a;animation:none;opacity:.65;pointer-events:none}
+.practice-v275 .practice-target-dot{position:absolute;bottom:3px;right:3px;width:4px;height:4px;background:#dae7aa;z-index:10;pointer-events:none}
+.practice-board-wrap{position:relative;isolation:isolate;margin:8px 0 12px}
+.practice-deployment{position:absolute!important;inset:0;z-index:3;width:100%;height:100%}
+.practice-v275 .practice-scene-heading{font-size:12px;gap:8px}
+.practice-teaching-note{font-size:11px;color:#adba98;margin:7px 0}
+.practice-v275 .practice-instructions h3{font-size:24px;margin:8px 0}
+.practice-v275 .practice-instructions>p{font-size:13px;line-height:1.7}
+.practice-v275 .practice-live-message{min-height:3em;margin:14px 0;background:#10170e;border-left:3px solid #9fb77b;padding:10px 12px;font-size:13px}
+.practice-v275 .practice-error{border-color:#d18462;color:#f1bc9e}
+.practice-quick-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.practice-quick-tools button{display:flex;align-items:center;gap:4px;font-size:12px;min-height:35px;padding:5px 8px;background:#283420;border:1px solid #708457;color:#e1e7d1;cursor:pointer}
+.practice-quick-tools button[aria-pressed=true]{border-color:#d2e69e;background:#485c32}
+.practice-soft-warning{background:#493b23;border:1px solid #ac8d50;padding:8px 10px;font-size:12px;margin:8px 0}
+.practice-workbench{min-width:0;background:#141d12;border:1px solid #596b45;padding:10px;margin:16px 0}
+.practice-workbench .inventory-tabs{display:flex;gap:3px;margin-bottom:12px}
+.practice-workbench .inventory-tabs button{flex:1;min-width:0;padding:6px 2px;cursor:pointer}
+.practice-workbench .inventory-tabs button[aria-selected=true]{background:#617844}
+.practice-workbench .physical-backpack{padding:4px!important;border:0!important;margin:0!important}
+.practice-workbench .bag-slots{grid-template-columns:repeat(9,minmax(0,1fr))}
+.practice-market input,.practice-market select{width:100%;background:#172214;border:1px solid #7d8b64;padding:6px;color:#e1e7d1}
+.practice-market form{display:grid;gap:7px;margin-bottom:14px}
+.practice-market label{font-size:12px;display:block}
+.practice-market button,.practice-structure-controls button,.practice-region-links button{padding:6px 8px;background:#35492a;border:1px solid #819968;color:#e2edcf;cursor:pointer}
+.practice-market .listing{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid #52603d}
+.practice-market .listing>div{flex:1}.practice-market small{display:block;font-size:11px}
+.practice-role-switch{display:flex;gap:8px}.practice-role-switch button[aria-pressed=true]{background:#678343}
+.practice-sale{padding:8px;background:#344c25}.practice-players{background:#26351f;padding:10px;font-size:13px}
+.practice-region-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+.practice-structure-controls{display:flex;gap:8px;align-items:end;margin:8px 0;font-size:12px}
+.practice-structure-controls select{display:block;width:100%;background:#273620;color:white;padding:6px}
+.practice-v275 .practice-scan{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none}
+.practice-v275 .practice-objectives{font-size:13px;gap:8px;padding-left:20px}
+.practice-v275 .practice-complete{padding:12px;border:1px solid #92b56a;background:#304725;font-size:13px}
+.audio-dock.audio-dock--practice{position:relative;inset:auto;margin:16px auto 28px;max-width:calc(100% - 24px)}
+body:has(.practice-modal) .audio-dock{display:none}
+.practice-combat{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px;margin:10px 0;border:1px solid #8b9766;font-size:13px}
+@media(max-width:900px){.practice-v275{grid-template-columns:minmax(0,1fr) minmax(260px,310px);gap:18px;padding:20px}.practice-v275 .held-item-label>span{display:none}}
+@media(max-width:760px){.practice-v275{grid-template-columns:1fr;padding:18px 12px}.practice-v275 .practice-scene,.practice-v275 .practice-instructions{max-width:540px;width:100%;margin:auto}.practice-v275 .practice-instructions{padding:0}.practice-v275 .practice-grid .rail-gate{font-size:8px}.practice-v275 .physical-slots{gap:2px}.practice-v275 .practice-frame-guide{font-size:8px}.practice-v275 .rail-controls{font-size:10px}.practice-v275 .rail-controls select{max-width:100px}}

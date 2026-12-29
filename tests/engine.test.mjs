@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorld, join, tick, act, view} from './helpers/legacy-engine.mjs';
-import {WORLD_SCHEMA_VERSION,DAY, HOUR, PICKS, RECIPES, CATALOG, ENCHANTMENTS, PORTAL_CAPACITY, POST_DRAGON_REWARD} from '../game/config.mjs';
+import {WORLD_SCHEMA_VERSION, DAY, HOUR, EXPLOSION_FUSE_MS, WEB_MS, TIME_TRAP_MS, PICKS, RECIPES, CATALOG, ENCHANTMENTS, PORTAL_CAPACITY, POST_DRAGON_REWARD} from '../game/config.mjs';
 import {LEGACY_LAYER_SINGLE_CAPS} from '../game/economy.mjs';
 
 const NOW = Date.UTC(2026, 10, 22, 12);
@@ -72,8 +72,9 @@ function allMoneyIsInteger(world) {
   }
 }
 
-test('world has one 24-hour round and joining twice does not replenish resources', () => {
+test('world has one 24-game-hour round and joining twice does not replenish resources', () => {
   const world = createWorld({now:NOW, seed:11, id:'join-round'});
+  assert.equal(world.gameHourMs, HOUR);
   assert.equal(world.endsAt - world.startedAt, DAY);
   join(world, {id:'alice', name:'阿矿'}, NOW);
   const p = world.players.alice;
@@ -155,12 +156,13 @@ test('crafting has one recipe, consumes exact materials, and rejects insufficien
   assert.equal(player.inventory.stick, 1);
 });
 
-test('wood and stone picks can mine middle layers but cannot mine deep layers', () => {
+test('only stone among the starting picks can mine middle layers, neither can mine deep layers', () => {
   for (const type of ['wood_pickaxe','stone_pickaxe']) {
     const {world, player, region} = fixture();
     equip(player, type, 10);
     region.depth = 1;
-    mine(world, player.id, 1, 1);
+    if(type==='wood_pickaxe')assert.throws(()=>mine(world,player.id,1,1),/中层/);
+    else mine(world, player.id, 1, 1);
     region.depth = 2;
     const remaining = player.tools[0].durability;
     assert.throws(() => mine(world, player.id, 2, 2));
@@ -197,14 +199,12 @@ test('gold and diamond return the correct sticks when they break in each dimensi
   }
 });
 
-test('every last pick requires confirmation and its exhaustion settles the run', () => {
+test('the final pick shows one remaining strike and settles after that strike', () => {
   const {world, player, region} = fixture();
   equip(player, 'wood_pickaxe', 1);
   tileAt(region, 1, 1).outcome = {kind:'stick',quantity:10,amount:0};
-  assert.throws(() => act(world, player.id, {type:'mine', x:1, y:1}, NOW));
-  assert.equal(tileAt(region, 1, 1).dug, false);
-  assert.equal(player.tools.length, 1);
-  mine(world, player.id, 1, 1);
+  assert.equal(view(world,player.id,NOW).warning.lastPick,true);
+  act(world, player.id, {type:'mine',x:1,y:1}, NOW);
   assert.equal(player.status, 'settled');
   assert.ok(player.balance > 0);
   assert.equal(player.tools.length, 0);
@@ -428,7 +428,7 @@ test('large-wallet TNT remains percentage-driven and nether does not amplify its
     assert.equal(message,'引信燃起！');
     assert.equal(player.notices.at(-1).text,message);
     assert.equal(player.balance,100000,'TNT must wait for its fuse');
-    tick(world,NOW+4000);
+    tick(world,NOW+1000+EXPLOSION_FUSE_MS);
     assert.equal(player.balance, 80000);
     assert.equal(player.status, 'active');
     allMoneyIsInteger(world);
@@ -444,27 +444,40 @@ test('one activated shield blocks one TNT blast and cannot block the next', () =
   mine(world, player.id, 1, 1, NOW + 1000);
   assert.equal(player.balance, 100000);
   assert.equal(player.shield, 1);
-  tick(world,NOW+4000);
+  tick(world,NOW+1000+EXPLOSION_FUSE_MS);
   assert.equal(player.shield, 0);
   mine(world, player.id, 2, 1, NOW + 5000);
-  tick(world,NOW+8000);
+  tick(world,NOW+5000+EXPLOSION_FUSE_MS);
   assert.equal(player.balance, 80000);
 });
 
-test('web immobilizes for exactly 15 seconds and an equipped shield prevents it', () => {
+test('web locks mining until the exact expiry and an equipped shield prevents it', () => {
   const {world, player, region} = fixture();
+  const hitAt = NOW + 1000, webUntil = hitAt + WEB_MS;
   tileAt(region, 1, 1).outcome = {kind:'web'};
-  mine(world, player.id, 1, 1, NOW + 1000);
-  assert.equal(player.webUntil, NOW + 16000);
-  assert.throws(() => mine(world, player.id, 2, 1, NOW + 15999));
-  mine(world, player.id, 2, 1, NOW + 16001);
-  assert.equal(visibleTile(world,player.id,1,1,NOW+16001).revealed.kind,'web');assert.equal(visibleTile(world,player.id,1,1,NOW+16001).revealed.expired,true);
+  mine(world, player.id, 1, 1, hitAt);
+  assert.equal(player.webUntil, webUntil);
+  assert.throws(() => mine(world, player.id, 2, 1, webUntil - 1), /束缚/);
+  mine(world, player.id, 2, 1, webUntil);
+  const trace = visibleTile(world, player.id, 1, 1, webUntil).revealed;
+  assert.equal(trace.kind, 'web');
+  assert.equal(trace.expired, true);
   player.inventory.shield = 1;
-  act(world, player.id, {type:'shield'}, NOW + 17000);
+  act(world, player.id, {type:'shield'}, webUntil + 1000);
   tileAt(region, 3, 1).outcome = {kind:'web'};
-  mine(world, player.id, 3, 1, NOW + 18000);
-  assert.ok(player.webUntil <= NOW + 18000);
+  mine(world, player.id, 3, 1, webUntil + 2000);
+  assert.equal(player.webUntil, webUntil);
   assert.equal(player.shield, 0);
+});
+
+test('a time trap blocks mining until its own deadline', () => {
+  const {world, player, region} = fixture();
+  const hitAt = NOW + 1000, trapUntil = hitAt + TIME_TRAP_MS;
+  tileAt(region, 1, 1).trap = {tier:3, ownerId:'rival', placedAt:NOW};
+  mine(world, player.id, 1, 1, hitAt);
+  assert.equal(player.webUntil, trapUntil);
+  assert.throws(() => mine(world, player.id, 2, 1, trapUntil - 1), /束缚/);
+  mine(world, player.id, 2, 1, trapUntil);
 });
 
 test('lava has immediate loss, burns only on later excavation, and water extinguishes it', () => {
@@ -582,7 +595,7 @@ test('the first pearl is delivered by the promised attempt and no region creates
     region.pearlAttempts = 0;
     region.firstPearlAt = firstAt;
     for (let n = 1; n <= 100; n++) {
-      mine(world, player.id, (n-1)%10, Math.floor((n-1)/10), NOW + n*1000);
+      mine(world, player.id, (n-1)%10, Math.floor((n-1)/10), NOW + n*EXPLOSION_FUSE_MS);
       if (n < firstAt) assert.equal(player.pearlDiscoveries, 0);
       if (n === firstAt) assert.equal(player.pearlDiscoveries, 1);
       assert.ok(region.pearlCount <= 5);
@@ -604,7 +617,7 @@ test('end-unlock halves pearl-eligible excavations instead of bypassing the five
     region.pearlCount = 0;
     region.pearlAttempts = 0;
     region.firstPearlAt = 999;
-    for (let n = 0; n < 20; n++) mine(world,player.id,n%10,Math.floor(n/10),NOW+(n+1)*1000);
+    for (let n = 0; n < 20; n++) mine(world,player.id,n%10,Math.floor(n/10),NOW+(n+1)*EXPLOSION_FUSE_MS);
     eligible += region.pearlAttempts;
     assert.equal(region.pearlCount, 0);
   }
@@ -831,7 +844,7 @@ test('damage-reduction and immunity enchantments apply to the promised events', 
   player.enchants = {blast_guard:1,fire_resistance:1,web_guard:1,lava_guard:1};
   tileAt(region,1,1).outcome = {kind:'tnt',percent:20};
   mine(world,player.id,1,1,NOW+1000);
-  tick(world,NOW+4000);
+  tick(world,NOW+1000+EXPLOSION_FUSE_MS);
   assert.equal(player.balance,86000);
   tileAt(region,8,8).outcome = {kind:'lava',amount:1000,burnDamage:100,burnSteps:3};
   mine(world,player.id,8,8,NOW+5000);
@@ -911,7 +924,7 @@ test('legacy levels cap at 100, the first capped miner gets one achievement, and
   assert.equal(player.balance,before+246);
 });
 
-test('dragon stages change at 0.5, 2.5, 4.5 and 8.5 hours with online debits applied only once', () => {
+test('dragon stages change at 0.5, 2.5, 4.5 and 8.5 game hours with online debits applied only once', () => {
   const {world,player} = fixture();
   const offline = second(world);
   world.endUnlocked = true;
@@ -940,6 +953,7 @@ test('dragon stage boundaries preserve prior damage and do not activate early', 
   world.endUnlocked = true;
   world.dragon.unlockedAt = NOW;
   world.dragon.hp = 250;
+  assert.equal(view(world, null, NOW).world.dragon.nextStageAt, NOW + .5 * HOUR);
   tick(world,NOW+.5*HOUR-1);
   assert.equal(world.dragon.stage,0);
   assert.equal(world.dragon.hp,250);
@@ -953,7 +967,30 @@ test('dragon stage boundaries preserve prior damage and do not activate early', 
   assert.equal(world.dragon.hp,1250);
 });
 
-test('the round 12-hour rule applies before End unlock and late unlock starts the dragon at 150%', () => {
+test('saves without a game clock keep their original dragon, penalty and round deadlines', () => {
+  const {world} = fixture();
+  const oldHour = 3_600_000, penaltyAt = NOW + 12 * oldHour;
+  delete world.gameHourMs;
+  world.endsAt = NOW + 24 * oldHour;
+  tick(world, NOW + 12 * HOUR);
+  assert.equal(world.rewardPenalty, 0);
+  world.endUnlocked = true;
+  world.dragon.unlockedAt = penaltyAt - .5 * oldHour;
+  tick(world, penaltyAt - 1);
+  assert.equal(world.rewardPenalty, 0);
+  assert.equal(world.dragon.stage, 0);
+  assert.equal(view(world, null, penaltyAt - 1).world.dragon.nextStageAt, penaltyAt);
+  tick(world, penaltyAt);
+  assert.equal(world.status, 'active');
+  assert.equal(world.rewardPenalty, .5);
+  assert.equal(world.dragon.stage, 1);
+  tick(world, NOW + 24 * oldHour - 1);
+  assert.equal(world.status, 'active');
+  tick(world, NOW + 24 * oldHour);
+  assert.equal(world.status, 'ended');
+});
+
+test('the round rule at 12 game hours applies before End unlock and late unlock starts the dragon at 150%', () => {
   const {world} = fixture();
   tick(world,NOW+12*HOUR-1);
   assert.equal(world.rewardPenalty,0);
@@ -1069,14 +1106,12 @@ test('a locked post-dragon world cannot create its first new nether region throu
   assert.equal(player.regionId,region.id);
 });
 
-test('bankruptcy warnings require confirmation and losing the final cents automatically settles', () => {
+test('bankruptcy warnings are passive and losing the final cents automatically settles', () => {
   const {world,player,region}=fixture();
   player.balance=50;
   tileAt(region,1,1).outcome={kind:'lava',amount:1000,burnDamage:100,burnSteps:3};
   assert.equal(view(world,player.id,NOW).warning.bankruptRisk,true);
-  assert.throws(()=>act(world,player.id,{type:'mine',x:1,y:1},NOW+1000));
-  assert.equal(player.balance,50);
-  mine(world,player.id,1,1,NOW+2000);
+  act(world,player.id,{type:'mine',x:1,y:1},NOW+1000);
   assert.equal(player.status,'settled');
   assert.equal(player.balance,0);
   assert.equal(player.settlement.amount,0);
@@ -1129,12 +1164,14 @@ test('hitting zero from a trap or existing burn cannot be rescued by the same bl
   }
 });
 
-test('24-hour expiry settles every active player once', () => {
+test('expiry at 24 game hours settles every active player once', () => {
   const {world, player} = fixture();
   const bob = second(world);
   player.balance = 1234;
   bob.balance = 2345;
-  tick(world, NOW + DAY + 1);
+  tick(world, NOW + DAY - 1);
+  assert.equal(world.status, 'active');
+  tick(world, NOW + DAY);
   assert.equal(world.status, 'ended');
   assert.equal(player.status, 'settled');
   assert.equal(bob.status, 'settled');

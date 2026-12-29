@@ -2,7 +2,7 @@ import {miningCredit} from '../game/economy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorld,join,act,tick,view,migrateWorld} from './helpers/legacy-engine.mjs';
-import {WORLD_SCHEMA_VERSION,BIOME_RISKS} from '../game/config.mjs';
+import {WORLD_SCHEMA_VERSION,BIOME_RISKS,EXPLOSION_FUSE_MS,WEB_MS} from '../game/config.mjs';
 import {testDatabase} from './d1-fixture.mjs';
 import {handleGameRequest} from '../game/http.mjs';
 import {loadRoom,saveRoom} from '../game/storage.mjs';
@@ -16,7 +16,8 @@ function fixture(seed=2203){
  for(const t of r.tiles)Object.assign(t,{dug:false,bedrock:false,material:'stone',outcome:{kind:'iron',quantity:2,amount:137},revealed:null,secondaryTnt:null,bonusItems:[],torch:null,trap:null,lava:null,deployment:null});
  return {w,p,r};
 }
-function mine(f,x=0,y=0,at=NOW+1000){f.w.rng=0x12345678;return act(f.w,f.p.id,{type:'mine',x,y,confirm:true},at);}
+const MINE_AT=NOW+1000;
+function mine(f,x=0,y=0,at=MINE_AT){f.w.rng=0x12345678;return act(f.w,f.p.id,{type:'mine',x,y,confirm:true},at);}
 function addRegion(f,id,gx,gy,dimension='overworld'){const r=clone(f.r);Object.assign(r,{id,gx,gy,depth:Math.max(0,gy),dimension,monsters:[],portals:[],lavaFields:[]});f.w.regions[id]=r;return r;}
 function clear(r,x,y){const t=r.tiles[y*10+x];Object.assign(t,{dug:true,outcome:null,secondaryTnt:null,revealed:{kind:'iron',name:'铁锭',quantity:2,amount:137,by:'矿工甲',at:NOW,collection:{claimed:true,rewardKind:'iron',rewardQuantity:2}}});return t;}
 
@@ -25,9 +26,10 @@ test('ore-backed TNT pays the ore first, explodes exactly once in its tile, and 
  t.secondaryTnt={kind:'tnt',percent:20};const before=f.p.balance,other=b.balance,reward=miningCredit(137,f.r);mine(f);
  assert.equal(f.p.balance,before+reward);assert.equal(f.p.inventory.iron,2);assert.equal(t.revealed.kind,'iron');assert.equal(t.revealed.keepsReward,true);
  assert.equal(f.w.explosions.length,1);const e=f.w.explosions[0];assert.equal(e.type,'tnt');assert.equal(e.x,0);assert.equal(e.y,0);
- tick(f.w,NOW+3999);assert.equal(f.p.balance,before+reward);tick(f.w,NOW+4000);
+ const explodeAt=MINE_AT+EXPLOSION_FUSE_MS;assert.equal(e.explodeAt,explodeAt);
+ tick(f.w,explodeAt-1);assert.equal(f.p.balance,before+reward);tick(f.w,explodeAt);
  const after=before+reward-Math.round((before+reward)*.2);assert.equal(f.p.balance,after);assert.equal(b.balance,other);assert.equal(t.revealed.kind,'iron');assert.equal(t.revealed.collection.rewardQuantity,2);
- assert.equal(t.revealed.explodedAt,NOW+4000);tick(f.w,NOW+6000);assert.equal(f.p.balance,after);
+ assert.equal(t.revealed.explodedAt,explodeAt);tick(f.w,explodeAt+2000);assert.equal(f.p.balance,after);
  assert.deepEqual(f.p.balanceEvents.map(e=>[e.delta,e.cause]),[[reward,'铁锭'],[-Math.round((before+reward)*.2),'TNT']]);
  assert.throws(()=>mine(f,0,0,NOW+7000),/已经开奖/);
 });
@@ -50,11 +52,11 @@ test('scouting alone can privately reveal the TNT behind a reward and does not e
 });
 
 test('a used web and triggered player trap remain public spent traces without repeating their penalty',()=>{
- const f=fixture();f.r.tiles[0].outcome={kind:'web'};mine(f);assert.equal(f.p.webUntil,NOW+16000);
- const web=view(f.w,f.p.id,NOW+17000).region.tiles[0].revealed;assert.equal(web.kind,'web');assert.equal(web.expired,true);
- f.r.tiles[1].trap={tier:1,ownerId:'rival',placedAt:NOW};const before=f.p.balance;mine(f,1,0,NOW+17000);
- const receipt=view(f.w,f.p.id,NOW+17000).region.tiles[1].revealed;assert.equal(receipt.trapTriggered.kind,'trap1');assert.equal(receipt.trapTriggered.spent,true);assert.equal(f.p.balance,before-237+miningCredit(137,f.r));
- tick(f.w,NOW+20000);assert.equal(f.p.balance,before-237+miningCredit(137,f.r));assert.equal(f.r.tiles[1].trap,null);
+ const f=fixture(),webUntil=MINE_AT+WEB_MS;f.r.tiles[0].outcome={kind:'web'};mine(f);assert.equal(f.p.webUntil,webUntil);
+ const web=view(f.w,f.p.id,webUntil).region.tiles[0].revealed;assert.equal(web.kind,'web');assert.equal(web.expired,true);
+ f.r.tiles[1].trap={tier:1,ownerId:'rival',placedAt:NOW};const before=f.p.balance;mine(f,1,0,webUntil);
+ const receipt=view(f.w,f.p.id,webUntil).region.tiles[1].revealed;assert.equal(receipt.trapTriggered.kind,'trap1');assert.equal(receipt.trapTriggered.spent,true);assert.equal(f.p.balance,before-237+miningCredit(137,f.r));
+ tick(f.w,webUntil+3000);assert.equal(f.p.balance,before-237+miningCredit(137,f.r));assert.equal(f.r.tiles[1].trap,null);
 });
 
 test('all discovered same-world regions are preloaded with redacted tiles and connected distant travel is free',()=>{
@@ -78,8 +80,8 @@ test('shield acquisitions arm immediately while deliberately stowed shields stay
  const f=fixture();f.p.inventory.iron=8;f.p.inventory.stick=8;act(f.w,f.p.id,{type:'craft',item:'shield',quantity:3},NOW+10);
  assert.equal(f.p.shield,3);assert.equal(f.p.inventory.shield,undefined);
  act(f.w,f.p.id,{type:'shield',mode:'stow',quantity:2},NOW+20);assert.equal(f.p.shield,1);assert.equal(f.p.inventory.shield,2);
- f.r.tiles[0].secondaryTnt={kind:'tnt',percent:20};mine(f);tick(f.w,NOW+4000);assert.equal(f.p.shield,0);assert.equal(f.p.inventory.shield,2);
- const before=f.p.balance;f.r.tiles[1].secondaryTnt={kind:'tnt',percent:20};mine(f,1,0,NOW+5000);tick(f.w,NOW+8000);assert.ok(f.p.balance<before);assert.equal(f.p.inventory.shield,2);
+ f.r.tiles[0].secondaryTnt={kind:'tnt',percent:20};mine(f);tick(f.w,MINE_AT+EXPLOSION_FUSE_MS);assert.equal(f.p.shield,0);assert.equal(f.p.inventory.shield,2);
+ const before=f.p.balance,secondAt=NOW+5000;f.r.tiles[1].secondaryTnt={kind:'tnt',percent:20};mine(f,1,0,secondAt);tick(f.w,secondAt+EXPLOSION_FUSE_MS);assert.ok(f.p.balance<before);assert.equal(f.p.inventory.shield,2);
  act(f.w,f.p.id,{type:'shield',mode:'equip',quantity:1},NOW+8010);assert.equal(f.p.shield,1);assert.equal(f.p.inventory.shield,1);
  act(f.w,f.p.id,{type:'craft',item:'shield'},NOW+8020);assert.equal(f.p.shield,2);assert.equal(f.p.inventory.shield,1);
  const state=view(f.w,f.p.id,NOW+8020).self;assert.equal(state.shieldStored,1);assert.equal(state.shield,2);
@@ -105,7 +107,7 @@ test('depth reward and hazard profiles rise while middle geology can continue be
  f.r.depth=3;f.r.gy=3;f.r.stratum='middle';const middle=view(f.w,f.p.id,NOW).region.risk;
  assert.ok(middle.tnt>shallow.tnt&&middle.oreTnt>shallow.oreTnt);
  assert.equal(Object.hasOwn(middle,'rewardMultiplier'),false);
- f.p.tools=[{id:'wood',type:'wood_pickaxe',durability:10,maxDurability:10,enchants:{}}];f.p.equippedToolId='wood';mine(f);assert.equal(f.r.tiles[0].dug,true);
+ f.p.tools=[{id:'wood',type:'wood_pickaxe',durability:10,maxDurability:10,enchants:{}}];f.p.equippedToolId='wood';assert.throws(()=>mine(f),/中层/);f.p.tools[0].type='stone_pickaxe';mine(f);assert.equal(f.r.tiles[0].dug,true);
  f.r.stratum='deep';assert.throws(()=>mine(f,1,0,NOW+2000),/深层/);
 });
 
@@ -146,17 +148,19 @@ test('HTTP retry and two-player contention award a stacked TNT ore exactly once 
   const snapshot=await loadRoom(db,'v23-race'),w=clone(snapshot.world),r=w.regions[w.startRegionId];r.lavaFields=[];r.pearlCount=5;
   Object.assign(r.tiles[0],{outcome:{kind:'iron',quantity:2,amount:137},secondaryTnt:{kind:'tnt',percent:20},bonusItems:[],dug:false,bedrock:false});w.rng=0x12345678;
   assert.equal((await saveRoom(db,'v23-race',snapshot,w,NOW)).saved,true);
-  const action={type:'mine',x:0,y:0,confirm:true};const results=await Promise.all([request(db,{cookie:a.cookie,action,requestId:'alpha-dig-v23',now:NOW+1000}),request(db,{cookie:b.cookie,action,requestId:'bravo-dig-v23',now:NOW+1000})]);
+  const action={type:'mine',x:0,y:0,confirm:true};const results=await Promise.all([request(db,{cookie:a.cookie,action,requestId:'alpha-dig-v23',now:MINE_AT}),request(db,{cookie:b.cookie,action,requestId:'bravo-dig-v23',now:MINE_AT})]);
   const winner=results.find(v=>v.status===200),loser=results.find(v=>v.status!==200);assert.ok(winner&&loser);assert.equal(winner.data.state.region.tiles[0].revealed.kind,'iron');assert.equal(winner.data.state.events.filter(e=>e.type==='tnt').length,1);
-  const i=results.indexOf(winner),cookie=i===0?a.cookie:b.cookie,requestId=i===0?'alpha-dig-v23':'bravo-dig-v23';const retry=await request(db,{cookie,action,requestId,now:NOW+2000});assert.equal(retry.status,200);assert.equal(retry.data.repeated,true);
-  const after=await request(db,{cookie,now:NOW+4000}),again=await request(db,{cookie,now:NOW+5000});assert.equal(after.data.state.self.balance,again.data.state.self.balance);assert.equal(after.data.state.region.tiles[0].revealed.kind,'iron');assert.equal(after.data.state.self.balanceEvents.filter(e=>e.cause==='TNT').length,1);
+  const explodeAt=MINE_AT+EXPLOSION_FUSE_MS;
+  const i=results.indexOf(winner),cookie=i===0?a.cookie:b.cookie,requestId=i===0?'alpha-dig-v23':'bravo-dig-v23';const retry=await request(db,{cookie,action,requestId,now:explodeAt-1});assert.equal(retry.status,200);assert.equal(retry.data.repeated,true);
+  assert.equal(retry.data.state.self.balance,winner.data.state.self.balance);
+  const after=await request(db,{cookie,now:explodeAt}),again=await request(db,{cookie,now:explodeAt+1000});assert.equal(after.data.state.self.balance,again.data.state.self.balance);assert.equal(after.data.state.region.tiles[0].revealed.kind,'iron');assert.equal(after.data.state.self.balanceEvents.filter(e=>e.cause==='TNT').length,1);
  }finally{db.close();}
 });
 
 
-test('bankruptcy warning covers stacked public hazard ceilings and outstanding fuses without inspecting hidden contents',()=>{
+test('bankruptcy hint uses the seven emerald threshold while public risk estimates include fuses',()=>{
  const f=fixture();f.p.balance=2500;f.p.burn={steps:2,damage:127,stacks:1};
- const before=view(f.w,f.p.id,NOW).warning;assert.equal(before.bankruptRisk,true);assert.ok(before.worstLoss>=1691*1.2+127+2500*.14+2500*.23);
+ const before=view(f.w,f.p.id,NOW).warning;assert.equal(before.bankruptRisk,false);assert.ok(before.worstLoss>=1691*1.2+127+2500*.14+2500*.23);
  const copyBefore=clone(before);for(const t of f.r.tiles){t.outcome={kind:'water'};t.secondaryTnt=null;}assert.deepEqual(view(f.w,f.p.id,NOW).warning,copyBefore);
  f.p.burn=null;f.r.tiles[0].outcome={kind:'iron',quantity:2,amount:137};f.r.tiles[0].secondaryTnt={kind:'tnt',percent:20};mine(f);
  const event=f.w.explosions[0],withFuse=view(f.w,f.p.id,NOW+1000).warning;event.status='defused';const noFuse=view(f.w,f.p.id,NOW+1000).warning;

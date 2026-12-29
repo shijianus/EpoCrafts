@@ -157,7 +157,7 @@ test('settlement retires cargo once and releases one empty public car without re
   assert.equal(other.inventory.minecart,1);assert.equal(f.r.carts.length,0);assert.equal(f.w.settlements.filter(s=>s.playerId===f.p.id).length,1);
 });
 
-test('rails reject physical blockages while a side-mounted torch stays compatible with train movement',()=>{
+test('rails reject physical blockages and torch placement on the track',()=>{
   for(const obstacle of ['water','stone','portal','bedrock']){
     const f=fixture(),cart=railway(f,[[1,1],[2,1],[3,1]]),middle=tile(f.r,2,1);
     if(obstacle==='water')middle.revealed={kind:'water'};
@@ -167,8 +167,8 @@ test('rails reject physical blockages while a side-mounted torch stays compatibl
     assert.throws(()=>act(f.w,f.p.id,{type:'cart',mode:'start',cartId:cart.id},NOW+100),/孤立铁轨/);assert.equal(cart.moving,false);assert.equal(view(f.w,f.p.id,NOW+100).region.tiles[12].rail,undefined);
   }
   const f=fixture(),cart=railway(f,[[1,1],[2,1],[3,1]]);f.p.inventory.torch=1;
-  act(f.w,f.p.id,{type:'torch',x:2,y:1},NOW+30);act(f.w,f.p.id,{type:'cart',mode:'start',cartId:cart.id},NOW+100);tick(f.w,NOW+100+CART_STEP_MS*2);
-  assert.deepEqual([cart.x,cart.y],[3,1]);assert.ok(tile(f.r,2,1).torch);assert.equal(tile(f.r,2,1).deployment.kind,'rail');
+  assert.throws(()=>act(f.w,f.p.id,{type:'torch',x:2,y:1},NOW+30),/铁轨/);act(f.w,f.p.id,{type:'cart',mode:'start',cartId:cart.id},NOW+100);tick(f.w,NOW+100+CART_STEP_MS*2);
+  assert.deepEqual([cart.x,cart.y],[3,1]);assert.ok(!tile(f.r,2,1).torch);assert.equal(tile(f.r,2,1).deployment.kind,'rail');
 });
 
 async function request(db,{action,cookie='',now=NOW,requestId=crypto.randomUUID()}={}){

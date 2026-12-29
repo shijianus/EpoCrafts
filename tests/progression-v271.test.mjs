@@ -9,13 +9,13 @@ import {RECIPES,STRUCTURES,CATALOG,WORLD_SCHEMA_VERSION} from '../game/config.mj
 
 const NOW=Date.UTC(2026,11,3,18);
 let sequence=0;
-// These tests intentionally use production createWorld defaults. Controlled
+// These tests exercise the historical 2.7.1 progression rules. Controlled
 // inventories/tiles isolate one rule; no legacy policy helper is imported.
 function fixture(seed=`progression-${++sequence}`){
-  const w=createWorld({now:NOW,seed,id:String(seed)}),p=join(w,{id:'miner',name:'进度矿工'},NOW);
+  const w=createWorld({now:NOW,seed,id:String(seed),refinedExpedition:false}),p=join(w,{id:'miner',name:'进度矿工'},NOW);
   assert.equal(w.economyPolicyVersion,PROGRESSION_VERSION);
   const f={w,p,r:w.regions[p.regionId],at:NOW};
-  f.act=(action)=>act(w,p.id,action,f.at+=400);
+  f.act=(action)=>act(w,p.id,action,f.at+=action.type==='mine'?3100:400);
   return f;
 }
 function regionAt(f,depth,{dimension='overworld',gx=0,gy=depth,structure=false}={}){
@@ -236,7 +236,7 @@ test('zero tools remains playable when ordinary blocks, coupons, a recipe or aff
     if(method==='blocks')f.p.inventory.dirt=3;
     if(method==='coupons')f.p.supplyCredits.shallow=3;
     if(method==='craft')f.p.inventory.stick=2;
-    if(method==='shop')f.p.balance=238;
+    if(method==='shop')f.p.balance=CATALOG.find(offer=>offer.item==='wood_pickaxe').price+1;
     tick(f.w,f.at+=400);assert.equal(f.p.status,'active',method);assert.equal(view(f.w,f.p.id,f.at).progression.next.target,'recycle');
     if(method==='blocks')f.act({type:'recycle',item:'dirt',quantity:3});
     if(method==='blocks'||method==='coupons')f.act({type:'supply',offerId:'shallow_wood'});
@@ -346,7 +346,9 @@ test('existing active worlds without the policy marker retain legacy progression
   f.w.schemaVersion=WORLD_SCHEMA_VERSION-1;f.r.generationVersion=7;delete f.r.geology;
   const state={rng:f.w.rng,balance:f.p.balance,inventory:structuredClone(f.p.inventory),tiles:structuredClone(f.r.tiles),endSchedule:[...f.w.endGate.schedule]};
   assert.equal(migrateWorld(f.w,NOW+100),true);assert.equal(isProgressionWorld(f.w),false);assert.equal(f.w.economyPolicyVersion,undefined);
-  assert.equal(view(f.w,f.p.id,NOW+100).recipes.length,RECIPES.length);assert.equal(view(f.w,f.p.id,NOW+100).progression,null);assert.equal(view(f.w,f.p.id,NOW+100).recycling.unlocked,false);
+  const legacyRecipes=RECIPES.filter(recipe=>!recipe.id.match(/_(helmet|chestplate|leggings|boots)$/));
+  assert.deepEqual(view(f.w,f.p.id,NOW+100).recipes,legacyRecipes);
+  assert.equal(view(f.w,f.p.id,NOW+100).progression,null);assert.equal(view(f.w,f.p.id,NOW+100).recycling.unlocked,false);
   assert.equal(permitsGeology(f.w,f.r,'lava'),true);assert.equal(permitsGeology(f.w,f.r,'obsidian'),true);
   assert.deepEqual({rng:f.w.rng,balance:f.p.balance,inventory:f.p.inventory,tiles:f.r.tiles,endSchedule:f.w.endGate.schedule},state);
   const before=balances(f);assert.throws(()=>f.act({type:'recycle',item:'stone',quantity:1}),/旧版规则/);assert.deepEqual(balances(f),before);
@@ -397,6 +399,8 @@ test('crafting, placement/retrieval, escrow cancellation and cart round trips ca
   assert.deepEqual(originCounts(f,'stone'),{shallow:2,deep:4});
   f.act({type:'list',item:'stone',quantity:1,price:59});f.act({type:'cancel',listingId:f.w.market[0].id});
   assert.deepEqual(originCounts(f,'stone'),{shallow:2,deep:4});
+  // An existing freight line retains its saved cargo controls after upgrade.
+  r.tiles[r.size].deployment={kind:'rail',ownerId:f.p.id};
   f.p.inventory.rail=2;f.p.inventory.minecart=1;f.act({type:'place',item:'rail',x:1,y:1});f.act({type:'place',item:'rail',x:2,y:1});f.act({type:'cart',mode:'place',x:1,y:1});
   const cart=r.carts[0],beforeCount=f.p.inventory.stone;
   for(let i=0;i<3;i++){

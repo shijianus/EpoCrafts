@@ -1,0 +1,263 @@
+{
+  "applicationVersion": "2.7.5",
+  "startedAt": "2026-12-08T04:55:05.816Z",
+  "testedAt": "2026-12-08T04:55:19.006Z",
+  "seed": 27501,
+  "fixture": false,
+  "clock": "Injected monotonic clock, production actions and public-only mining strategy; no wall-clock duration claim.",
+  "scope": "Fresh normal join → shallow/middle/deep → constructed Nether gate → 12 eyes and 3 surveyed Nether regions → stronghold gate → End → paid weapon → dragon defeat → post-dragon mining → whole-world settlement.",
+  "exploration": {
+    "seed": 27501,
+    "strategy": "screened",
+    "mode": "solo",
+    "targetLayer": "end",
+    "opportunities": 10,
+    "startingBalance": 3673,
+    "opened": 422,
+    "layerOpened": 10,
+    "reached": [
+      "shallow",
+      "middle",
+      "deep",
+      "nether",
+      "end"
+    ],
+    "final": 75918,
+    "points": 0,
+    "completed": true,
+    "bankrupt": false,
+    "thresholdReached": false,
+    "totalEarned": 258469,
+    "totalLost": 174152,
+    "expenses": 12072,
+    "actions": 1925,
+    "actionCounts": {
+      "mine": 422,
+      "torch": 315,
+      "retrieve": 279,
+      "travel": 32,
+      "craft": 172,
+      "scope": 36,
+      "recycle": 274,
+      "supply": 139,
+      "equip": 222,
+      "bucket": 18,
+      "buy": 6,
+      "portal": 1,
+      "ignite": 1,
+      "enter": 2,
+      "return": 1,
+      "open_end": 1,
+      "enchant": 4
+    },
+    "endedAt": 1796293890100,
+    "minutes": 31.501666666666665,
+    "torchPlacements": 315,
+    "scopeUses": 36,
+    "craftedTools": 114,
+    "purchasedTools": 6,
+    "recycledTools": 139,
+    "recycledBlocks": 459,
+    "regionsMined": 34,
+    "netherEyes": 12,
+    "errors": []
+  },
+  "combat": [
+    {
+      "action": {
+        "type": "weapon",
+        "key": "bow"
+      },
+      "message": "已兑换附弦弓；主动击杀首个怪物会解锁等级与更多怪物。",
+      "balance": 73971,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 46 伤害；反击扣除 0.00 绿宝石。",
+      "balance": 73971,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 50 伤害；反击扣除 0.00 绿宝石。",
+      "balance": 73971,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 46 伤害；反击扣除 2.68 绿宝石。",
+      "balance": 73703,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 48 伤害；反击扣除 2.23 绿宝石。",
+      "balance": 73480,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 48 伤害；反击扣除 1.63 绿宝石。",
+      "balance": 73317,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 49 伤害；反击扣除 2.36 绿宝石。",
+      "balance": 73081,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 52 伤害；反击扣除 2.15 绿宝石。",
+      "balance": 72866,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 45 伤害；反击扣除 2.45 绿宝石。",
+      "balance": 72621,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 46 伤害；反击扣除 2.94 绿宝石。",
+      "balance": 72327,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "对末影龙造成 45 伤害；反击扣除 2.05 绿宝石。",
+      "balance": 72122,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "dragon"
+      },
+      "message": "屠龙成功！世界锁定，进入固定奖励收尾阶段。",
+      "balance": 75095,
+      "status": "active"
+    },
+    {
+      "action": {
+        "type": "return"
+      },
+      "message": "已从永久末地入口返回。",
+      "balance": 75095,
+      "status": "active"
+    }
+  ],
+  "afterDragon": {
+    "balance": 75095,
+    "target": 163,
+    "tools": 1
+  },
+  "cleanup": {
+    "seed": 27502,
+    "strategy": "screened",
+    "mode": "solo",
+    "targetLayer": "shallow",
+    "opportunities": 168,
+    "startingBalance": 3673,
+    "opened": 163,
+    "layerOpened": 163,
+    "reached": [
+      "shallow",
+      "deep"
+    ],
+    "final": 4732,
+    "points": 4732,
+    "completed": false,
+    "bankrupt": false,
+    "thresholdReached": false,
+    "totalEarned": 283773,
+    "totalLost": 268117,
+    "expenses": 578,
+    "actions": 652,
+    "actionCounts": {
+      "travel": 3,
+      "recycle": 81,
+      "craft": 57,
+      "retrieve": 98,
+      "torch": 98,
+      "equip": 81,
+      "mine": 163,
+      "scope": 15,
+      "supply": 54,
+      "bucket": 1,
+      "buy": 1
+    },
+    "endedAt": 1796294726900,
+    "minutes": 13.386666666666667,
+    "torchPlacements": 98,
+    "scopeUses": 15,
+    "craftedTools": 26,
+    "purchasedTools": 1,
+    "recycledTools": 54,
+    "recycledBlocks": 164,
+    "regionsMined": 3,
+    "netherEyes": 12,
+    "errors": []
+  },
+  "terminal": {
+    "worldStatus": "ended",
+    "endReason": "屠龙后 5% 固定地图收尾目标完成",
+    "dragonDefeated": true,
+    "postDragonDug": 163,
+    "postDragonTarget": 163,
+    "settlement": {
+      "id": "settlement-859",
+      "economyVersion": "2.7.1",
+      "payoutMode": "fixed_1_to_1",
+      "playerId": "miner",
+      "name": "排查測試miner",
+      "amount": 4732,
+      "balance": 4732,
+      "at": 1796294718800,
+      "reason": "屠龙后 5% 固定地图收尾目标完成",
+      "mined": 585,
+      "level": 15,
+      "totalEarned": 283773,
+      "totalLost": 268117,
+      "rewardPoints": 4732,
+      "payoutStatus": "final",
+      "rewardPolicyVersion": "2.7.1",
+      "rewardMethod": "fixed_conversion",
+      "rewardUnit": "diamond",
+      "rewardFinalizedAt": 1796294718800,
+      "monthlyPassEligible": false,
+      "monthlyPassStatus": "below_threshold"
+    }
+  },
+  "sourceHashes": {
+    "game/engine.mjs": "ec4aeb4a450782d760cd40ff5be62ec96b90f3d3c5973fb6b0323d92d05fd668",
+    "game/config.mjs": "bfbb2d5ce556d9d196a5a86b9c6eba47a69dfaae89e578aa40cbc99e27bd55a6",
+    "game/release.mjs": "08419e7774946c8063627d32b6abfa428357fea621452bd62693708f33f8b56c",
+    "game/progression.mjs": "2dea538030d9300174e2d3ff67b7a2b3b0e64caa9b100aeff5fed96caa0abc27",
+    "game/economy.mjs": "90b3480618aa2bef5e2017fb92213139f8ddd54a65d70177c9925913cc89edfa",
+    "scripts/lib/v271-simulation.mjs": "4b2d1770b4e55e9860deb28bcae54ddcfcde96123bf0b9dceef8dbb19af838e5",
+    "scripts/full-journey-v275.mjs": "4b17ad3b4d21d77e56d45295123fb5245a17812c46cb7acbede7c660576b77dc"
+  }
+}

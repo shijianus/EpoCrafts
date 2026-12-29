@@ -164,7 +164,9 @@ test('HTTP competing frame ignition and replay activate one portal and spend one
 test('HTTP concurrent cart loads and repeated unload receipts conserve the same physical cargo',async()=>{
  const db=await testDatabase();try{
   const guest=await request(db),joined=await request(db,{cookie:guest.cookie,action:{type:'join',name:'运输矿工'}}),id=joined.data.state.self.id;
-  const snap=await loadRoom(db,'mechanics-v25'),w=clone(snap.world),r=generateRegion(w,{gx:1,gy:1,depth:1,forceStratum:'middle',forceStructure:STRUCTURES.find(s=>s.id==='mineshaft')},NOW);
+  const snap=await loadRoom(db,'mechanics-v25'),w=clone(snap.world);
+  // Load a historical parked-cart region into the current HTTP room.
+  const legacy=createWorld({now:NOW,seed:25}),r=generateRegion(legacy,{gx:1,gy:1,depth:1,forceStratum:'middle',forceStructure:STRUCTURES.find(s=>s.id==='mineshaft')},NOW);w.regions[r.id]=r;
   const p=w.players[id];p.regionId=r.id;p.balance=100000;p.inventory.iron=10;
   const cart=r.carts[0];assert.ok(cart);assert.equal((await saveRoom(db,'mechanics-v25',snap,w,NOW)).saved,true);
   const load={type:'cart',cartId:cart.id,mode:'load',item:'iron',quantity:8};

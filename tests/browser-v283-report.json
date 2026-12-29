@@ -1,0 +1,32 @@
+{
+  "applicationVersion": "2.8.3",
+  "environment": "Local production build, isolated QA rooms in Chrome",
+  "checks": [
+    {
+      "name": "rapid_ordinary_mining",
+      "passed": true,
+      "opened": 9,
+      "queueAfterSettlement": 0,
+      "elapsedMs": 2996,
+      "longTasksOver50ms": 0,
+      "frameGapP95Ms": 42,
+      "frameGapMaxMs": 324,
+      "pageErrors": []
+    },
+    {
+      "name": "tnt_fuse_queue",
+      "passed": true,
+      "openedAfterFuse": 2,
+      "fuseBadge": "引信",
+      "backgroundPausedDuringMining": true,
+      "queueAfterSettlement": 0,
+      "elapsedMs": 3632,
+      "pageErrors": []
+    }
+  ],
+  "notes": [
+    "Ordinary mining now has a 260 ms server cooldown; the 9-cell sample took 2996 ms.",
+    "The 324 ms maximum frame gap is an outlier in this machine-dependent browser sample and is not a stable frame-rate guarantee."
+  ],
+  "pageErrors": []
+}

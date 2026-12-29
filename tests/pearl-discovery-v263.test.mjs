@@ -13,7 +13,7 @@ function fixture(){
  const r=w.regions[w.startRegionId];prepare(w,r);return {w,r,a:w.players.alice,b:w.players.bob};
 }
 function prepare(w,r){
- Object.assign(r,{pearlCount:0,pearlAttempts:0,firstPearlAt:1,lavaFields:[],monsters:[],nextSpawnAt:NOW+3600000});
+ Object.assign(r,{pearlCount:0,pearlAttempts:w.refinedExpedition?7:0,firstPearlAt:w.refinedExpedition?8:1,lavaFields:[],monsters:[],nextSpawnAt:NOW+3600000});
  const tile=r.tiles[23];Object.assign(tile,{dug:false,bedrock:false,scene:null,portal:null,outcome:{kind:'iron',quantity:2,amount:137},revealed:null,torch:null,trap:null,lava:null,secondaryTnt:null,bonusItems:[]});
  for(const p of Object.values(w.players)){p.balance=100000;p.tools=[{id:`qa-pick-${p.id}`,type:'diamond_pickaxe',durability:100,maxDurability:100,durabilityVersion:6,enchants:{}}];p.equippedToolId=p.tools[0].id;}
  w.rng=0x12345678;
@@ -52,7 +52,7 @@ test('event retention stays bounded and old saves without this additive field re
  const f=fixture();delete f.w.regionDiscoveries;assert.deepEqual(view(f.w,f.a.id,NOW).regionDiscoveries,[]);tick(f.w,NOW);
  for(let i=0;i<80;i++)recordPearlDiscovery(f.w,f.a,f.r,{...f.r,id:`target-${i}`,gx:i+1},NOW+i);
  assert.equal(f.w.regionDiscoveries.length,64);assert.equal(f.w.regionDiscoveries[0].target.regionId,'target-16');
- assert.equal(f.w.schemaVersion,10);
+ assert.equal(f.w.schemaVersion,11);
 });
 
 async function request(db,{action,cookie='',now=NOW,requestId=crypto.randomUUID()}={}){
@@ -110,6 +110,10 @@ test('pearl position stays on the actual source tile for resized and distant sce
  }
 });
 test('discovery lifecycle has distinct emergence, flight, impact, materialization and cleanup phases',()=>{
- assert.equal(pearlPhase(0),'emerge');assert.equal(pearlPhase(599),'emerge');assert.equal(pearlPhase(600),'flight');assert.equal(pearlPhase(1999),'flight');assert.equal(pearlPhase(2000),'reveal');assert.equal(pearlPhase(2900),'arrived');assert.equal(pearlPhase(6400),'done');
- assert.equal(pearlPhase(0,'arrival'),'reveal');assert.equal(pearlPhase(900,'arrival'),'arrived');assert.equal(pearlPhase(4400,'arrival'),'done');
+ assert.equal(pearlPhase(0),'emerge');assert.equal(pearlPhase(299),'emerge');assert.equal(pearlPhase(300),'flight');
+ assert.equal(pearlPhase(999),'flight');assert.equal(pearlPhase(1000),'reveal');
+ assert.equal(pearlPhase(1449),'reveal');assert.equal(pearlPhase(1450),'arrived');
+ assert.equal(pearlPhase(4949),'arrived');assert.equal(pearlPhase(4950),'done');
+ assert.equal(pearlPhase(0,'arrival'),'reveal');assert.equal(pearlPhase(449,'arrival'),'reveal');assert.equal(pearlPhase(450,'arrival'),'arrived');
+ assert.equal(pearlPhase(3949,'arrival'),'arrived');assert.equal(pearlPhase(3950,'arrival'),'done');
 });

@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {useAudio} from './SoundProvider';
+import {useAudio,useAudioProgress} from './SoundProvider';
 import {AudioIcon} from './AudioIcon';
 import {AudioMixer} from './AudioMixer';
 import {OfficialMinecraftMusic} from './OfficialMinecraftMusic';
@@ -17,7 +17,7 @@ function TrackArt({track,large=false,playing=false}:{track:SoundtrackTrack;large
 }
 
 export default function SoundStudio(){
-  const audio=useAudio(),track=TRACK_BY_ID[audio.error&&audio.activeTrackId?audio.activeTrackId:audio.trackId],scene=AUDIO_SCENES[audio.scene];
+  const controls=useAudio(),progress=useAudioProgress(),audio={...controls,...progress},track=TRACK_BY_ID[audio.error&&audio.activeTrackId?audio.activeTrackId:audio.trackId],scene=AUDIO_SCENES[audio.scene];
   const [collection,setCollection]=useState<'c418-beta'|'legacy'|'all'>('c418-beta');
   const [query,setQuery]=useState('');
   const collectionTracks=collection==='c418-beta'?C418_BETA_TRACKS:collection==='legacy'?LEGACY_SOUNDTRACK:SOUNDTRACK;

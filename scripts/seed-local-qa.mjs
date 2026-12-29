@@ -153,10 +153,10 @@ export function prepareQaPearl(world,playerId=null,now=Date.now()){
  const tile=r.tiles.find(t=>!t.dug&&!t.scene&&!t.bedrock&&!t.portal&&!t.deployment&&!t.torch);
  assert.ok(tile,'This region needs an unmined ordinary tile.');
  Object.assign(tile,{outcome:{kind:'iron',quantity:2,amount:137},revealed:null,trap:null,lava:null,secondaryTnt:null,bonusItems:[],outcrop:null});
- Object.assign(r,{pearlCount:0,pearlAttempts:0,firstPearlAt:1,lavaFields:[]});
+ Object.assign(r,{pearlCount:0,pearlAttempts:world.refinedExpedition?7:0,firstPearlAt:world.refinedExpedition?8:1,lavaFields:[]});
  // New pacing can stretch even firstAt=1 after the End opens or the map grows.
  // Stage the final eligible attempt; the next real mine still awards the pearl.
- if(isProgressionWorld(world))r.pearlAttempts=Math.max(0,pearlPacing(world,r).firstAt-1);
+ if(isProgressionWorld(world)&&!world.refinedExpedition)r.pearlAttempts=Math.max(0,pearlPacing(world,r).firstAt-1);
  p.balance=Math.max(p.balance,100000);p.webUntil=0;p.burn=null;p.lastMineAt=now-1000;p.settlementPending=null;
  let tool=p.tools.find(t=>t.type==='diamond_pickaxe'&&t.durability>=5);
  if(!tool){tool={id:`qa-pearl-pick-${p.id}-${now}`,type:'diamond_pickaxe',durability:100,maxDurability:100,durabilityVersion:6,enchants:{}};p.tools.push(tool);}

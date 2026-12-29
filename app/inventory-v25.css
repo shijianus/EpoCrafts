@@ -41,7 +41,7 @@
  height:auto;max-height:none;padding:12px;gap:0;display:flex;flex-direction:column;
  background:#b9b9b9;border:3px solid #171717;backdrop-filter:none;
  box-shadow:inset 3px 3px #f1f1f1,inset -3px -3px #646464,-12px 12px 45px #0009;
- animation:inventory-open .18s ease-out;
+ animation:inventory-open calc(.18s / var(--game-speed)) ease-out;
 }
 .expedition-v23 .mc-inventory-drawer .panel.inventory-panel{height:auto;flex:1;min-height:0;max-height:none;background:transparent;border:0;box-shadow:none}
 .expedition-v23 .mc-inventory-drawer .mc-drawer-heading{min-height:36px;height:36px;padding:0 0 8px;font-size:16px;color:#222;text-shadow:none}

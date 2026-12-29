@@ -1,0 +1,27 @@
+{
+  "applicationVersion": "2.8.0",
+  "environment": "Local production build, isolated QA room and practice lessons",
+  "checks": [
+    {
+      "name": "local_web",
+      "passed": true
+    },
+    {
+      "name": "mine",
+      "passed": true
+    },
+    {
+      "name": "swamp",
+      "passed": true
+    },
+    {
+      "name": "overlay_recovery",
+      "passed": true
+    },
+    {
+      "name": "cargo",
+      "passed": true
+    }
+  ],
+  "pageErrors": []
+}

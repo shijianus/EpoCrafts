@@ -34,31 +34,42 @@ const EXTRA_TEXTURES:Record<string,string[]>={surface:['log_oak.png','log_oak_to
 /** Static, seeded geology around the interactive 10×10 area.
  * The exterior clip keeps every face and shadow outside the playable board. */
 export const RegionScenery=memo(function RegionScenery({region}:{region:Region}){
- const scene=regionScenery(region),seed=scenerySeed(region),uid=useId().replace(/:/g,''),k=scene.key;
+ const scene=regionScenery(region),uid=useId().replace(/:/g,''),k=scene.key;
+ const mirrored=k!=='mineshaft'&&scenerySeed(region)%2===0;
  const materialId=(file:string)=>`scenery-${uid}-${file.replace(/[^a-z0-9]/gi,'-')}`,paint=(file:string)=>`url(#${materialId(file)})`;
  const topTexture=TOP_TEXTURE[k]||scene.texture,sideTexture=SIDE_TEXTURE[k]||scene.texture;
- const textures=[...new Set([scene.texture,topTexture,sideTexture,...(EXTRA_TEXTURES[k]||[])])];
+ const textures=[...new Set([scene.texture,topTexture,sideTexture,...(EXTRA_TEXTURES[k]||[]),...(k==='surface'?['stone.png','coal_ore.png','iron_ore.png','planks_oak.png']:[]),...(region.bedrockFloor?['bedrock.png']:[])])];
  const fill=paint(scene.texture),top=paint(topTexture),side=paint(sideTexture),timber=paint('planks_oak.png'),masonry=paint('stonebrick.png');
  const rock=(x:number,y:number,w=46,h=46)=><Rock key={`${x}-${y}`} x={x} y={y} w={w} h={h} fill={side} top={top} side={side}/>;
  const stoneCaves=['cave','deep','surface','sand','mesa','lush','dripstone'].includes(k);
- return <div className={`region-scenery scenery-${k}`} data-scenery={k} data-scenery-feature={scene.feature} data-scenery-label={scene.label} aria-hidden="true">
+ return <div className={`region-scenery scenery-${k}`} data-scenery={k} data-scenery-feature={scene.feature} data-scenery-label={scene.label} data-bedrock-floor={!!region.bedrockFloor} aria-hidden="true">
   <svg viewBox="0 0 800 800" preserveAspectRatio="none" focusable="false" shapeRendering="crispEdges">
    <defs>
     {textures.map(file=><pattern key={file} id={materialId(file)} width="48" height="48" patternUnits="userSpaceOnUse"><rect width="48" height="48" fill={scene.stone}/><image href={`/assets/minecraft/blocks/${file}`} width="48" height="48"/>{file==='grass_top.png'&&<rect width="48" height="48" fill="#75a645" opacity=".55"/>}</pattern>)}
     <clipPath id={`scenery-exterior-${uid}`}><path d="M-24-24H824V824H-24zM100 100V700H700V100z" clipRule="evenodd" fillRule="evenodd"/></clipPath>
    </defs>
-   <g clipPath={`url(#scenery-exterior-${uid})`}>
-   {k!=='end'&&<>
-    <path d="M64 88h48V56h110v13h95V48h130v21h113V51h132v29h55v94h-12v117h22v108h-15v133h18v99h-23v94h-43v35H551v-17H415v22H291v-17H126v-24H54v-94H36V505h18V379H32V260h20V150H39V108h25z" fill={scene.dark}/>
-    <path d="M83 84h633v630H85zM100 100V700H700V100z" fill={fill} fillRule="evenodd" opacity=".8"/>
-    {Array.from({length:6},(_,i)=>{const n=(seed>>>((i%4)*5))%17;return <g key={i} className="scenery-ledge">{rock(43-n,i*96+109,43+n,76+(i%2)*13)}{rock(709+n%6,i*95+109,40+n,72+(i%3)*8)}{rock(109+i*98,63+(i%2)*10,79+n%10,31)}{rock(109+i*97,710+(i%2)*9,80+n%8,32)}</g>;})}
-    <g className="scenery-fine" opacity=".8">{Array.from({length:5},(_,i)=>{const n=(seed>>>i*4)%11;return <g key={i}>{rock(18+n,154+i*115,15,18)}{rock(770-n,206+i*103,12,16)}{rock(164+i*119,758+n%6,19,15)}</g>;})}</g>
-   </>}
-   {stoneCaves&&<>
+   <g clipPath={`url(#scenery-exterior-${uid})`} transform={mirrored?'translate(800 0) scale(-1 1)':undefined}>
+   {k!=='end'&&<g className="scenery-ledge">
+    <path d="M72 92h44V72h164V60h240v12h164v20h44v144h12v328h-12v144h-44v20H116v-20H72V564H60V236h12z" fill={scene.dark}/>
+    <path d="M78 96h42V78h560v18h42v140h12v328h-12v140h-42v18H120v-18H78V564H66V236h12z" fill={side} opacity=".78"/>
+    <path d="M120 78h560v18H120zM78 96h42v9H78zm602 0h42v9h-42z" fill={top} opacity=".86"/>
+    <path d="M120 707h560v15H120zm-42-15h42v12H78zm602 0h42v12h-42z" fill="#0a1013" opacity=".42"/>
+   </g>}
+   {stoneCaves&&k!=='surface'&&<>
     {rock(25,248,47,k==='deep'?198:121)}{rock(724,393,47,k==='deep'?184:122)}
     <path d="M22 251h52v11H34v101H22zM727 397h43v14h-30v92h-13z" fill={scene.light} opacity=".47"/>
     <path d="M155 53h36v18h-8v26h-9v31h-10V96h-9zM545 51h28v34h-9v35h-7V94h-12z" fill={fill}/>
     <path d="M27 620h51v12H45v19H22zM733 190h33v39h-12v-23h-21z" fill={scene.glow} opacity=".25"/>
+   </>}
+   {k==='surface'&&<>
+    <path d="M120 78h560v7H120zm-42 18h42v7H78zm602 0h42v7h-42z" fill="#83a652" opacity=".52"/>
+    <path d="M66 317h34v225H66zm634-60h34v225h-34z" fill={paint('stone.png')}/>
+    <path d="M66 542h34v65H78v-43H66zm634-60h34v82h-12v-19h-22z" fill={paint('coal_ore.png')}/>
+    <path d="M700 545h22v65h-22z" fill={paint('iron_ore.png')}/>
+    <Rock x={70} y={385} w={17} h={153} depth={7} fill={timber}/>
+    <Rock x={64} y={373} w={29} h={24} depth={7} fill={timber} top={paint('log_oak_top.png')}/>
+    <Flame x={76} y={420}/><Vine x={715} y={102} length={134} side={-1}/>
+    <path d="M90 124v42h-7v36h7v37h-7v35m17-58h-10v24" stroke="#785a3c" strokeWidth="4" opacity=".65" fill="none"/>
    </>}
    {k==='cave'&&<>
     <path d="M40 375h13v209h17v41H43v-15H31v-32h9z" fill="#4e8c99" opacity=".85"/><path d="M45 386v172m-6 26v20m19-19v26" stroke="#92bec2" strokeWidth="3"/>
@@ -66,11 +77,11 @@ export const RegionScenery=memo(function RegionScenery({region}:{region:Region})
     <Flame x={750} y={290}/><path d="M744 318v28h9v-28z" fill="#7b5b38"/>
     {rock(256,723,74,23)}{rock(503,54,71,29)}
    </>}
-   {(k==='surface'||k==='sand'||k==='mesa')&&<>
+   {(k==='sand'||k==='mesa')&&<>
     {rock(31,173,43,83)}{rock(710,272,53,97)}{rock(80,707,180,43)}
     <path d="M31 218h43M714 305h49M90 727h149M718 338h43" stroke={k==='mesa'?'#dda875':'#cbb889'} strokeOpacity=".6" strokeWidth="7"/>
     {k==='mesa'&&<><Rock x={23} y={232} w={48} h={24} fill={paint('hardened_clay_stained_orange.png')}/><Rock x={723} y={349} w={45} h={23} fill={paint('hardened_clay_stained_orange.png')}/></>}
-    {k==='surface'?<><path d="M62 74h183v13H82v14H55zM705 78h34v113h-14V99h-20z" fill="#68894b"/><Vine x={120} y={65} length={70}/><Vine x={726} y={113} length={135}/><Rock x={32} y={424} w={19} h={82} depth={7} fill={paint('log_oak.png')} top={paint('log_oak_top.png')}/><path d="M80 507h-18v-33H43v-41h-9m44 91H47v20H24" fill="none" stroke="#a78a58" strokeWidth="8"/></>:<><path d="M36 409h43v15H26v44h54v12H19v-58zM719 539h52v13h-35v70h40v13h-56z" fill={scene.light} opacity=".4"/>{rock(27,392,33,25)}{rock(740,515,34,31)}</>}
+    <path d="M36 409h43v15H26v44h54v12H19v-58zM719 539h52v13h-35v70h40v13h-56z" fill={scene.light} opacity=".4"/>{rock(27,392,33,25)}{rock(740,515,34,31)}
    </>}
    {k==='deep'&&<>
     <path d="M27 215h29v-42h22v17H65v37H49v47H27zM736 428h20v38h-10v25h-18" fill="none" stroke="#a0aab2" strokeOpacity=".38" strokeWidth="4"/>
@@ -92,8 +103,10 @@ export const RegionScenery=memo(function RegionScenery({region}:{region:Region})
    {k==='mineshaft'&&<>
     <Rock x={48} y={75} w={33} h={650} fill={paint('log_oak.png')} top={paint('log_oak_top.png')} depth={8}/><Rock x={712} y={75} w={33} h={650} fill={paint('log_oak.png')} top={paint('log_oak_top.png')} depth={8}/><Rock x={47} y={48} w={706} h={42} fill={timber} depth={9}/>
     <path d="M81 121l58 -42h-24l-34 22zM717 121l-58 -42h24l34 22z" fill={timber} stroke="#30251a" strokeWidth="3"/><path d="M49 375h32v15H49zM716 375h29v15h-29zM49 146h32v12H49zM716 146h29v12h-29z" fill="#4d5149"/><path d="M55 379h4v4h-4zM72 379h4v4h-4zM722 379h4v4h-4zM738 379h4v4h-4z" fill="#c3c3b1"/>
-    <path d="M101 726h599" stroke="#6f583a" strokeWidth="42"/>{Array.from({length:12},(_,i)=><path key={i} d={`M${119+i*49} 704v45`} stroke="#997b4d" strokeWidth="9"/>)}<path d="M101 714h599M101 739h599" stroke="#a7abad" strokeWidth="5"/>
-    <Rock x={21} y={496} w={49} h={47} depth={9} fill="#656b69" top="#2b3330" side="#656b69"/><path d="M30 508h31v4H30zM28 526h35" stroke="#a2aaa0" strokeWidth="3"/><circle cx="35" cy="549" r="6" fill="#20272a"/><circle cx="66" cy="549" r="6" fill="#20272a"/>
+    {!region.railNetwork&&<g className="scenery-legacy-transport">
+     <path d="M101 726h599" stroke="#6f583a" strokeWidth="42"/>{Array.from({length:12},(_,i)=><path key={i} d={`M${119+i*49} 704v45`} stroke="#997b4d" strokeWidth="9"/>)}<path d="M101 714h599M101 739h599" stroke="#a7abad" strokeWidth="5"/>
+     <Rock x={21} y={496} w={49} h={47} depth={9} fill="#656b69" top="#2b3330" side="#656b69"/><path d="M30 508h31v4H30zM28 526h35" stroke="#a2aaa0" strokeWidth="3"/><circle cx="35" cy="549" r="6" fill="#20272a"/><circle cx="66" cy="549" r="6" fill="#20272a"/>
+    </g>}
     <path d="M72 111l-24 49m24-49-44 21m44-21-20 71m20-71v80M38 141l31 15m-24 1 26 17" stroke="#c3c3ac" strokeWidth="2" opacity=".8"/>
     <Flame x={71} y={286}/><Flame x={730} y={577}/>
    </>}
@@ -163,7 +176,11 @@ export const RegionScenery=memo(function RegionScenery({region}:{region:Region})
     <path d="M64 422h21v-31h11v-42H86v20H74v35H64zM698 694h22v-48h14v-36h-12v18h-12v35h-12z" fill="#7c637e"/>
     {[{x:31,y:123},{x:758,y:355},{x:149,y:754},{x:583,y:48}].map(p=><path key={p.x} d={`M${p.x} ${p.y}h8v8h-8zM${p.x+12} ${p.y+13}h4v4h-4z`} fill="#cdb1ee"/>)}
    </>}
+   {region.bedrockFloor&&<g className="scenery-floor">
+    <path d="M84 708h36v-8h560v8h36v27h-36v8H120v-8H84z" fill={paint('bedrock.png')}/>
+    <path d="M120 733h560v10H120z" fill="#080a0d" opacity=".58"/>
+   </g>}
    </g>
   </svg>
  </div>;
-},(previous,next)=>scenerySeed(previous.region)===scenerySeed(next.region)&&regionScenery(previous.region).key===regionScenery(next.region).key);
+},(previous,next)=>scenerySeed(previous.region)===scenerySeed(next.region)&&previous.region.bedrockFloor===next.region.bedrockFloor&&!!previous.region.railNetwork===!!next.region.railNetwork&&regionScenery(previous.region).key===regionScenery(next.region).key);

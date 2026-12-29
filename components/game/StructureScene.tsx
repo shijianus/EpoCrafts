@@ -1,24 +1,26 @@
 'use client';
 import {type CSSProperties} from 'react';
+import {AMETHYST_REGROW_MS,CART_STEP_MS} from '../../game/config.mjs';
+import {gameDurationMs} from '../../game/time.mjs';
 import {MinecraftTexture} from './MinecraftVisuals';
 import '../../app/structures.css';
 
 export const STRUCTURE_GUIDE:Record<string,{name:string,material:string,depth:string,loot:string[],mobs:string[],text:string}>={
  trial_chamber:{name:'试炼密室',material:'tuff',depth:'中层 / 深层',loot:['copper_block','copper','tuff'],mobs:['breeze','bogged'],text:'铜柱划开凝灰岩长廊。铜矿与铜块富集；解锁等级后，小心旋风人与沼骸。'},
- mineshaft:{name:'废弃矿井',material:'stone',depth:'中层',loot:['coal','stick','iron'],mobs:['spider','zombie'],text:'沿着弯道、环线与岔道穿过木质支架。点击矿车装卸基础物资，启动后沿相连轨道行驶；还能铺轨延长运输线。这里盛产煤炭。'},
+ mineshaft:{name:'废弃矿井',material:'stone',depth:'中层',loot:['coal','stick','iron'],mobs:['spider','zombie'],text:'这里盛产煤炭。补齐两侧洞口之间的断轨，矿车就会自动驶入。动力铁轨自带红石，始终通电且防爆，探测灯可在开箱前检查经过的矿车。'},
  stronghold:{name:'要塞',material:'stone_bricks',depth:'深层',loot:['lapis','iron','gold'],mobs:['enderman','skeleton'],text:'石砖走廊连接图书馆与末地门房。下界共同收集十二颗末影之眼后开启门；进入末地后，可回图书馆公共附魔。'},
- amethyst_geode:{name:'紫水晶晶洞',material:'calcite',depth:'中层 / 深层',loot:['amethyst','calcite','smooth_basalt'],mobs:[],text:'玄武岩包裹方解石与紫水晶。母岩不会被挖掉、覆盖或部署物品；成熟晶簇可收获，并在三分钟后再次长成。'},
- dungeon:{name:'地牢',material:'mossy_cobblestone',depth:'中层',loot:['iron','gold','diamond'],mobs:['zombie','skeleton','spider'],text:'圆石与苔石围出封闭牢室。当地的僵尸、骷髅或蜘蛛只会在个人等级系统解锁后成为威胁。'},
+ amethyst_geode:{name:'紫水晶晶洞',material:'calcite',depth:'中层 / 深层',loot:['amethyst','calcite','smooth_basalt'],mobs:[],text:`玄武岩包裹方解石与紫水晶。母岩不会被挖掉、覆盖或部署物品；成熟晶簇可收获，并在 ${AMETHYST_REGROW_MS/1000} 秒后再次长成。`},
+ dungeon:{name:'地牢',material:'mossy_cobblestone',depth:'中层',loot:['iron','gold','mossy_cobblestone'],mobs:['zombie','skeleton','spider'],text:'圆石与苔石围出封闭牢室。当地的僵尸、骷髅或蜘蛛只会在个人等级系统解锁后成为威胁。'},
  trail_ruins:{name:'古迹废墟',material:'terracotta',depth:'浅层',loot:['map','scope','shield'],mobs:['zombie','spider'],text:'陶瓦残墙与古老器皿散落在浅层。普通收获常伴随功能物资；比浅层矿带危险，也值得仔细探索。'},
  ancient_city:{name:'远古城市',material:'sculk',depth:'深层',loot:['diamond','lapis','redstone'],mobs:['warden'],text:'幽匿覆盖旧城，石径穿过黑暗。挖掘积累噪声；等级解锁后可能唤醒监守者，封锁整片区域。'}
 };
 export function sceneDescription(scene:Record<string,any>,now=Date.now()){
  const names:Record<string,string>={rail:'运输铁轨',walkway:'木质步道',support:'木质支架',minecart:'运输矿车',trial_walkway:'试炼长廊',copper_column:'铜柱',hall:'要塞走廊',library:'图书馆',enchanting_table:'公共附魔台',end_frame:'末地门框',end_portal:'末地门房',geode_shell:'晶洞外壳',budding_amethyst:'紫水晶母岩',dungeon_wall:'地牢围墙',dungeon_core:'地牢核心',ruin_path:'遗迹残墙',ruin_pot:'古老陶罐',ancient_path:'古城石径'};
  const name=names[scene.kind]||'永久场景';
- if(scene.station==='loading'||scene.station==='unloading')return `${name} · ${scene.station==='loading'?'装货站':'卸货站'} · 停车后可装卸基础物资`;
- if(scene.kind==='rail'||scene.kind==='minecart')return `${name} · 相邻铁轨自动连通 · 矿车可装货、开行与停靠`;
+ if(scene.station==='loading'||scene.station==='unloading')return `${name} · 历史货运站台`;
+ if(scene.kind==='rail'||scene.kind==='minecart')return `${name} · 补齐入口与出口间的断轨，动力轨自带红石，接通后自动通车`;
  if(scene.renewable)return `${name} · ${scene.ready||scene.readyAt<=now?'晶簇成熟，点击收获':`晶簇生长中，${Math.max(1,Math.ceil((scene.readyAt-now)/1000))} 秒`} · 不可覆盖`;
- return `${name} · ${scene.allowsTools?'可放火把，场景永久保留':'受保护的建筑'}`;
+ return `${name} · ${scene.allowsTools&&!scene.decoration&&!scene.protected&&scene.kind!=='dungeon_core'?'可放火把，场景永久保留':'受保护的建筑'}`;
 }
 
 /** Architecture outside the board never blocks a mine, a tool, or a drag. */
@@ -51,10 +53,10 @@ export function RailVisual({rail,className=''}:{rail:Record<string,any>,classNam
 /** The entity only animates server-confirmed movement; cargo remains authoritative. */
 export function MinecartVisual({cart,now=Date.now()}:{cart:Record<string,any>,now?:number}){
  const moving=!!cart.moving,dx=Math.max(-1,Math.min(1,Number(cart.fromX??cart.x)-Number(cart.x))),dy=Math.max(-1,Math.min(1,Number(cart.fromY??cart.y)-Number(cart.y)));
- const fresh=moving&&now-Number(cart.lastMovedAt||0)<4000;
+ const fresh=moving&&now-Number(cart.lastMovedAt||0)<gameDurationMs(4000);
  const cargo=Object.entries(cart.cargo||{}).filter(([,n])=>Number(n)>0),angle=({N:-90,E:0,S:90,W:180} as Record<string,number>)[cart.direction]||0;
  return <span className={`minecart-visual ${moving?'cart-running':''} ${cargo.length?'cart-loaded':''}`} aria-hidden="true" data-cart-id={cart.id}>
-  <span key={`${cart.id}:${cart.lastMovedAt}`} className={`minecart-movement ${fresh?'cart-gliding':''}`} style={{'--cart-dx':`${dx*100}%`,'--cart-dy':`${dy*100}%`,'--cart-step':`${cart.stepMs||1200}ms`,'--cart-direction':`${angle}deg`} as CSSProperties}>
+  <span key={`${cart.id}:${cart.lastMovedAt}`} className={`minecart-movement ${fresh?'cart-gliding':''}`} style={{'--cart-dx':`${dx*100}%`,'--cart-dy':`${dy*100}%`,'--cart-step':`${cart.stepMs||CART_STEP_MS}ms`,'--cart-direction':`${angle}deg`} as CSSProperties}>
    <span className="minecart-cargo">{cargo.slice(0,3).map(([kind],i)=><MinecraftTexture key={kind} kind={kind} size="48%" style={{left:`${i*19+9}%`,top:`${i%2?1:6}%`}}/>)}</span>
    <MinecraftTexture kind="minecart" size="86%" className="minecart-body"/>
    <i className="minecart-wheel wheel-left"/><i className="minecart-wheel wheel-right"/><i className="minecart-direction"/>

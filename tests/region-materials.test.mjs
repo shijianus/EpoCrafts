@@ -138,7 +138,7 @@ function immutableProjection(world){
 }
 
 test('v2.5 always starts with one stone-only region across 200 world seeds',()=>{
-  assert.equal(VERSION,'2.7.1');assert.equal(WORLD_SCHEMA_VERSION,10);
+  assert.equal(VERSION,'2.8.3');assert.equal(WORLD_SCHEMA_VERSION,11);
   for(let seed=1;seed<=200;seed++){
     const w=createWorld({now:NOW,seed,id:`start-${seed}`});
     assert.equal(w.schemaVersion,WORLD_SCHEMA_VERSION);

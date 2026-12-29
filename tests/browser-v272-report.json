@@ -1,0 +1,20 @@
+{
+  "applicationVersion": "2.7.2",
+  "environment": "Local production Worker with D1 and two isolated desktop Edge contexts via Playwright",
+  "room": "qa-play-f813e37b",
+  "testedAt": "2026-12-06T09:03:45.352Z",
+  "fixture": "The local test room starts at an unconnected mineshaft with three adjacent floor cells opened and a seed that yields TNT first. Both miners joined on the page with the normal starting wallet. Shop purchases, construction, redstone, claim and repair were played through the game interface.",
+  "checks": [
+    "Joined twice in the browser, purchased supplies from the in-game shop and placed rails, power and overlapping detectors from the backpack.",
+    "Selected ordinary rail in the backpack and used the board to rotate a misplaced segment and close the last gap. The UI refused a torch on the track. Rails also snapped into place in Auto mode. The board used a single playable surface.",
+    "Animated motion had distinct consecutive frames and fetched the rolling sound. Both TNT lights appeared for the second player. Clicking the moving cart charged the claimant, broke ordinary rails in the 3×3 area, preserved the powered rail, halted departures and rejected a second claim.",
+    "After repairing the ordinary rails from the backpack, a complete trip entered and left the board.",
+    "Repairing the blown track restored departures. The two spent detector lights remained visible. Neither browser page emitted a script error.",
+    "At 6.50 emeralds, mined the treasure without a confirmation. The chest granted its loot without activating the fixture TNT. The 27-slot loot panel and open chest both rendered.",
+    "Opened rankings while webbed and crafted an iron chestplate from chest loot while the movement freeze was still active. The equipped piece appeared in the armor tab."
+  ],
+  "additionalFixture": {
+    "room": "qa-features-754767",
+    "description": "A local mineshaft fixture sets a 6.50 wallet and two controlled tiles for the chest and web checks."
+  }
+}

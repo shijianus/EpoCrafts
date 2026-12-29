@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto';
 import {inflateSync} from 'node:zlib';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {findTexture} from '../game/finds.mjs';
 import {ITEM_NAMES,BIOMES,PICKS,WEAPONS} from '../game/config.mjs';
 
 const root=fileURLToPath(new URL('../public/assets/minecraft/',import.meta.url));
@@ -79,12 +80,18 @@ test('every recorded source or derived file exists and matches its exact size an
    const h=header(bytes);assert.equal(h.width,entry.width,entry.path);assert.equal(h.height,entry.height,entry.path);
   }
  }
- assert.equal(originals,230);assert.equal(derived,36);
+ assert.equal(originals,256);assert.equal(derived,36);
 });
 
-test('every gameplay material, reward, pick and weapon resolves to an existing original-based texture',async()=>{
+test('all gameplay textures resolve to licensed sources or original expedition artwork',async()=>{
  const keys=new Set(['clock',...Object.keys(ITEM_NAMES),...Object.keys(PICKS),...WEAPONS.map(v=>v.id),...Object.values(BIOMES).flat().flatMap(v=>v.materials||[v.material]).filter(Boolean)]);
  for(const key of keys){
+  const art=findTexture(key);
+  if(art){
+   const svg=await readFile(path.join(root,'..','finds',key+'.svg'),'utf8');
+   assert.ok(art.endsWith('/'+key+'.svg')&&svg.includes('viewBox="0 0 16 16"')&&svg.includes('<path'));
+   continue;
+  }
   const entry=manifest.gameTextures[key];assert.ok(entry,`missing game texture: ${key}`);
   for(const url of [entry.url,entry.itemUrl,entry.blockUrl].filter(Boolean)){
    assert.ok(files.has(url.slice(prefix.length)),`${key}: image missing from provenance`);

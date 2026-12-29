@@ -1,0 +1,39 @@
+{
+  "applicationVersion": "2.8.2",
+  "environment": "Local production build, isolated QA room and practice lessons",
+  "checks": [
+    {
+      "name": "local_web",
+      "passed": true
+    },
+    {
+      "name": "mine",
+      "passed": true
+    },
+    {
+      "name": "swamp",
+      "passed": true
+    },
+    {
+      "name": "overlay_recovery",
+      "passed": true
+    },
+    {
+      "name": "cargo",
+      "passed": true
+    },
+    {
+      "name": "mobile_web",
+      "passed": true
+    },
+    {
+      "name": "mobile_poison",
+      "passed": true
+    },
+    {
+      "name": "find_atlas",
+      "passed": true
+    }
+  ],
+  "pageErrors": []
+}

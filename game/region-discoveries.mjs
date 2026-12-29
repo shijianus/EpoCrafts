@@ -1,10 +1,12 @@
+import {gameDurationMs} from './time.mjs';
+
 /** Short, durable public delivery queue. Events are saved alongside the region
  * by the room CAS, so retries and competing miners cannot duplicate a throw. */
 export const DISCOVERY_RETENTION_MS=60_000;
 export const DISCOVERY_EVENT_LIMIT=64;
-export const PEARL_LIFT_MS=600;
-export const PEARL_IMPACT_MS=2000;
-export const PEARL_REVEAL_MS=900;
+export const PEARL_LIFT_MS=gameDurationMs(600);
+export const PEARL_IMPACT_MS=gameDurationMs(2000);
+export const PEARL_REVEAL_MS=gameDurationMs(900);
 
 export function pruneRegionDiscoveries(world,now){
   if(!Array.isArray(world.regionDiscoveries))return;

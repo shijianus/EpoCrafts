@@ -1,0 +1,65 @@
+/* Confinement is clipped to the active grid. Keep the normal HUD and drawer. */
+.web-confined .world-viewport{cursor:default}
+.web-confined .mine-grid{position:relative}
+.web-confinement{position:absolute;inset:0;z-index:55;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;cursor:wait;isolation:isolate;background:#11213045;box-shadow:inset 0 0 0 2px #d3edf79e,inset 0 0 44px #9ad6f08c}
+.web-confinement:before{content:'';position:absolute;inset:0;pointer-events:none;image-rendering:pixelated;background:url('/assets/minecraft/blocks/web.png') center/100% 100% no-repeat;opacity:.72;z-index:-1}
+.web-confinement-message{display:grid;justify-items:center;gap:5px;color:#f7f7f2;text-shadow:1px 2px #111;padding:12px 18px;background:#12202bea;border:2px solid #b5d4da;box-shadow:3px 4px #1118;text-align:center}
+.web-confinement-message>strong{font-size:16px;letter-spacing:.12em}
+.web-confinement-message>b{font-size:clamp(24px,5vw,44px);font-variant-numeric:tabular-nums;line-height:1}
+.web-confinement-message small{font-size:15px}
+.web-confinement-message>span{color:#c9e2e8;font-size:12px}
+.mine-grid .rail-power-block,.expedition-v23 .mine-grid .mine-tile.scene-cell .placed-obsidian{position:absolute;inset:0;width:100%!important;height:100%!important;z-index:7;box-shadow:none}
+.mine-grid .mine-tile[aria-disabled=true] .tile-hover-pick{display:none!important}
+.mine-grid .mining-find{position:absolute;inset:0;z-index:2;image-rendering:pixelated}
+.held-item-label .poison-status{color:#b8ee82;background:#18331d;padding:3px 7px;font-size:12px}
+.web-confined[data-web-step='open'] .bag-slot,.web-confined[data-web-step='select'] [data-bag-item='stone'],.web-confined[data-web-step='assign'] .assign-slot-buttons{outline:2px solid #dceeb6;outline-offset:-2px}
+/* Inventory uses the same compact, dark stone interface in the mine and training camp. */
+.expedition-v23 .mc-inventory-drawer,.practice-v275 .practice-workbench{background:#1b201e!important;color:#e7e7dd!important;border:2px solid #535a50!important;box-shadow:0 12px 32px #0008,inset 0 1px #74796a!important;backdrop-filter:none!important;border-radius:4px!important}
+.expedition-v23{--inventory-width:min(400px,calc(100vw - 24px))}
+.expedition-v23 .drawer-is-open .mine-column{right:0;width:100%;transition:none}
+.expedition-v23 .drawer-is-open .world-viewport{bottom:var(--mine-viewport-bottom,109px)}
+.expedition-v23 .drawer-is-open .mc-inventory-drawer{top:44px;bottom:114px;height:auto;width:var(--inventory-width);max-width:calc(100vw - 24px)}
+.expedition-v23 .mc-inventory-drawer :is(.inventory-panel,.inventory-body),.practice-v275 .practice-workbench .physical-backpack,.expedition-v23 .mc-inventory-drawer .physical-backpack{background:transparent!important;color:#e7e7dd!important;box-shadow:none!important;border:0!important}
+.expedition-v23 .mc-drawer-heading{background:#252d26!important;color:#f5f2e6!important;border-bottom:1px solid #525b4d!important;min-height:38px!important;font-size:15px!important}
+.expedition-v23 .mc-inventory-drawer .mc-drawer-heading>button{display:grid;place-items:center;width:32px;height:32px;border:1px solid #566451!important;background:#303b30;color:#e7e7dd}
+.expedition-v23 .mc-inventory-drawer .inventory-body{scrollbar-color:#536252 #161e18}
+.expedition-v23 .mc-inventory-drawer .recycling-entry{background:#28352b;color:#e0e9d9;border:1px solid #566451;box-shadow:none}
+.mc-drawer-heading>span,.practice-workbench-heading>span{display:flex;align-items:center;gap:8px}
+.practice-workbench-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 4px 10px;font-weight:600}
+.practice-workbench-heading>button{display:grid;place-items:center;width:32px;height:32px;border:1px solid #566451;background:#303b30;border-radius:2px}
+.expedition-v23 .mc-inventory-drawer .inventory-header{background:transparent!important;color:#eee!important;border-color:#454e44!important;padding:7px 2px!important}
+.expedition-v23 .mc-inventory-drawer .miner-ident :is(b,small){color:#dadfd1!important}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs,.practice-v275 .practice-workbench .inventory-tabs{background:#101612!important;padding:4px!important;gap:3px!important;border:1px solid #495346!important;border-radius:3px!important}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs>button,.practice-v275 .practice-workbench .inventory-tabs>button{background:#29332b!important;color:#d5ded0!important;border:1px solid #4b5849!important}
+.expedition-v23 .mc-inventory-drawer .inventory-tabs>button.active,.practice-v275 .practice-workbench .inventory-tabs>button[aria-selected='true']{background:#435744!important;color:#fff!important;border-color:#89a982!important;box-shadow:inset 0 -2px #9ac589!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack{padding:8px 0!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack :is(.backpack-summary b,.backpack-summary span,.bag-grid-heading b,.bag-grid-heading span,.backpack-summary .equipped-shield,.assign-label,.bag-empty-guide){color:#d4dacd!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .backpack-summary{margin-bottom:8px;gap:8px}
+:is(.expedition-v23,.practice-v275) .physical-backpack .bag-search{background:#121914!important;border:1px solid #566351!important;color:#b9c4b4!important;padding:2px 8px!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .bag-search :is(input,input::placeholder,button){color:#c8d4c2!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack :is(.bag-filter button,.bag-item-actions button,.backpack-layout-actions button,.assign-slot-buttons>button,.bag-pagination button){background:#303b30!important;color:#e1e5d9!important;border:1px solid #566451!important;box-shadow:none!important;font-size:12px!important;min-height:32px!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack :is(.bag-filter button.selected,.assign-slot-buttons>button[aria-pressed='true'],.bag-item-actions .primary){background:#476747!important;color:#fff!important;border-color:#91b58b!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack :is(.backpack-cell,.backpack-hotbar>.physical-slot){background:#30372f!important;border:2px solid!important;border-color:#141c17 #5a6656 #5a6656 #141c17!important;box-shadow:inset 0 1px #1e261e!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .backpack-cell.empty-bag-cell{background:#232922!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack :is(.backpack-cell.selected,.backpack-hotbar>.physical-slot.selected){background:#53694f!important;border-color:#a5c498!important;outline:1px solid #d5ebbf!important;outline-offset:-3px!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .backpack-cell:hover{background:#465446!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .backpack-item-details{margin-top:9px!important;padding:10px!important;background:#252e27!important;color:#eef3e8!important;border:1px solid #566751!important;box-shadow:none!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .backpack-item-details :is(p,span,b){color:#d7e2d2!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .backpack-item-details p{font-size:12px!important;margin:4px 0 8px!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .bag-filter{margin-bottom:8px!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .bag-grid-heading{margin:8px 0 4px!important;font-size:12px!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .backpack-layout-actions{margin-top:10px!important}
+:is(.expedition-v23,.practice-v275) .physical-backpack .bag-empty-guide{font-size:12px!important;margin:8px 0!important}
+.expedition-v23 .mine-grid .tile-hover-pick{display:none;width:min(38px,90%);aspect-ratio:1;background:center/contain no-repeat;image-rendering:pixelated}
+.expedition-v23 .mine-grid .mine-tile:hover .tile-hover-pick,.expedition-v23 .mine-grid:not(:has(.mine-tile:hover)) .mine-tile:focus-visible .tile-hover-pick{display:block}
+.risk-modal .modal-actions{display:flex;gap:10px;flex-wrap:wrap}
+.risk-modal .modal-actions>button{flex:1 1 112px;min-height:42px}
+@media(max-width:480px){
+ .expedition-v23 .mc-inventory-drawer .inventory-tabs>button{padding-inline:4px;white-space:nowrap}
+ .expedition-v23 .mc-inventory-drawer .inventory-tabs>button svg{display:none}
+ :is(.expedition-v23,.practice-v275) .physical-backpack :is(.backpack-cell,.backpack-hotbar>.physical-slot){min-width:0;min-height:0;height:auto;aspect-ratio:1}
+ :is(.expedition-v23,.practice-v275) .physical-backpack :is(.backpack-cell,.backpack-hotbar>.physical-slot)>.sprite{max-width:72%;max-height:72%}
+}
+@media(max-width:760px){
+ .expedition-v23 .drawer-is-open .mc-inventory-drawer{right:12px}
+}

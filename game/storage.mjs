@@ -50,21 +50,23 @@ export async function receiptFor(db, room, playerId, requestId) {
 
 export async function saveRoom(db, room, snapshot, world, now, receipt = null, history = null) {
   let next = splitWorld(world);
+  const sameRound = world.id === snapshot.world.id;
   const changed = next.meta !== snapshot.meta || next.parts.size !== snapshot.parts.size || [...next.parts].some(([k, v]) => snapshot.parts.get(k) !== v);
   if (!changed && !receipt && !history) return { saved: true, version: snapshot.version, unchanged: true };
   const commit = crypto.randomUUID(), version = snapshot.version + 1;
   world.revision = version;
-  next = splitWorld(world);
+  const { players: _p, regions: _r, ...metaOnly } = world;
+  next = { meta: JSON.stringify(metaOnly), parts: next.parts };
   const guard = "EXISTS (SELECT 1 FROM delver_rooms WHERE room = ? AND commit_id = ?)";
   const statements = [db.prepare("UPDATE delver_rooms SET version = ?, meta = ?, commit_id = ?, updated_at = ? WHERE room = ? AND version = ?").bind(version, next.meta, commit, now, room, snapshot.version)];
-  if (world.id !== snapshot.world.id) {
+  if (!sameRound) {
     statements.push(db.prepare(`DELETE FROM delver_parts WHERE room = ? AND ${guard}`).bind(room, room, commit));
     statements.push(db.prepare(`DELETE FROM delver_presence WHERE room = ? AND ${guard}`).bind(room, room, commit));
   } else {
     for (const key of snapshot.parts.keys()) if (!next.parts.has(key)) statements.push(db.prepare(`DELETE FROM delver_parts WHERE room = ? AND part_key = ? AND ${guard}`).bind(room, key, room, commit));
   }
   for (const [key, data] of next.parts) {
-    if (world.id === snapshot.world.id && snapshot.parts.get(key) === data) continue;
+    if (sameRound && snapshot.parts.get(key) === data) continue;
     statements.push(db.prepare(`INSERT INTO delver_parts (room, part_key, data) SELECT ?, ?, ? WHERE ${guard} ON CONFLICT(room, part_key) DO UPDATE SET data = excluded.data`).bind(room, key, data, room, commit));
   }
   if (receipt) statements.push(db.prepare(`INSERT INTO delver_receipts (room, player_id, request_id, action_hash, round_id, message, created_at) SELECT ?, ?, ?, ?, ?, ?, ? WHERE ${guard} ON CONFLICT(room, player_id, request_id) DO NOTHING`).bind(room, receipt.playerId, receipt.requestId, receipt.actionHash, world.id, receipt.message, now, room, commit));

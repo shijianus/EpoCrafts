@@ -1,0 +1,649 @@
+{
+  "applicationVersion": "2.7.5",
+  "checks": [
+    {
+      "name": "inventory",
+      "passed": true,
+      "evidence": "练习进度 3 / 3"
+    },
+    {
+      "name": "mine",
+      "passed": true,
+      "evidence": "练习进度 2 / 2"
+    },
+    {
+      "name": "torch",
+      "passed": true,
+      "evidence": "练习进度 2 / 2"
+    },
+    {
+      "name": "chest",
+      "passed": true,
+      "evidence": "练习进度 3 / 3"
+    },
+    {
+      "name": "armor",
+      "passed": true,
+      "evidence": "练习进度 4 / 4"
+    },
+    {
+      "name": "web",
+      "passed": true,
+      "evidence": "练习进度 4 / 4"
+    },
+    {
+      "name": "cargo",
+      "passed": true,
+      "evidence": "练习进度 4 / 4"
+    },
+    {
+      "name": "rail_tnt",
+      "passed": true,
+      "evidence": {
+        "progress": "练习进度 4 / 4",
+        "repaired": [
+          {
+            "x": 0,
+            "y": 2
+          },
+          {
+            "x": 1,
+            "y": 2
+          },
+          {
+            "x": 2,
+            "y": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "trade",
+      "passed": true,
+      "evidence": "练习进度 3 / 3"
+    },
+    {
+      "name": "last",
+      "passed": true,
+      "evidence": {
+        "progress": "练习进度 2 / 2",
+        "settlement": "已结算 · 镐子耗尽 · 6.99 绿宝石"
+      }
+    },
+    {
+      "name": "craft",
+      "passed": true,
+      "evidence": "练习进度 1 / 1"
+    },
+    {
+      "name": "recycle",
+      "passed": true,
+      "evidence": "练习进度 2 / 2"
+    },
+    {
+      "name": "fluid",
+      "passed": true,
+      "evidence": "练习进度 4 / 4"
+    },
+    {
+      "name": "portal",
+      "passed": true,
+      "evidence": "练习进度 3 / 3"
+    },
+    {
+      "name": "blast",
+      "passed": true,
+      "evidence": "练习进度 2 / 2"
+    },
+    {
+      "name": "regions",
+      "passed": true,
+      "evidence": "练习进度 2 / 2"
+    },
+    {
+      "name": "warden",
+      "passed": true,
+      "evidence": "练习进度 2 / 2"
+    },
+    {
+      "name": "endgame",
+      "passed": true,
+      "evidence": "练习进度 4 / 4"
+    },
+    {
+      "name": "structures",
+      "passed": true,
+      "evidence": {
+        "types": [
+          "trial_chamber",
+          "mineshaft",
+          "stronghold",
+          "amethyst_geode",
+          "dungeon",
+          "trail_ruins",
+          "ancient_city"
+        ],
+        "deepLink": "amethyst_geode"
+      }
+    },
+    {
+      "name": "atlas",
+      "passed": true,
+      "evidence": {
+        "armorCards": 12
+      }
+    },
+    {
+      "name": "mobile",
+      "passed": true,
+      "evidence": [
+        {
+          "width": 390,
+          "document": 390,
+          "board": 277.484375,
+          "headerRight": 380,
+          "railStatusBottom": 595.90625,
+          "messageTop": 601.90625
+        },
+        {
+          "width": 320,
+          "document": 320,
+          "board": 224.984375,
+          "headerRight": 310,
+          "railStatusBottom": 602.90625,
+          "messageTop": 608.90625
+        }
+      ]
+    },
+    {
+      "name": "natural",
+      "passed": true,
+      "evidence": {
+        "room": "qa-v275-1796706239308",
+        "fixture": false,
+        "initial": {
+          "balance": 3673,
+          "mined": 0,
+          "tools": 12
+        },
+        "crafted": "wood_pickaxe",
+        "torch": true,
+        "travel": true,
+        "actions": [
+          {
+            "action": "mine",
+            "x": 0,
+            "y": 0,
+            "mined": 1,
+            "balance": 3866,
+            "status": "active",
+            "regions": 1
+          },
+          {
+            "action": "mine",
+            "x": 1,
+            "y": 0,
+            "mined": 2,
+            "balance": 4314,
+            "status": "active",
+            "regions": 1
+          },
+          {
+            "action": "mine",
+            "x": 2,
+            "y": 0,
+            "mined": 3,
+            "balance": 4314,
+            "status": "active",
+            "regions": 1
+          },
+          {
+            "action": "mine",
+            "x": 3,
+            "y": 0,
+            "mined": 4,
+            "balance": 4481,
+            "status": "active",
+            "regions": 1
+          },
+          {
+            "action": "mine",
+            "x": 4,
+            "y": 0,
+            "mined": 5,
+            "balance": 3887,
+            "status": "active",
+            "regions": 1
+          },
+          {
+            "action": "mine",
+            "x": 5,
+            "y": 0,
+            "mined": 6,
+            "balance": 3379,
+            "status": "active",
+            "regions": 1
+          },
+          {
+            "action": "mine",
+            "x": 6,
+            "y": 0,
+            "mined": 7,
+            "balance": 2820,
+            "status": "active",
+            "regions": 1
+          },
+          {
+            "action": "mine",
+            "x": 7,
+            "y": 0,
+            "mined": 8,
+            "balance": 2820,
+            "status": "active",
+            "regions": 1
+          },
+          {
+            "action": "mine",
+            "x": 8,
+            "y": 0,
+            "mined": 9,
+            "balance": 2552,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 9,
+            "y": 0,
+            "mined": 10,
+            "balance": 2432,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 0,
+            "y": 1,
+            "mined": 11,
+            "balance": 2523,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 1,
+            "y": 1,
+            "mined": 12,
+            "balance": 2606,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 2,
+            "y": 1,
+            "mined": 13,
+            "balance": 2006,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 3,
+            "y": 1,
+            "mined": 14,
+            "balance": 2006,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 4,
+            "y": 1,
+            "mined": 15,
+            "balance": 1768,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 5,
+            "y": 1,
+            "mined": 16,
+            "balance": 1285,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 6,
+            "y": 1,
+            "mined": 17,
+            "balance": 1386,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 7,
+            "y": 1,
+            "mined": 18,
+            "balance": 1386,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 8,
+            "y": 1,
+            "mined": 19,
+            "balance": 897,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 9,
+            "y": 1,
+            "mined": 20,
+            "balance": 1005,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 0,
+            "y": 2,
+            "mined": 21,
+            "balance": 1114,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 1,
+            "y": 2,
+            "mined": 22,
+            "balance": 1379,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 2,
+            "y": 2,
+            "mined": 23,
+            "balance": 1448,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 3,
+            "y": 2,
+            "mined": 24,
+            "balance": 1157,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 4,
+            "y": 2,
+            "mined": 25,
+            "balance": 1253,
+            "status": "active",
+            "regions": 2
+          },
+          {
+            "action": "mine",
+            "x": 5,
+            "y": 2,
+            "mined": 26,
+            "balance": 729,
+            "status": "active",
+            "regions": 2
+          }
+        ],
+        "terminal": {
+          "id": "settlement-47",
+          "economyVersion": "2.7.1",
+          "payoutMode": "fixed_1_to_1",
+          "playerId": "b91f6944-8c6e-4d9b-bedf-943d656b5ab8",
+          "name": "自然开局链路",
+          "amount": 0,
+          "balance": 0,
+          "at": 1796706270580,
+          "reason": "镐子耗尽",
+          "mined": 26,
+          "level": 0,
+          "totalEarned": 3740,
+          "totalLost": 7413,
+          "rewardPoints": null,
+          "payoutStatus": "pending_round"
+        },
+        "refreshPreserved": true
+      }
+    },
+    {
+      "name": "guide_catalog",
+      "passed": true,
+      "evidence": {
+        "sections": 6,
+        "guided": 20,
+        "optional": 2,
+        "earlyActionBlocked": true,
+        "unrelatedMiningAllowed": true,
+        "mobileStepDuringCraft": true
+      }
+    },
+    {
+      "name": "rail_fire",
+      "passed": true,
+      "evidence": "练习进度 4 / 4"
+    },
+    {
+      "name": "rail_fire_live",
+      "passed": true,
+      "evidence": {
+        "burnedPoweredTrack": true,
+        "flintConsumed": 1,
+        "routeReopened": true,
+        "cartReplaced": true,
+        "localFixture": true
+      }
+    },
+    {
+      "name": "freedom",
+      "passed": true,
+      "evidence": {
+        "guideOptional": true,
+        "markersOptional": true,
+        "independentConstruction": true,
+        "courseProgressPreserved": true,
+        "resetOnlyCurrent": true,
+        "keyboardScopedToActiveCourse": true,
+        "naturalFreeRegion": 100
+      }
+    },
+    {
+      "name": "armor_experience",
+      "passed": true,
+      "evidence": {
+        "imageSources": [
+          {
+            "src": "/assets/minecraft/items/iron_helmet.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/iron_chestplate.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/iron_leggings.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/iron_boots.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/gold_helmet.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/gold_chestplate.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/gold_leggings.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/gold_boots.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/diamond_helmet.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/diamond_chestplate.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/diamond_leggings.png",
+            "loaded": true
+          },
+          {
+            "src": "/assets/minecraft/items/diamond_boots.png",
+            "loaded": true
+          }
+        ],
+        "emptySlots": 4,
+        "repair": "7→8",
+        "wearUnequip": true,
+        "mixedOriginalModel": true,
+        "mobile": [
+          {
+            "width": 390,
+            "document": 390,
+            "bag": {
+              "left": 10,
+              "right": 380,
+              "bottom": 625
+            },
+            "hotbar": 664.90625
+          },
+          {
+            "width": 320,
+            "document": 320,
+            "bag": {
+              "left": 10,
+              "right": 310,
+              "bottom": 625
+            },
+            "hotbar": 640.90625
+          }
+        ]
+      }
+    },
+    {
+      "name": "camera_freedom",
+      "passed": true,
+      "evidence": {
+        "continuousCamera": true,
+        "dragWithBackpack": true,
+        "discoveredRegions": 2
+      }
+    },
+    {
+      "name": "navigation",
+      "passed": true,
+      "evidence": [
+        {
+          "route": "/",
+          "title": "深矿小队 · 练习与远征同步 v2.7.5"
+        },
+        {
+          "route": "/guide",
+          "title": "深矿小队 · 练习与远征同步 v2.7.5"
+        },
+        {
+          "route": "/structures",
+          "title": "地下遗迹 · 深矿小队"
+        },
+        {
+          "route": "/atlas",
+          "title": "素材图鉴 · 深矿小队"
+        },
+        {
+          "route": "/music",
+          "title": "声景剧场 · 深矿小队"
+        },
+        {
+          "route": "/rules",
+          "title": "深矿小队 · 练习与远征同步 v2.7.5"
+        },
+        {
+          "route": "/versions",
+          "title": "版本记录 · 深矿小队"
+        },
+        {
+          "route": "/downloads",
+          "title": "完整源码与下载 · 深矿小队"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    "public/assets/release-v275/chest-desktop.png",
+    "public/assets/release-v275/rail-stop.png",
+    "public/assets/release-v275/endgame-victory.png",
+    "public/assets/release-v275/practice-mobile.png",
+    "public/assets/release-v275/natural-death.png",
+    "public/assets/release-v275/rail-repaired.png",
+    "public/assets/release-v275/free-expedition.png",
+    "public/assets/release-v275/armor-desktop.png",
+    "public/assets/release-v275/armor-mobile.png",
+    "public/assets/release-v275/guide-catalog.png",
+    "public/assets/release-v275/rail-fire.png"
+  ],
+  "environment": "Local production Worker/Wrangler with persisted D1, Chromium desktop and controlled mobile viewports.",
+  "fixture": "The immersive camp uses a categorized catalog, fixed objectives, original armor PNGs, cached course sessions and the production camera. Practice explicitly lends resources and progression; all subsequent controls invoke the production engine. The normal-game death journey uses a fresh room and normal join, with no seeded resources or outcomes. The full natural victory replay is recorded separately.",
+  "testedAt": "2026-12-08T05:05:34.854Z",
+  "pageErrors": [],
+  "testedSourceHashes": {
+    "components/game/MechanicsPractice.tsx": "df7ce011dbed77b380927af521506af6867b30bfad104affeb35697ff9d39716",
+    "components/game/PracticeMine.tsx": "840d959f6226b854df2e3ecca9530cc8bf7c9a299c972887731d19c5a2476e53",
+    "components/game/practice-scenarios.mjs": "ec4acc1b1ba9cf14b516cfd4526f9cea8ca5845558763150464b3500b7470f92",
+    "components/game/PracticeMarket.tsx": "a81e4f90f8569d5ce7d1c56f14bb7ffcaa9eb7d06836ac4c1df14b3cadca4c17",
+    "components/game/PracticeAtlas.tsx": "fa415716cfcf7336f4ad4c9f8efc194185baf06cf3ba65979a52bc2934b3324c",
+    "components/game/StructureTour.tsx": "9b5c9878b3cfd35f5704ca58bf2970597df774a17164f6c663f2a037f248c5ec",
+    "components/game/MaterialsHome.tsx": "9ed9ea66734224526d15f76706feca62bb0abb3fe4ca91f345559849302913be",
+    "app/practice-v275.css": "bb55a6b75e2b1cbffc1b8668d4a6b43c8d1016605b242e2f357909a525299311",
+    "app/practice-game.css": "527f7d886359e205629f0a4a6f7522e13c25b2a7362a2140439db5393b41a5d6",
+    "app/armor.css": "baa29e9a69647fc37fba6e737b146498691334d6a5a812f35261951d2b993840",
+    "components/game/ArmorPanel.tsx": "972e9ae8500281ce263637f73acf546df93b0a531690e11645f48e97e109cebd",
+    "components/game/ChestLoot.tsx": "50d80df3c73a8591b885d6c1abbb4920223ed9cdd0faecfd549e7fb2b826e1d9",
+    "components/game/RailTraffic.tsx": "28af2ff0889ab4c766546d4ee1fc7850a1b50385a07fd2ef8e4a3c8f7131b235",
+    "components/game/MinecraftVisuals.tsx": "1ed670edf66d170d32c72f4fab3a8ce1f4a62f7fbe59f1b6bb254066d0e21534",
+    "components/game/Icons.tsx": "6e805e5da145bb9a7856254f889d74fcae3f0f893021c00a25fd35d44e98f309",
+    "app/guide/page.tsx": "294605611a35f1876bcbc0ef0edce7dd61825bcc6da120bf6c36d63289109ee0",
+    "public/assets/minecraft/manifest.json": "2a3927b8fa439a15f26b4ef91dd0efe165f9819d1cdb3a0720b4570da414ccfa",
+    "public/assets/minecraft/sources.original.json": "881ae2469ceb8b45abb11617632b7bbcab6552b29aaeacaa349206e3f13ca47a",
+    "components/audio/AudioDock.tsx": "32fb5cbd1b2f9deea90bc060f65df70a4b71f8ab9eea25462d94ccb1e6df99c7",
+    "components/game/DeepDelvers.tsx": "88dc19450ef4101b34a514f875108346759e0104d76f631140ec75aeaadcb42c",
+    "game/release.mjs": "08419e7774946c8063627d32b6abfa428357fea621452bd62693708f33f8b56c",
+    "game/engine.mjs": "ec4aeb4a450782d760cd40ff5be62ec96b90f3d3c5973fb6b0323d92d05fd668",
+    "game/rail-network.mjs": "fd598405e7296b3f1e884851ab0858fdf5403f23edb0e1a3063e9d70419fbfec",
+    "app/globals.css": "66e97afffa2f87284da1471acbf900a0146df63f03cf7bf380daefa908bf9826",
+    "scripts/seed-v274-qa.mjs": "e4b31c538d48695ea122c4ae25dd7968189ab5148101a7cca9a3b1be692f2127",
+    "scripts/browser-v275.mjs": "141140751de7d0c3d4aa15e98b4c8d24c7091f6da6839173ed0b9a999139e304"
+  },
+  "limits": [
+    "Local build only; no remote deployment.",
+    "Controlled mobile viewport, not physical-device or load certification.",
+    "Practice resources are explicitly borrowed; natural victory uses a separate unmodified fresh-world replay."
+  ]
+}

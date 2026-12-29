@@ -19,4 +19,42 @@
 @keyframes end-float{from{translate:0 -7px}to{translate:0 8px}}
 @media(max-width:700px){.cave-ridge{width:25%;min-width:75px;opacity:.3}.cave-ridge:before{display:none}.cave-ceiling>i:nth-child(2n){display:none}.atmosphere-lantern{width:32px;height:51px;opacity:.5}.atmosphere-lantern.left{left:3%}.atmosphere-lantern.right{right:3%}.atmosphere-particles>i:nth-child(n+10){display:none}.atmosphere-crystals>.mc-texture{opacity:.18;width:65px!important;height:75px!important}.atmosphere-end-islands>i{opacity:.5}.cave-ground-fog{filter:none}}
 .atmosphere-paused *,.atmosphere-paused *::before,.atmosphere-paused *::after{animation-play-state:paused!important}
+.mining-active>.cave-atmosphere *,.mining-active>.cave-atmosphere *::before,.mining-active>.cave-atmosphere *::after{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.cave-atmosphere-v25 *,.cave-atmosphere-v25 *::before,.cave-atmosphere-v25 *::after{animation:none!important;transition:none!important}.atmosphere-particles>i{opacity:.2}.cave-lit-haze{opacity:.7}}
+
+/* The timberwork and exposed walls are visual layers behind the playable grids. */
+.cave-night-mouth {
+ position:absolute;inset:0 23% auto;height:43%;color:#c5dbed;
+ background:radial-gradient(ellipse at 46% 8%,#46627d 0,#263b52 30%,#162230 63%,#0a111a 100%);
+ clip-path:polygon(12% 0,90% 0,84% 14%,75% 14%,75% 21%,66% 21%,61% 45%,55% 45%,52% 79%,46% 97%,43% 58%,31% 55%,31% 39%,24% 39%,24% 24%,15% 24%);
+}
+.cave-night-mouth>i{position:absolute;width:2px;height:2px;background:currentColor;box-shadow:0 0 7px #a2c2f0;opacity:.8}
+.cave-moon{position:absolute;left:43%;top:12%;width:23px;aspect-ratio:1;background:#d2e1df;box-shadow:0 0 26px #b9dbec8c;clip-path:polygon(18% 0,85% 0,85% 15%,100% 15%,100% 83%,83% 83%,83% 100%,16% 100%,16% 84%,0 84%,0 16%,18% 16%)}
+.cave-excavation{position:absolute;inset:0;overflow:hidden;pointer-events:none;image-rendering:pixelated}
+.cave-strata-wall{position:absolute;inset:0 auto 0 0;width:25%;opacity:.65;background:
+ linear-gradient(96deg,#070b0e8c,#090e12a3 74%,#07100d25),
+ url('/assets/minecraft/blocks/dirt.png') 0 0/61px 61px repeat-x,
+ url('/assets/minecraft/blocks/iron_ore.png') left bottom/60px 60px repeat-x,
+ var(--cave-rock-texture) 0 0/55px 55px;
+ clip-path:polygon(0 0,100% 0,100% 8%,89% 8%,89% 21%,77% 21%,77% 32%,88% 32%,88% 42%,66% 42%,66% 55%,75% 55%,75% 73%,94% 73%,94% 100%,0 100%)}
+.cave-strata-wall.right{left:auto;right:0;transform:scaleX(-1)}
+.cave-excavation[data-stratum="middle"] .cave-strata-wall{background-image:linear-gradient(100deg,#080d1180,#081119ab),url('/assets/minecraft/blocks/stone.png'),url('/assets/minecraft/blocks/copper_ore.png'),var(--cave-rock-texture)}
+.cave-excavation[data-stratum="deep"] .cave-strata-wall{background-image:linear-gradient(100deg,#05091280,#09122699),url('/assets/minecraft/blocks/deepslate/deepslate.png'),url('/assets/minecraft/blocks/deepslate/deepslate_redstone_ore.png'),var(--cave-rock-texture)}
+.cave-abandoned-shaft{position:absolute;left:15%;top:34%;width:16%;height:36%;min-width:115px;max-height:340px;isolation:isolate;filter:drop-shadow(8px 14px 9px #0009)}
+.cave-abandoned-shaft::before{content:'';position:absolute;inset:6% 1% -7%;background:radial-gradient(ellipse at 70% 38%,#38281b 0,#100f12 53%,#05090d 84%);clip-path:polygon(0 0,100% 0,100% 97%,84% 100%,20% 90%,0 97%)}
+.cave-abandoned-shaft>i{position:absolute;bottom:0;top:0;width:14%;background:linear-gradient(90deg,#1b130dd9,#5b3e2363 25%,#09090cb3),url('/assets/minecraft/blocks/log_oak.png') center/38px 38px;box-shadow:3px 4px #0009}
+.cave-abandoned-shaft>i:first-child{left:0}
+.cave-abandoned-shaft>i:nth-child(2){right:0}
+.cave-abandoned-shaft>i:nth-child(3){inset:0 -4% auto;width:108%;height:13%;background-image:linear-gradient(#54372517,#16101ac2),url('/assets/minecraft/blocks/planks_oak.png')}
+.cave-abandoned-shaft>span{position:absolute;z-index:1;right:6%;top:28%;width:26px;height:38px;filter:drop-shadow(0 0 21px #f3ae44)}
+.cave-work-ledge{position:absolute;right:14%;bottom:24%;width:13%;height:14%;opacity:.7;filter:drop-shadow(0 8px 6px #0009)}
+.cave-work-ledge>i{position:absolute;inset:76% -24% 0;background:linear-gradient(#3d43422c,#030707c9),url('/assets/minecraft/blocks/cobblestone.png') center/42px;box-shadow:10px 9px #070a0b}
+.cave-work-ledge>.mc-texture{position:absolute;left:0;top:15%;width:44%!important;height:63%!important}
+.cave-work-ledge>.mc-texture:nth-child(2){left:56%;width:29%!important;rotate:19deg;opacity:.8}
+.cave-exposed-vein{position:absolute;right:12%;top:31%;width:min(10vw,170px);aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;align-items:start;opacity:.53;overflow:hidden;clip-path:polygon(0 22%,25% 22%,25% 0,100% 0,100% 70%,74% 70%,74% 100%,0 100%);filter:drop-shadow(1px 9px 8px #000a)}
+.cave-theme-surface .cave-vignette{background:radial-gradient(ellipse at 50% 32%,transparent 18%,#08090c66 89%),linear-gradient(#11152518,transparent 30%,#06070b85)}
+@media(max-width:760px){
+ .cave-abandoned-shaft{left:2%;width:22%;min-width:65px;opacity:.65}
+ .cave-work-ledge{right:6%;width:21%}
+ .cave-exposed-vein{right:5%;width:19vw;opacity:.47}
+}

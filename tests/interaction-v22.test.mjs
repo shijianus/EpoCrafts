@@ -2,7 +2,7 @@ import {miningCredit} from '../game/economy.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorld,join,act,tick,view,migrateWorld} from './helpers/legacy-engine.mjs';
-import {BIOME_RISKS,BIOMES,DAY,WORLD_SCHEMA_VERSION} from '../game/config.mjs';
+import {BIOME_RISKS,BIOMES,DAY,EXPLOSION_FUSE_MS,WORLD_SCHEMA_VERSION} from '../game/config.mjs';
 import {testDatabase} from './d1-fixture.mjs';
 import {handleGameRequest} from '../game/http.mjs';
 import {createRoom,loadRoom,saveRoom} from '../game/storage.mjs';
@@ -66,6 +66,7 @@ async function httpMiner(db,name,room='v22-test'){
 async function prepareHttpPearl(db,room='v22-test'){
   const snapshot=await loadRoom(db,room),world=copy(snapshot.world),region=world.regions[world.startRegionId];
   Object.assign(region,{generationVersion:5,structure:null,monsters:[],lavaFields:[],nextSpawnAt:NOW+1_000_000});pearlReady(region);
+  if(world.refinedExpedition){region.firstPearlAt=8;region.pearlAttempts=7;}
   Object.assign(tile(region,0,0),{dug:false,bedrock:false,material:'stone',outcome:{kind:'iron',quantity:3,amount:137},revealed:null,trap:null,torch:null,lava:null});
   for(const p of Object.values(world.players)){p.balance=100_000;toolsFor(p);}
   world.rng=0x12345678;
@@ -88,7 +89,7 @@ test('automatically generated shallow, middle and deep regions are full and rest
     const f=fixture(seed);f.player.balance=10_000_000;
     // Re-arm only the source pity fixture to sample actual newRegion output;
     // pearl probability/caps are tested separately from terrain generation.
-    for(let i=0;i<9;i++){pearlReady(f.region);mine(f,i,0,NOW+(i+1)*1000,{retainRandom:true});}
+    for(let i=0;i<9;i++){pearlReady(f.region);mine(f,i,0,NOW+(i+1)*EXPLOSION_FUSE_MS,{retainRandom:true});}
     for(const r of Object.values(f.world.regions).filter(r=>r.id!==f.region.id)){
       depths.add(Math.min(2,r.depth));assert.equal(r.dug,0);
       assert.equal(r.total,r.tiles.filter(t=>!t.bedrock&&!t.scene).length);
@@ -225,10 +226,10 @@ test('a creeper is an independent visible event after normal ore payout, never h
   assert.equal(other.region.monsters.some(m=>m.type==='creeper'),false);
 });
 
-test('a creeper fuse expires at exactly 3000 ms, debits only its trigger once, and never becomes a repeated attacker',()=>{
+test('a creeper detonates exactly at its fuse deadline, debits only its trigger once, and never becomes a repeated attacker',()=>{
   const f=fixture(),bob=second(f),event=creeper(f);
   const before=f.player.balance,bobBefore=bob.balance;
-  assert.equal(event.explodeAt-event.startedAt,3000);
+  assert.equal(event.explodeAt-event.startedAt,EXPLOSION_FUSE_MS);
   tick(f.world,event.explodeAt-1);assert.equal(event.status,'fusing');assert.equal(f.player.balance,before);
   tick(f.world,event.explodeAt);
   const expected=Math.max(1,Math.round(before*event.percent/100));
@@ -253,13 +254,15 @@ test('direct penalty tiles and triggered player traps cannot stack an extra rand
   }
 });
 
-test('TNT is a three-second tile event and a shield blocks exactly one of two scheduled explosions',()=>{
+test('TNT waits for its fuse and a shield blocks exactly one of two scheduled explosions',()=>{
   const f=fixture();f.player.shield=1;
-  const first=tnt(f,0,0,NOW+1000),secondEvent=tnt(f,1,0,NOW+1500);
+  const first=tnt(f,0,0,NOW+1000);assert.throws(()=>tnt(f,1,0,first.explodeAt-1),/结算/);
+  assert.equal(first.explodeAt-first.startedAt,EXPLOSION_FUSE_MS);
   const before=f.player.balance;
   assert.equal(tile(f.region,0,0).revealed.eventId,first.id);assert.equal(tile(f.region,0,0).revealed.eventType,'tnt');
   tick(f.world,first.explodeAt-1);assert.equal(f.player.shield,1);assert.equal(f.player.balance,before);
   tick(f.world,first.explodeAt);assert.equal(f.player.shield,0);assert.equal(first.losses[f.player.id],0);assert.equal(f.player.balance,before);
+  const secondEvent=tnt(f,1,0,first.explodeAt);
   tick(f.world,secondEvent.explodeAt);assert.equal(secondEvent.losses[f.player.id],20_000);assert.equal(f.player.balance,before-20_000);
   assert.equal(tile(f.region,0,0).revealed.kind,'empty');assert.equal(tile(f.region,1,0).revealed.kind,'empty');
   tick(f.world,secondEvent.explodeAt+1000);assert.equal(f.player.balance,before-20_000);
@@ -279,7 +282,9 @@ test('voluntary cashout waits for all fuses, freezes actions and trading, and re
   const f=fixture(),bob=second(f),next=neighbor(f);
   act(f.world,f.player.id,{type:'list',item:'stick',quantity:1,price:47},NOW+100);
   const listing=f.world.market[0].id;
-  const first=tnt(f,0,0,NOW+1000),last=tnt(f,1,0,NOW+1500),before=f.player.balance;
+  // Old saves may already have two committed fuses, even with the new mining lock.
+  const first=tnt(f,0,0,NOW+1000),last={...structuredClone(first),id:'prior-fuse',x:1,explodeAt:first.explodeAt+500},before=f.player.balance;
+  f.world.explosions.push(last);
   act(f.world,f.player.id,{type:'settle',confirm:true},NOW+1800);
   assert.equal(f.player.status,'active');assert.equal(f.player.settlement,null);assert.equal(f.player.settlementPending.readyAt,last.explodeAt);
   assert.equal(f.world.settlements.length,0);assert.equal(f.world.market.some(l=>l.id===listing),false);

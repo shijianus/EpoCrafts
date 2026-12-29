@@ -14,7 +14,7 @@ const available=tile=>!tile.dug&&!tile.bedrock&&!tile.scene;
 const covered=(center,tile)=>Math.abs(center.x-tile.x)<=1&&Math.abs(center.y-tile.y)<=1;
 const dangerous=tile=>!!tile.lava||tile.scan?.kind==='lava'||tile.scan?.kind==='tnt'||tile.scan?.secondaryTnt||tile.scan?.trap;
 const layerOf=region=>economyLayerKey(region);
-const tierOf=region=>region.dimension==='nether'?3:region.dimension==='end'||region.stratum==='deep'?2:0;
+const tierOf=region=>region.dimension==='nether'?3:region.dimension==='end'||region.stratum==='deep'?2:region.stratum==='middle'?1:0;
 const costOf=(tool,region)=>region.dimension==='overworld'&&region.stratum==='shallow'?1:tool.type==='stone_pickaxe'?4:['wood_pickaxe','copper_pickaxe'].includes(tool.type)?2:region.dimension==='nether'&&tool.type==='iron_pickaxe'?2:1;
 const canUse=(tool,region,tile)=>tool.rawDurability>=costOf(tool,region)&&(tile?.outcrop?PICKS[tool.type].tier>=tile.outcrop.minTier:PICKS[tool.type].tier>=tierOf(region));
 export const publicEndGateReady=gate=>!!gate&&(!!gate.opened||(gate.eyes||0)>=(gate.required||12)&&(gate.surveyedRegions||0)>=(gate.requiredRegions||0));
@@ -79,7 +79,7 @@ export function choosePublicCell(state,{strategy='screened',knowledge=new Map(),
 
 function torchAnchor(state,knowledge){
  const region=state.region,unknown=region.tiles.filter(available),observed=new Set([...knowledge.values()].filter(observation=>observation.regionId===region.id).flatMap(observation=>observation.cells));
- const anchors=region.tiles.filter(tile=>tile.dug&&!tile.bedrock&&!tile.portal&&!tile.torch&&!tile.deployment&&!tile.lava&&!tile.scene&& !['water','lava'].includes(tile.revealed?.kind));
+ const anchors=region.tiles.filter(tile=>tile.dug&&!tile.bedrock&&!tile.portal&&!tile.torch&&!tile.deployment&&!tile.lava&&!tile.scene&& !['water','lava','swamp','chest'].includes(tile.revealed?.kind));
  return anchors.map(tile=>({tile,score:unknown.filter(other=>covered(tile,other)).reduce((sum,other)=>sum+(observed.has(key(other))?.05:1),0)})).filter(entry=>entry.score>=1).sort((a,b)=>b.score-a.score)[0]?.tile;
 }
 
@@ -103,7 +103,7 @@ function prepareFrontier(world,layer,now,sample){
  return entrance.id;
 }
 
-export function runMiner({seed=271,sample=0,targetLayer='shallow',strategy='screened',mode='solo',opportunities=LAYER_BENCHMARK_MINES[targetLayer],maxActions=12000,maxMines=900,sharedWorld=null,playerId='miner',startTime=SIMULATION_TIME,finalize=true}={}){
+export function runMiner({seed=271,sample=0,targetLayer='shallow',strategy='screened',mode='solo',opportunities=LAYER_BENCHMARK_MINES[targetLayer],maxActions=12000,maxMines=900,sharedWorld=null,playerId='miner',startTime=SIMULATION_TIME,finalize=true,settleOnFinish=true}={}){
  const world=sharedWorld||createWorld({id:`v271-${mode}-${targetLayer}-${sample}`,seed,now:startTime});
  world.economyPolicyVersion='2.7.1';
  if(mode==='frontier')for(const achievement of ACHIEVEMENTS)world.firsts[achievement.id]='shared-frontier-builders';
@@ -125,11 +125,13 @@ export function runMiner({seed=271,sample=0,targetLayer='shallow',strategy='scre
  const activeTool=()=>rawTools(state).find(tool=>tool.id===state.self.equippedToolId);
  const ensureTool=()=>{
   const region=state.region,assessment=strategy==='screened'?publicRiskAssessments(region,knowledge):null,usableCells=region.tiles.filter(tile=>available(tile)&&(strategy==='blind'||!dangerous(tile)&&!assessment.get(key(tile))?.highRisk)),candidates=rawTools(state).filter(tool=>usableCells.some(tile=>canUse(tool,region,tile)));
-  if(candidates.length){
+  const needsReserve=world.refinedExpedition&&rawTools(state).length===1&&candidates.length===1&&
+   candidates[0].rawDurability<=costOf(candidates[0],region);
+  if(candidates.length&&!needsReserve){
    const current=activeTool();if(current&&candidates.some(tool=>tool.id===current.id))return true;
    candidates.sort((a,b)=>PICKS[a.type].tier-PICKS[b.type].tier);return perform({type:'equip',toolId:candidates[0].id});
   }
-  const preferred=region.dimension==='nether'?['diamond_pickaxe','gold_pickaxe','iron_pickaxe','wood_pickaxe']:region.dimension==='end'||region.stratum==='deep'?['iron_pickaxe','copper_pickaxe','diamond_pickaxe']:region.stratum==='middle'?['iron_pickaxe','copper_pickaxe','stone_pickaxe','wood_pickaxe']:['stone_pickaxe','wood_pickaxe','iron_pickaxe','copper_pickaxe'];
+  const preferred=region.dimension==='nether'?['diamond_pickaxe','gold_pickaxe','iron_pickaxe','wood_pickaxe']:region.dimension==='end'||region.stratum==='deep'?['iron_pickaxe','copper_pickaxe','diamond_pickaxe']:region.stratum==='middle'?['iron_pickaxe','copper_pickaxe','stone_pickaxe']:['stone_pickaxe','wood_pickaxe','iron_pickaxe','copper_pickaxe'];
   const usableType=type=>usableCells.some(tile=>canUse({type,rawDurability:PICKS[type].durability},region,tile));
   const recycling=state.recycling||state.self?.recycling;
   if(recycling){
@@ -168,7 +170,7 @@ export function runMiner({seed=271,sample=0,targetLayer='shallow',strategy='scre
   if(!(rawInventory(state).bucket>0))return;
   if(!state.self.bucketContent&&waters.length)perform({type:'bucket',x:waters[0].x,y:waters[0].y},{quiet:true});
   if(state.self.bucketContent==='water'&&lavas.length)perform({type:'bucket',x:lavas[0].x,y:lavas[0].y},{quiet:true});
-  if(state.self.bucketContent==='water'&&state.self.burn){const empty=state.region.tiles.find(tile=>tile.dug&&!tile.bedrock&&!tile.scene&&!tile.lava&&!tile.portal&&!tile.torch&&!tile.deployment&&!['water','lava'].includes(tile.revealed?.kind));if(empty)perform({type:'bucket',x:empty.x,y:empty.y},{quiet:true});}
+  if(state.self.bucketContent==='water'&&state.self.burn){const empty=state.region.tiles.find(tile=>tile.dug&&!tile.bedrock&&!tile.scene&&!tile.lava&&!tile.portal&&!tile.torch&&!tile.deployment&&!['water','lava','swamp','chest'].includes(tile.revealed?.kind));if(empty)perform({type:'bucket',x:empty.x,y:empty.y},{quiet:true});}
  };
  const chooseRegion=({leaveCurrent=false}={})=>{
   const current=state.region,goalIndex=LAYERS.indexOf(targetLayer),currentDimension=current.dimension;
@@ -207,7 +209,7 @@ export function runMiner({seed=271,sample=0,targetLayer='shallow',strategy='scre
   const region=state.region,rectangles=[];
   for(let y=0;y<=region.size-4;y++)for(let x=0;x<=region.size-3;x++){
    const cells=region.tiles.filter(tile=>tile.x>=x&&tile.x<x+3&&tile.y>=y&&tile.y<y+4);
-   if(cells.some(tile=>tile.bedrock||tile.scene||tile.portal||tile.lava||tile.deployment||tile.cart||['water','lava'].includes(tile.revealed?.kind)))continue;
+   if(cells.some(tile=>tile.bedrock||tile.scene||tile.portal||tile.lava||tile.deployment||tile.cart||['water','lava','swamp','chest'].includes(tile.revealed?.kind)))continue;
    rectangles.push({x,y,cells,missing:cells.filter(tile=>!tile.dug).length});
   }
   rectangles.sort((a,b)=>a.missing-b.missing);const rectangle=rectangles[0];if(!rectangle)return null;
@@ -261,13 +263,13 @@ export function runMiner({seed=271,sample=0,targetLayer='shallow',strategy='scre
   }
   const finalTool=rawTools(state).filter(tool=>canUse(tool,state.region,cell)).sort((a,b)=>PICKS[a.type].tier-PICKS[b.type].tier)[0];
   if(finalTool&&finalTool.id!==state.self.equippedToolId)perform({type:'equip',toolId:finalTool.id});
-  now=Math.max(now+600,(state.self.webUntil||0)+100);player.lastSeen=now;
+  now=Math.max(now+600,state.self.mineReadyAt||0,(state.self.webUntil||0)+100);player.lastSeen=now;
   const regionId=state.region.id,atLayer=layerOf(state.region);
   if(!perform({type:'mine',x:cell.x,y:cell.y,confirm:true}))break;
   opened++;regionCounts[regionId]=(regionCounts[regionId]||0)+1;if(atLayer===targetLayer)layerOpened++;
   protectFuse();now+=3100;player.lastSeen=now;tick(world,now);refresh();
  }
- if(state.self.status==='active')perform({type:'settle',confirm:true});
+ if(settleOnFinish&&state.self.status==='active')perform({type:'settle',confirm:true});
  now+=5000;tick(world,now);if(finalize)finalizeRewardPoints(world,now);refresh();
  const record=player.settlement,final=record?.amount??player.balance,points=record?.rewardPoints??(record?.mined>=ECONOMY_POLICY.minMined?final:0);
  return {seed,strategy,mode,targetLayer,opportunities,startingBalance:START_BALANCE,opened,layerOpened,reached:[...reached],final,points,completed:layerOpened>=opportunities,bankrupt:final===0,thresholdReached:points>=ECONOMY_POLICY.monthlyPassThreshold,totalEarned:player.totalEarned,totalLost:player.totalLost,expenses,actions,actionCounts,endedAt:now,minutes:(now-startTime)/60000,torchPlacements,scopeUses,craftedTools,purchasedTools,recycledTools,recycledBlocks,regionsMined:Object.keys(regionCounts).length,netherEyes:world.endGate?.eyes||0,errors};

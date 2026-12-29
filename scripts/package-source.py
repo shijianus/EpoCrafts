@@ -52,6 +52,21 @@ for name, expected in tested_inputs.items():
 assert browser_report.is_file(), f'Missing current browser verification report: {BROWSER_REPORT_RELATIVE}'
 browser_evidence = json.loads(browser_report.read_text(encoding='utf8'))
 assert browser_evidence.get('applicationVersion')==VERSION, f'Browser report version does not match v{VERSION}: {BROWSER_REPORT_RELATIVE}'
+if VERSION in {'2.7.5','2.7.6','2.7.7'}:
+    required_checks = {'inventory','mine','torch','chest','armor','web','cargo','rail_tnt','trade','last','craft','recycle','fluid','portal','blast','regions','warden','endgame','structures','atlas','mobile','natural','navigation','freedom','armor_experience','camera_freedom','guide_catalog','rail_fire','rail_fire_live'}
+    if VERSION in {'2.7.6','2.7.7'}:
+        required_checks.update({'guided_focus','guide_recovery','centered_layout'})
+    if VERSION == '2.7.7':
+        required_checks.update({'field_hud','field_scenery'})
+    passing = {check['name'] for check in browser_evidence.get('checks', []) if check.get('passed') is True}
+    assert required_checks <= passing and all(check.get('passed') is True for check in browser_evidence['checks']), f'All v{VERSION} practice and browser journeys must pass before packaging'
+    assert not browser_evidence.get('pageErrors'), f'Browser runtime errors block v{VERSION} packaging'
+    for name, expected in browser_evidence['testedSourceHashes'].items():
+        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected, f'Browser-tested source changed: {name}'
+    journey = json.loads((ROOT/f"tests/full-journey-v{VERSION.replace('.','')}-report.json").read_text(encoding='utf8'))
+    assert journey['applicationVersion'] == VERSION and journey['fixture'] is False and journey['terminal']['worldStatus'] == 'ended' and journey['terminal']['dragonDefeated'], 'Fresh-world natural victory evidence is required'
+    for name, expected in journey['sourceHashes'].items():
+        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected, f'Natural victory source changed: {name}'
 assert BROWSER_REPORT_RELATIVE in tested_inputs, f'Current browser report was not included in the tested input snapshot: {BROWSER_REPORT_RELATIVE}; run npm run test:report again'
 
 def checked_policy_report(relative, expected_mode):
@@ -60,12 +75,12 @@ def checked_policy_report(relative, expected_mode):
     assert source.is_file(), f'Missing current economic report: {relative}; regenerate the V2.7.1 report before packaging'
     assert relative in tested_inputs, f'Economic report was not included in the tested input snapshot: {relative}'
     evidence = json.loads(source.read_text(encoding='utf8'))
-    assert evidence.get('version') == VERSION and evidence.get('policyVersion') == VERSION, f'Economic report version mismatch: {relative}'
+    assert evidence.get('version') == VERSION and evidence.get('policyVersion') == '2.7.1', f'Economic report version mismatch: {relative}'
     assert evidence.get('mode') == expected_mode, f'Training or historical results cannot replace independent validation: {relative}'
     assert evidence.get('accountingIdentityChecked') is True, f'Missing actual-accounting verification: {relative}'
     assert evidence.get('sourceUnchangedAtFinish') is True, f'Rules changed while economic validation was running: {relative}'
     source_hashes = evidence.get('sourceHashes', {})
-    expected_sources = {'game/engine.mjs', 'game/economy.mjs', 'game/config.mjs', 'game/progression.mjs', 'scripts/lib/v271-simulation.mjs'}
+    expected_sources = {'game/engine.mjs', 'game/economy.mjs', 'game/config.mjs', 'game/progression.mjs', 'game/pearl-expansion.mjs', 'game/armor.mjs', 'game/rail-host.mjs', 'game/rail-network.mjs', 'scripts/lib/v271-simulation.mjs'}
     assert expected_sources.issubset(source_hashes), f'Missing economic source fingerprints: {relative}'
     for name in expected_sources:
         assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == source_hashes[name], f'Economic rules changed after validation: {name}; regenerate {relative}'
@@ -90,7 +105,7 @@ if results.exists():
     skipped = list(tree.iter('skipped'))
     assert cases and not failed and not skipped, 'Only a fully passing tested source can be packaged'
     counts = {name:sum(Path(c.attrib.get('file','')).name==f'{name}.test.mjs' for c in cases) for name in sorted(p.name.removesuffix('.test.mjs') for p in (ROOT/'tests').glob('*.test.mjs'))}
-    report = {'version':VERSION,'checkedAt':checked_at,'scope':f'v{VERSION} 自动化回归（实际项目与结果以cases为准）：schema 10存档兼容、新矿局2.7.1政策与未标记历史矿局原政策保留；分层材料来源台账、原子回收与补给、渐进配方、岩浆与黑曜石门槛、一次取水、下界施工与末地进度、5×6建议范围及软扩张、末地外岛与屠龙后锁图、单格收益与合并加成上限、固定结算。30首用户提供的C418原始录音与保留曲目共51首，检查原文件校验、完整媒体帧、区域固定选曲、普通陷阱与TNT不切歌、实际战斗例外、交叉淡化和媒体生命周期。继续回归十格等宽快捷栏、9列背包、区域外景、共享珍珠与镜头、生产导航、请求重试、真实SQLite事务、HTTP幂等及争用。经济分布见{BALANCE_REPORT_RELATIVE}和{SHARED_REPORT_RELATIVE}，分别区分既有路线招募、完整单人路线和共享世界个人账，保留入层失败；不能把设计目标当成实测均值。逐项浏览器操作另见{BROWSER_REPORT_RELATIVE}（公开/downloads/browser-acceptance.json），其记录区分自然游玩、本地QA夹具及正式站观察；历史浏览器记录不作本版证据。媒体生命周期含可控测试桩；HTTP争用和顺序团体回放不代表并发负载、所有设备、主观听完全曲或长期生产压力测试','browserReport':BROWSER_REPORT_RELATIVE,'balanceReport':BALANCE_REPORT_RELATIVE,'sharedExpeditionReport':SHARED_REPORT_RELATIVE,'total':len(cases),'passed':len(cases),'failed':0,'skipped':0,**counts,'clockTests':'使用可注入服务端时钟检验24h和末影龙时间阶段，非真实等待24h','cases':[c.attrib.get('name') for c in cases]}
+    report = {'version':VERSION,'checkedAt':checked_at,'scope':f'v{VERSION} 自动化回归（实际项目与结果以cases为准）：实操题、自由远征和素材图鉴、回收补给、安全宝箱、防具修补、匿名交易、开门屠龙与全局收尾；矿井断轨、全线锁定、场外发车、内置红石常亮加速、矿车随机奖励、一次检测、TNT断轨与共享领奖；schema 11存档兼容、沼泽解毒、逐格开采与同级补镐、新矿局2.7.1政策与未标记历史矿局原政策保留；分层材料来源台账、原子回收与补给、渐进配方、岩浆与黑曜石门槛、一次取水、下界施工与末地进度、5×6建议范围及软扩张、末地外岛与屠龙后锁图、单格收益与合并加成上限、固定结算。30首用户提供的C418原始录音与保留曲目共51首，检查原文件校验、完整媒体帧、区域固定选曲、普通陷阱与TNT不切歌、实际战斗例外、交叉淡化和媒体生命周期。继续回归十格等宽快捷栏、9列背包、区域外景、共享珍珠与镜头、生产导航、请求重试、真实SQLite事务、HTTP幂等及争用。经济分布见{BALANCE_REPORT_RELATIVE}和{SHARED_REPORT_RELATIVE}，分别区分既有路线招募、完整单人路线和共享世界个人账，保留入层失败；不能把设计目标当成实测均值。逐项浏览器操作另见{BROWSER_REPORT_RELATIVE}（公开/downloads/browser-acceptance.json），本次浏览器记录覆盖本地QA房间与练习区域；历史浏览器记录不作本版证据。媒体生命周期含可控测试桩；HTTP争用和顺序团体回放不代表并发负载、所有设备、主观听完全曲或长期生产压力测试','browserReport':BROWSER_REPORT_RELATIVE,'balanceReport':BALANCE_REPORT_RELATIVE,'sharedExpeditionReport':SHARED_REPORT_RELATIVE,'total':len(cases),'passed':len(cases),'failed':0,'skipped':0,**counts,'clockTests':'使用可注入服务端时钟检验24h和末影龙时间阶段，非真实等待24h','cases':[c.attrib.get('name') for c in cases]}
     for path in [OUT/'acceptance.json', ROOT/'tests/release-checks.json']:
         path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
 else:
@@ -152,6 +167,12 @@ with zipfile.ZipFile(ZIP) as z:
         assert required in names, f'Missing current release source: {required}'
     for required in ['game/progression.mjs','components/game/RecyclingSupply.tsx','app/progression-v271.css','lib/audio-catalogue.ts','components/audio/SoundStudio.tsx','scripts/import-c418-beta.py','scripts/balance-v271.mjs','scripts/shared-expedition-v271.mjs','scripts/lib/v271-simulation.mjs','docs/balance-v271-protocol.md','tests/progression-v271.test.mjs','tests/economy-v271.test.mjs','tests/balance-v271.test.mjs','tests/recycling-ui-v271.test.mjs','tests/settlement-display-v271.test.mjs','tests/music-c418-v271.test.mjs','public/assets/soundtrack/credits.json','public/assets/soundtrack/c418-beta/SHA256SUMS.txt',MUSIC_MANIFEST_RELATIVE,BALANCE_REPORT_RELATIVE,SHARED_REPORT_RELATIVE]:
         assert required in names, f'Missing v2.7.1 source or evidence: {required}'
+    for required in ['game/rail-network.mjs','game/rail-host.mjs','components/game/RailTraffic.tsx','tests/rail-network.test.mjs','public/assets/rail/minecart_chest.png','public/assets/rail/minecart_normal.png','public/assets/minecraft/audio/minecart-roll.ogg','public/assets/minecraft/blocks/redstone_lamp_on.png','public/assets/minecraft/blocks/redstone_lamp_off.png','public/assets/minecraft/blocks/redstone_block.png']:
+        assert required in names, f'Missing v2.7.2 railway source or asset: {required}'
+    for required in ['game/armor.mjs','game/pearl-expansion.mjs','components/game/ArmorPanel.tsx','components/game/ChestLoot.tsx','tests/expedition-refinement.test.mjs']:
+        assert required in names, f'Missing current expedition source: {required}'
+    for required in ['components/game/PracticeMarket.tsx','components/game/PracticeAtlas.tsx','app/practice-v275.css','app/practice-game.css','app/armor.css','tests/armor-assets-v275.test.mjs','tests/practice-v275.test.mjs','scripts/browser-v275.mjs','scripts/full-journey-v275.mjs','tests/full-journey-v275-report.json']:
+        assert required in names, f'Missing current practice source or journey evidence: {required}'
     for track in music_tracks:
         name = (Path(MUSIC_MANIFEST_RELATIVE).parent/track['file']).as_posix()
         assert name in names and hashlib.sha256(z.read(name)).hexdigest() == track['sha256'], f'Complete original C418 recording missing from ZIP: {name}'

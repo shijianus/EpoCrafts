@@ -1,12 +1,70 @@
 /** Product release history reconstructed from the published v2.5.2 source.
  * Earlier entries are source milestones, not invented platform release dates. */
-export const APP_VERSION = '2.7.1';
-export const RELEASE_NAME = '矿脉交响';
-export const RELEASE_DATE = '2026-12-03';
-export const GAMEPLAY_VERSION = '2.7.1';
+export const APP_VERSION = '2.8.3';
+export const RELEASE_NAME = '矿格聚焦';
+export const RELEASE_DATE = '2026-12-15';
+export const GAMEPLAY_VERSION = APP_VERSION;
 export const SOURCE_BASELINE = 'https://deep-delvers-2d-kit.lauraevuh.chatgpt.site/';
 export const RELEASES = [
-  {version:APP_VERSION,title:'矿脉交响 · 原声、补给与渐进远征',date:RELEASE_DATE,status:'当前构建',changes:[
+  {version:APP_VERSION,title:RELEASE_NAME,date:RELEASE_DATE,status:'当前构建',changes:[
+    '每次点击只挥一镐，镐子固定在选中的格子。四段裂纹依次加深，再露矿、碎裂并留下领取记录。',
+    '等待服务器时停在第四段裂纹。当前格碎裂、结算和本人引信都结束后才能重新点击，提前点击不排队。'
+  ],evidence:'scripts/check-mining-cadence.mjs'},
+  {version:'2.8.2',title:'顺滑开采',date:'2026-12-15',status:'历史构建',changes:[
+    '矿镐挥动即时响应。快速点击按顺序排队，每格动画和结算完成后继续开采。',
+    '排队矿格有明确标记；蛛网、背包操作和游戏规则继续适用。'
+  ],evidence:'scripts/check-mining-cadence.mjs · tests/browser-v282-report.json'},
+  {version:'2.8.1',title:'雾沼回声',date:'2026-12-15',status:'历史构建',changes:[
+    '蛛网只束缚当前矿区。背包、换装、合成和交易继续开放，挥镐须等上一格结算。',
+    '快捷栏跟随手持镐逐级补位。第四层开放主世界钻石矿、宝箱钻石和钻石交易。',
+    '动力轨自带红石且防爆。矿车独立抽取货物，宝箱概率降至 5%，最高 50 绿宝石。',
+    '沼泽睡莲可以解毒，苔藓间藏着补给，紫晶洞中有回声。打火石可以烧掉旧火把。'
+  ],evidence:'tests/expedition-v281.test.mjs'},
+  {version:'2.8.0',title:'雾沼探矿',date:'2026-12-15',status:'历史构建',changes:[
+    '蛛网只冻结所在矿区，背包工作台和交易照常开放。每格结算后再挥镐，镐子崩坏会按等级自动补位。',
+    '浅层新增雾沼、毒罐和睡莲，繁茂洞穴与溶洞新增特殊发现。钻石矿和宝箱钻石从深层开放。',
+    '动力铁轨永久通电并抵抗爆炸。矿车有独立风险和随机货物，火把可用打火石烧除。',
+  ],evidence:'tests/expedition-v280.test.mjs'},
+  {version:'2.7.8',title:'矿洞生存体验',date:'2026-12-09',status:'历史构建',changes:[
+    '蛛网全屏束缚，封锁移动和其他交互，仅开放背包与快捷栏。',
+    '最后一镐和余额不足风险在实际操作前弹出确认，可取消。',
+    '统一正式矿局和练习的背包视觉，减少空闲矿格重复渲染。',
+  ],evidence:'本地回归验证'},
+  {version:'2.7.7',title:'夜色矿脉',date:'2026-12-08',status:'历史构建',changes:[
+    '正式矿局移除流程提示，音乐信息随静音键显示，左下角依次呈现最多五条采掘到账物资。',
+    '正式矿局与练习共用更清晰的矿脉图，整合镜头归位和拖动注解。',
+    '浅层矿口增加夜色、支架、工具与裸露矿石，各地层和遗迹保留各自外景。基岩外景随珍珠扩区和矿图深度动态显示。',
+  ],evidence:'tests/browser-v277-report.json · tests/field-hud.test.mjs'},
+  {version:'2.7.6',title:'矿洞实操引导',date:'2026-12-08',status:'历史构建',changes:[
+    '练习任务移至矿图上方的专属区域，居中布局与快捷栏独立于背包、任务和步骤清单。矿脉图整合镜头归位。',
+    '关键步骤暂停演练时钟，聚焦当前要操作的工具、背包格、矿格或矿车。可自由操作，再返回引导。',
+    '引导检查目标格、物资和演练事件。可回收占用物，或恢复最近一个可用的进度节点。',
+  ],evidence:'tests/browser-v276-report.json · tests/practice-guide.test.mjs'},
+  {version:'2.7.5',title:'练习与远征同步',date:'2026-12-07',status:'历史构建',changes:[
+    '全部操作练习使用当前生产规则；取消旧版手动货运教学与手写开奖、扣款、合成和扩区。',
+    '新版矿井通车、断电停车、补电续行、一次性探测灯、TNT 排险与修轨各有可完成的实操步骤。',
+    '二十一项课程覆盖安全宝箱、十二件防具制作修补、蛛网合成、匿名交易、回收补给与最后一镐，并可完成开门、屠龙、锁图和全局收尾。',
+    '十二件护具和四种槽位使用 Mojang 原图，角色预览随穿脱与混搭更新。练习营地保留细分题库，选题后进入完整矿区。当前目标常驻，完成每项必做操作后才算通过。',
+    '打火石可烧毁普通或动力铁轨。新增烧轨练习，实操停运、补轨与重新发车。',
+    '遗迹卡片准确进入指定结构，素材图鉴新增防具分类；练习声音合并到顶栏，避免挡住快捷栏。',
+  ],evidence:'tests/practice-v275.test.mjs · tests/browser-v275-report.json'},
+  {version:'2.7.4',title:'探险修整',date:'2026-12-07',status:'历史构建',changes:[
+    '开采只使用软提示，余额低于 7 绿宝石才提醒；最后一镐耗尽即结算。藏宝格排除爆炸、机关及岩浆，开箱后陈列收获并保留打开的箱子。',
+    '首颗珍珠在 8–17 次开采判定，普通区最多两颗，特色区最多三颗；后续概率按层递减，新下降的矿区先横向展开再继续下探。',
+    '四部位防具按危险类型独立减伤、消耗耐久并可修补；蛛网期间仍可合成、整理背包和查看玩家。玩家挂单匿名、自动结算并默认按价格排序。',
+    '未供电的动力铁轨会制动停车；补上相邻红石块后，矿车从原位置继续行驶。普通轨道滑行、过弯和动力轨加速使用同一条服务端轨迹。',
+    '新矿井预留断轨。边界之间的路线接通后锁定，矿车带着滚动音效从场外进入，沿弯道行驶后离场。',
+    '普通铁轨按相邻接头自动连接，动力铁轨固定在矿井中。探测灯覆盖 5×5 格，并向所有玩家显示 TNT 检测结果。',
+    '加入可修补的四部位防具、匿名玩家交易、安全宝箱收获和单面采矿地图。挖掘提示不会中断操作。',
+    '点击行驶中的矿车结算货物。TNT 破坏爆点周围 3×3 的普通铁轨，修复断线后可恢复通车。',
+  ],evidence:'tests/browser-v274-report.json · tests/refinement-v274.test.mjs · tests/rail-network.test.mjs'},
+  {version:'2.7.3',title:'探险修整',date:'2026-12-07',status:'历史构建',changes:[
+    '完善断轨自动连接、固定动力轨与矿车入场过弯。',
+  ],evidence:'tests/browser-v273-rail-report.json'},
+  {version:'2.7.2',title:'矿井通车',date:'2026-12-06',status:'历史构建',changes:[
+    '矿井断轨、边界来车、共享探测灯和点击矿车领取。',
+  ],evidence:'tests/browser-v272-report.json'},
+  {version:'2.7.1',title:'矿脉交响 · 原声、补给与渐进远征',date:'2026-12-03',status:'历史发布',changes:[
     '将用户提供的30首C418 Volume Beta完整原始录音嵌入工程，与原有21首组成51首音乐库；20种地形使用固定原声，陷阱不切歌，真实战斗保留例外。',
     '普通方块回收为分层补给券，按浅层、中层、深层、下界、末地兑换已解锁的镐子；补给券不兑换结算钻石。',
     '新局按固定1:1核定结算奖励，取消同房玩家中位数归一化；分层基础单格上限5/6/7/9/11，全部加成合计最多20%。',
