@@ -7,7 +7,7 @@
 .mining-visual>.pick-swing,.expedition-v23 .mine-grid .mine-tile>.tile-hover-pick{position:absolute;z-index:9;right:-4%;top:-3%;bottom:auto;width:min(36px,68%);aspect-ratio:1;transform-origin:80% 80%;filter:drop-shadow(2px 2px 0 #0009);pointer-events:none}
 .expedition-v23 .mine-grid .mine-tile>.tile-hover-pick{transform:rotate(30deg)}
 .tile-hover-pick::before{content:'';display:block;width:100%;height:100%;background:var(--held-pick) center/contain no-repeat;transform:scaleX(-1)}
-.mining-active .mine-grid .tile-hover-pick{display:none!important}
+.mining-active .mine-grid .tile-hover-pick,.mine-grid:has(.pick-swing) .tile-hover-pick{display:none!important}
 .mining-visual>.pick-swing{animation:mc-pick-swing calc(var(--strike-ms) / 2) ease-in-out 2 alternate-reverse both}
 .mining-visual .pick-swing>.mc-texture{display:block;width:100%!important;height:100%!important;transform:scaleX(-1)}
 @keyframes mc-pick-swing{from{transform:rotate(-24deg)}to{transform:rotate(30deg)}}

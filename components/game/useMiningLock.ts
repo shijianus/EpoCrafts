@@ -1,45 +1,36 @@
 'use client';
-import {useCallback,useEffect,useRef,useState,type HTMLAttributes} from 'react';
+import {useCallback,useEffect,useLayoutEffect,useRef,useState,type HTMLAttributes} from 'react';
 import {preloadMiningTextures} from './MiningTileVisual';
 
 type Strike={regionId:string;x:number;y:number;at:number;pick:string};
 
-// The server cooldown and the visible strike finish independently. Neither queues input.
-export function useMiningLock(readyAt=0,offset=0,events:readonly {status?:string;targetsSelf?:boolean}[]=[],regionId?:string){
+// The latest strike steers the camera and pick. A tile's reveal never owns input.
+export function useMiningLock(readyAt=0,offset=0,events:readonly {status?:string;targetsSelf?:boolean}[]=[],regionId?:string,pending=false){
  const [settled,setSettled]=useState(0),[miningIntent,setMiningIntent]=useState<Strike|null>(null);
  useEffect(preloadMiningTextures,[]);
- const active=useRef<Strike|null>(null),elapsed=useRef(0);
+ const claiming=useRef(false);
  const press=useRef<{id:number;tile:Element}|null>(null);
  const cooling=!!readyAt&&settled!==readyAt;
  const fuseActive=events.some(event=>event.status==='fusing'&&event.targetsSelf);
- const miningLocked=!!miningIntent||fuseActive||cooling;
- // Claim the pick synchronously; React may not have disabled the other tiles yet.
+ const miningLocked=pending||fuseActive||cooling;
+ // Cover the gap until React commits the live request or the practice receipt.
  const startStrike=useCallback((strike:Strike)=>{
-  if(active.current||miningLocked)return;
+  if(claiming.current||miningLocked)return;
   press.current=null;
-  active.current=strike;
+  claiming.current=true;
   setMiningIntent(strike);
  },[miningLocked]);
- const finishStrike=useCallback(()=>{
-  active.current=null;
-  press.current=null;
-  setSettled(elapsed.current);
-  setMiningIntent(null);
- },[]);
- // Leaving the region unmounts the tile that normally releases this lock.
- useEffect(()=>finishStrike,[regionId,finishStrike]);
- // An ordinary cooldown expires during the swing. Don't redraw the entire map mid-strike.
+ useLayoutEffect(()=>{claiming.current=false;},[miningIntent]);
+ const finishStrike=useCallback(()=>setMiningIntent(null),[]);
+ useEffect(()=>()=>{press.current=null;finishStrike();},[regionId,finishStrike]);
  useEffect(()=>{
   if(!cooling)return;
-  const timer=setTimeout(()=>{
-   elapsed.current=readyAt;
-   if(!active.current)setSettled(readyAt);
-  },Math.max(0,readyAt-Date.now()-offset));
+  const timer=setTimeout(()=>setSettled(readyAt),Math.max(0,readyAt-Date.now()-offset));
   return()=>clearTimeout(timer);
  },[readyAt,offset,cooling]);
- const blocksStrike=(latestReadyAt=0)=>!!active.current||miningLocked||latestReadyAt>readyAt;
+ const blocksStrike=(latestReadyAt=0)=>claiming.current||miningLocked||latestReadyAt>readyAt;
  // Only a fresh press on this exact cell can be released as a mine. A second
- // pointer cannot turn a press made during the previous swing into a click.
+ // pointer cannot turn a press made during the previous request into a click.
  const unopened=(target:EventTarget)=>(target as Element).closest('[data-dug="false"]');
  const strikeInput:HTMLAttributes<HTMLDivElement>={
   onPointerDownCapture:event=>{

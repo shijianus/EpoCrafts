@@ -8,7 +8,7 @@ export const SOURCE_BASELINE = 'https://deep-delvers-2d-kit.lauraevuh.chatgpt.si
 export const RELEASES = [
   {version:APP_VERSION,title:RELEASE_NAME,date:RELEASE_DATE,status:'当前构建',changes:[
     '每次点击只挥一镐，镐子固定在选中的格子。四段裂纹依次加深，再露矿、碎裂并留下领取记录。',
-    '等待服务器时停在第四段裂纹。当前格碎裂、结算和本人引信都结束后才能重新点击，提前点击不排队。'
+    '等待服务器时停在第四段裂纹。结算和冷却结束后即可点下一格，不用等上一格碎完。本人引信未结清时不能开采，提前点击不排队。'
   ],evidence:'scripts/check-mining-cadence.mjs'},
   {version:'2.8.2',title:'顺滑开采',date:'2026-12-15',status:'历史构建',changes:[
     '矿镐挥动即时响应。快速点击按顺序排队，每格动画和结算完成后继续开采。',

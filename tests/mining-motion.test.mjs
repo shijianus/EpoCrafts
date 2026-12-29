@@ -17,7 +17,7 @@ const visual=compile('MiningTileVisual.tsx'),lock=compile('useMiningLock.ts');
 function mount(t){
  t.mock.timers.enable({apis:['Date','setTimeout'],now:1000});
  const slots=[],effects=[];
- let cursor=0,dirty=false,board,tile;
+ let cursor=0,dirty=false,board,tile,neighbor;
  const react={
   memo:fn=>fn,
   useState(initial){const i=cursor++;if(!(i in slots))slots[i]=initial;return [slots[i],v=>{if(!Object.is(v,slots[i])){dirty=true;slots[i]=v;}}];},
@@ -41,14 +41,18 @@ function mount(t){
  const jsx=(type,props)=>{if(props.ref)props.ref.current=surface;return {type,props};};
  const api={},imports={react,'../../game/config.mjs':config,'../../game/time.mjs':time,'react/jsx-runtime':{jsx,jsxs:jsx},'./MiningTileVisual':api,'./MinecraftVisuals':{preloadBlockTextures:async()=>{}},'./MinecraftAudio':{},'../../app/mining-fx.css':{}};
  for(const load of [visual,lock])load(name=>imports[name],api,schedule,id=>paints.delete(id));
- const props={material:'stone',dug:false,resultKind:'iron'};
+ const props={material:'stone',dug:false,resultKind:'iron'},other={...props,resultKind:'gold'};
  const strike={regionId:'r',x:4,y:4,at:1000,pick:'wood_pickaxe'};
- let readyAt=0;
+ let readyAt=0,pending=false,events=[];
+ function cell(data,x){
+  const intent=board.miningIntent?.x===x?board.miningIntent:null;
+  return api.MiningTileVisual({...data,working:!!intent,pick:intent?.pick,onComplete:intent?board.finishStrike:undefined});
+ }
  function render(){
   do{
    cursor=0;dirty=false;
-   board=api.useMiningLock(readyAt,0,[],'r');
-   tile=api.MiningTileVisual({...props,working:!!board.miningIntent,pick:board.miningIntent?.pick,onComplete:board.miningIntent?board.finishStrike:undefined});
+   board=api.useMiningLock(readyAt,0,events,'r',pending);
+   tile=cell(props,4);neighbor=cell(other,5);
    for(const effect of effects.splice(0))effect();
   }while(dirty);
  }
@@ -67,18 +71,22 @@ function mount(t){
   get locked(){return board.blocksStrike();},get stage(){return tile.props['data-mining-stage'];},get input(){return board.strikeInput;},
   get playState(){return css.get('--mining-play');},get motionTime(){return motion.currentTime;},get styleWrites(){return writes;},get pending(){return paints.size;},
   loading(value){loading=value;},
-  parts:cls=>find(tile,cls),
-  start(){board.startStrike(strike);assert.ok(board.blocksStrike());render();paint();},
+  parts:cls=>find(tile,cls),otherParts:cls=>find(neighbor,cls),
+  get otherStage(){return neighbor.props['data-mining-stage'];},get active(){return board.miningIntent?.x;},
+  start(){board.startStrike(strike);assert.ok(board.blocksStrike());pending=true;render();paint();},
+  practice(){board.startStrike(strike);board.startStrike({...strike,x:5});props.dug=true;readyAt=Date.now()+config.MINING_MS;render();paint();},
   tryWhileCooling(){board.startStrike({...strike,x:5});render();assert.equal(board.miningIntent,null);},
   secondPress(){board.startStrike({...strike,x:5,pick:'iron_pickaxe'});render();assert.equal(board.miningIntent.x,4);},
-  receive(until=1000+config.MINING_MS){readyAt=until;props.dug=true;render();},
-  reject(){board.finishStrike();render();},
+  next(){assert.ok(!board.blocksStrike());board.startStrike({...strike,x:5,at:Date.now(),pick:'iron_pickaxe'});pending=true;render();paint();},
+  receive(until=Date.now()+config.MINING_MS){pending=false;readyAt=until;(board.miningIntent?.x===5?other:props).dug=true;render();},
+  events(value){events=value;render();},
+  reject(lostRace=false){pending=false;if(lostRace)props.dug=true;board.finishStrike();render();},
   stall(ms){t.mock.timers.tick(ms);render();},
   tick(ms){paint();while(ms>0){const dt=Math.min(10,ms);t.mock.timers.tick(dt);paint();ms-=dt;}},
  };
 }
 
-for(const receipt of ['immediate','mid-swing','late'])test(`one locked strike: four cracks, ore, nine fragments, claim (${receipt})`,t=>{
+for(const receipt of ['immediate','mid-swing','late'])test(`one strike: four cracks, ore, nine fragments, claim (${receipt})`,t=>{
  const mine=mount(t);
  mine.start();
  if(receipt==='immediate')mine.receive();
@@ -97,10 +105,10 @@ for(const receipt of ['immediate','mid-swing','late'])test(`one locked strike: f
  assert.equal(mine.parts('pick-swing').length,0);
  if(receipt==='late'){
   mine.tick(3000);assert.equal(mine.stage,'cracked');assert.equal(mine.locked,true);
-  assert.equal(mine.parts('mining-cracks')[0].kind,'crack_8');mine.receive();
+  assert.equal(mine.parts('mining-cracks')[0].kind,'crack_8');mine.receive(1000+config.MINING_MS);
  }
  assert.equal(mine.parts('mining-revealed')[0].kind,'iron');
- mine.tick(ORE_MS-1);assert.equal(mine.stage,'ore');assert.equal(mine.locked,true);
+ mine.tick(ORE_MS-1);assert.equal(mine.stage,'ore');assert.equal(mine.locked,false);
  mine.tick(1);assert.equal(mine.stage,'shattering');
  assert.equal(mine.parts('mining-shatter-base')[0].kind,'iron');
  assert.equal(mine.parts('mining-cracks')[0].kind,'crack_9');
@@ -108,13 +116,13 @@ for(const receipt of ['immediate','mid-swing','late'])test(`one locked strike: f
  mine.tick(1);assert.equal(mine.parts('mining-cracks').length,0);
  assert.equal(mine.parts('mining-fragment').length,9);
  assert.ok(mine.parts('mining-fragment').every(piece=>piece.children.props.kind==='iron'));
- mine.tick(BURST_MS-1);assert.equal(mine.locked,true);
+ mine.tick(BURST_MS-1);assert.equal(mine.locked,false);
  const target={closest:()=>target};
  mine.input.onPointerDownCapture({target,isPrimary:true,button:0,pointerId:1});
  mine.tick(1);assert.equal(mine.stage,'claimed');assert.equal(mine.locked,false);
  let blocked=false;
  mine.input.onClickCapture({target,nativeEvent:{pointerId:1},detail:1,stopPropagation(){blocked=true;}});
- assert.ok(blocked,'releasing an early press cannot start another strike');
+ assert.equal(blocked,false,'a finishing animation cannot swallow a fresh press');
  mine.tick(2000);assert.equal(mine.stage,'claimed');assert.equal(mine.parts('pick-swing').length,0);
 });
 
@@ -122,7 +130,7 @@ for(const hz of [30,60,120,144])test(`native motion at ${hz} Hz: every crack is 
  const mine=mount(t),seen=new Map();
  mine.start();mine.receive();
  let now=0;
- for(let i=0;i<=hz*2&&mine.locked;i++){
+ for(let i=0;i<=hz*2&&mine.stage!=='claimed';i++){
   const next=Math.round(i*1000/hz);
   mine.stall(next-now);mine.tick(0);now=next;
   const phase=mine.parts('mining-cracks')[0]?.kind||mine.stage;
@@ -154,12 +162,45 @@ test('another target or a held key cannot take the pick, and a later cooldown st
  assert.equal(mine.parts('pick-swing').length,0);
 });
 
-test('cancelling a strike after a receipt drops its remaining animation, not the receipt',t=>{
- const mine=mount(t);mine.start();mine.receive();mine.tick(CRACK_MS);mine.reject();
- assert.equal(mine.stage,'claimed');assert.equal(mine.parts('pick-swing').length,0);
- mine.tick(110-CRACK_MS-1);assert.equal(mine.locked,true);
+for(const mode of ['live','practice'])test(`${mode}: a second click at the server deadline need not wait for the first tile`,t=>{
+ const mine=mount(t);
+ if(mode==='live'){mine.start();mine.receive();}else mine.practice();
+ assert.equal(mine.active,4);
+ mine.tick(config.MINING_MS-1);assert.ok(mine.locked);mine.secondPress();
  mine.tick(1);assert.equal(mine.locked,false);
- mine.tick(1000);assert.equal(mine.stage,'claimed');
+ mine.next();assert.equal(mine.active,5);
+ assert.equal(mine.parts('pick-swing').length,0);
+ assert.equal(mine.otherParts('pick-swing')[0].children.props.kind,'iron_pickaxe');
+ mine.tick(4*CRACK_MS-config.MINING_MS);assert.equal(mine.stage,'ore');
+ mine.tick(ORE_MS+CRACK_MS);assert.equal(mine.parts('mining-fragment').length,9);
+ assert.equal(mine.otherStage,'cracked');
+ mine.tick(BURST_MS);assert.equal(mine.stage,'claimed');
+ assert.equal(mine.active,5);assert.ok(mine.locked,'the first burst cannot release the second request');
+ mine.receive();assert.equal(mine.otherStage,'ore');
+ mine.tick(ORE_MS+CRACK_MS+BURST_MS);
+ assert.equal(mine.otherStage,'claimed');assert.equal(mine.locked,false);assert.equal(mine.pending,0);
+});
+
+test('the next click can start during reveal and both receipts complete independently',t=>{
+ const mine=mount(t);mine.start();mine.receive();mine.tick(160);
+ assert.equal(mine.stage,'ore');mine.next();mine.receive();
+ mine.tick(STRIKE_MS-160-1);
+ assert.equal(mine.stage,'shattering');assert.equal(mine.otherStage,'ore');
+ mine.tick(1);assert.equal(mine.stage,'claimed');assert.equal(mine.active,5);
+ mine.tick(160);assert.equal(mine.otherStage,'claimed');assert.equal(mine.active,undefined);
+});
+
+test('only a personal pending fuse blocks input after the ordinary cooldown',t=>{
+ const mine=mount(t);mine.start();mine.receive();
+ mine.events([{status:'fusing',targetsSelf:true}]);mine.tick(STRIKE_MS+1);
+ assert.ok(mine.locked);mine.tryWhileCooling();
+ mine.events([{status:'exploded',targetsSelf:true},{status:'fusing',targetsSelf:false}]);
+ assert.equal(mine.locked,false);assert.equal(mine.otherStage,'covered');mine.next();
+});
+
+test('a lost race shows the other miner’s receipt without playing a local reveal',t=>{
+ const mine=mount(t);mine.start();mine.tick(90);mine.reject(true);
+ assert.equal(mine.stage,'claimed');assert.equal(mine.locked,false);assert.equal(mine.pending,0);
 });
 
 test('rejected strike cancels its timer and releases the original cell',t=>{
@@ -203,7 +244,7 @@ test('an unpainted receipt and stalled frames cannot skip the swing or the break
   assert.equal(mine.parts('mining-cracks')[0].kind,kind);
   mine.stall(500);mine.tick(0);
   assert.equal(mine.motionTime,(index+1)*CRACK_MS);
-  assert.equal(mine.locked,true);
+  assert.equal(mine.locked,false,'a stalled renderer cannot extend the cooldown');
  }
  assert.equal(mine.stage,'ore');mine.tick(ORE_MS);
  assert.equal(mine.parts('mining-cracks')[0].kind,'crack_9');

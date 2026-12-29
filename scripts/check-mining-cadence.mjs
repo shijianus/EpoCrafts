@@ -27,11 +27,13 @@ try{
  const metricBefore=new Map((await protocol.send('Performance.getMetrics')).metrics.map(item=>[item.name,item.value]));
  const requests=[];
  const {promise:hold,resolve:release}=Promise.withResolvers();
+ const {promise:secondHold,resolve:releaseSecond}=Promise.withResolvers();
  await page.route('**/api/game',async route=>{
   const request=route.request(),action=request.method()==='POST'?request.postDataJSON().action:null;
   if(action?.type==='mine'){
    requests.push(action.x);
    if(requests.length===1)await hold;
+   else if(requests.length===2)await secondHold;
   }
   await route.continue();
  });
@@ -57,9 +59,11 @@ try{
     lastStage=frame;changedAt=frameAt;
    }
    if(stage==='claimed')break;
-   overlap||=row.slice(1).some(cell=>!cell.querySelector('[data-mining-stage="covered"]'));
-   unlockedEarly||=row[1].getAttribute('aria-disabled')!=='true';
-   hover||=row.some(cell=>cell.querySelector('.tile-hover-pick')?.getClientRects().length);
+   overlap||=!!row[1].querySelector('.pick-swing');
+   if(row[0].dataset.dug==='false')unlockedEarly||=row[1].getAttribute('aria-disabled')!=='true';
+   if(row.some(cell=>cell.querySelector('.pick-swing'))||row[0].dataset.dug==='false'){
+    hover||=row.some(cell=>cell.querySelector('.tile-hover-pick')?.getClientRects().length);
+   }
    if(stage==='cracking'||frame==='fracture'){
     const rect=img?.getBoundingClientRect(),cell=visual.getBoundingClientRect();
     const visible=img?.naturalWidth&&Number(getComputedStyle(img).opacity)===1&&rect.width>=cell.width-1&&rect.left<=cell.left+1&&rect.right>=cell.right-1;
@@ -81,33 +85,36 @@ try{
   assert.equal(await tile(0).locator('.pick-swing').count(),0);
   assert.deepEqual(requests,[0]);
  }finally{release();}
- await tile(0).locator('[data-mining-stage="ore"]').waitFor({timeout:6000});
- await click(points[1]);
- await tile(0).locator('[data-mining-stage="shattering"]').waitFor({timeout:3000});
- await click(points[2]);
- const results=await probe;
+ const waitForPick=x=>page.waitForFunction(x=>document.querySelector(`.world-region.is-primary .mine-tile[data-y="4"][data-x="${x}"]`)?.getAttribute('aria-disabled')==='false',x,{timeout:6000});
+ // Start a real second request before the first tile finishes. Holding its
+ // receipt also checks that the first tile cannot unlock a third request.
+ let results;
+ try{
+  await waitForPick(1);
+  await click(points[1]);
+  results=await probe;
+  await tile(1).locator('[data-mining-stage="cracked"]').waitFor({timeout:6000});
+  await click(points[2]);
+  assert.deepEqual(requests,[0,1]);
+ }finally{releaseSecond();}
  assert.deepEqual(results.levels,[1,2,3,4]);
  assert.deepEqual(results.textures,[4,6,7,8].map(i=>`destroy_stage_${i}.png`));
  for(const step of results.levels)assert.ok(results.durations[`crack-${step}`]>=miningDurationMs(50),`Crack ${step} was skipped or too short`);
  assert.ok(results.durations.ore>=miningDurationMs(250)&&results.durations.fracture>=miningDurationMs(50)&&results.durations.shattering>=miningDurationMs(160));
  assert.ok(results.durations.fracture+results.durations.shattering>=miningDurationMs(250));
  assert.equal(results.fragments,9);
- assert.equal(results.overlap,false);
+ assert.equal(results.overlap,true,'the next swing should not wait for the first burst');
  assert.equal(results.unlockedEarly,false);
  assert.equal(results.hover,false);
  assert.deepEqual(results.stages,['cracking','cracked','ore','shattering','claimed']);
- assert.equal(results.swings,1);
+ assert.equal(results.swings,2);
  assert.deepEqual(results.opened,[true,...Array(8).fill(false)]);
- assert.deepEqual(requests,[0]);
- // Each new strike waits for the previous tile's reveal and shatter to finish.
- for(let x=1;x<9;x++){
-  await tile(x-1).locator('[data-mining-stage="claimed"]').waitFor({timeout:6000});
-  await page.waitForFunction(element=>element?.getAttribute('aria-disabled')==='false',await tile(x).elementHandle(),{timeout:6000});
+ for(let x=2;x<9;x++){
+  await waitForPick(x);
   await tile(x).click({timeout:4000});
   await tile(x).locator('[data-mining-stage="cracking"]').waitFor({timeout:3000});
-  for(let previous=0;previous<x;previous++)assert.equal(await tile(previous).locator('[data-mining-stage]').getAttribute('data-mining-stage'),'claimed');
  }
- await tile(8).locator('[data-mining-stage="claimed"]').waitFor({timeout:6000});
+ await Promise.all(points.map((_,x)=>tile(x).locator('[data-mining-stage="claimed"]').waitFor({timeout:6000})));
  assert.deepEqual(requests,[0,1,2,3,4,5,6,7,8]);
  const metricAfter=new Map((await protocol.send('Performance.getMetrics')).metrics.map(item=>[item.name,item.value]));
  const metrics={};

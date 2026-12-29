@@ -22,10 +22,17 @@ const motion={'--strike-ms':`${CRACK_MS*CRACKS.length}ms`,'--mining-effect-ms':`
 function useStrikeFrame(working:boolean,dug:boolean,onComplete?:()=>void){
  const visual=useRef<HTMLSpanElement>(null);
  const clock=useRef({last:0,carry:0,loadUntil:0});
- const [step,setStep]=useState(0);
- if(!working&&step!==0)setStep(0);
- const frame=working?frames[step]:undefined;
+ const [step,setStep]=useState(0),[received,setReceived]=useState(false);
+ // Only a receipt for our own strike can keep playing after the pick moves on.
+ // A public update or a lost race goes straight to the claimed state.
+ if(working&&dug&&!received)setReceived(true);
+ if(!dug&&received)setReceived(false);
+ const playing=working||received&&dug;
+ if(!playing&&step!==0)setStep(0);
+ const frame=playing?frames[step]:undefined;
  const waiting=frame?.stage==='ore'&&!dug;
+ const complete=useRef(onComplete);
+ useLayoutEffect(()=>{complete.current=onComplete;},[onComplete]);
  useLayoutEffect(()=>{
   const time=clock.current,tile=visual.current;
   if(!frame||waiting||!tile){
@@ -61,15 +68,15 @@ function useStrikeFrame(working:boolean,dug:boolean,onComplete?:()=>void){
    if(elapsed>=duration){
     // Carry only normal display rounding, never a stall, into the next frame.
     time.carry=gap>40?0:elapsed-duration;
-    if(step+1===frames.length)onComplete?.();
-    else setStep(step+1);
+    setStep(step+1);
+    if(step+1===frames.length)complete.current?.();
     return;
    }
    raf=requestAnimationFrame(paint);
   };
   raf=requestAnimationFrame(paint);
   return()=>{cancelAnimationFrame(raf);if(paused)tile.style.removeProperty('--mining-play');};
- },[frame,waiting,step,onComplete]);
+ },[frame,waiting,step]);
  const stage:MiningStage=waiting?'cracked':frame?.stage??(dug?'claimed':'covered');
  return {visual,stage,crack:waiting?CRACKS[CRACKS.length-1]:frame?.crack};
 }
@@ -101,7 +108,7 @@ export const MiningTileVisual=memo(function MiningTileVisual({material,dug,resul
  const fluid=['water','lava'].includes(resultKind||''),ore=ORES.has(resultKind||'')||resultKind==='tnt',exposed=ore?resultKind!:material;
  const fuseVisible=!!explosion&&outcome==='fusing'&&stage==='claimed',trap=historyKind?.startsWith('trap')?historyKind:undefined;
  const cracking=stage==='cracking'||stage==='cracked';
- return <span ref={visual} className={`mining-visual mining-stage-${stage}${obscured?' mining-obscured':''}${blasting?' mining-local-blast':''}`} style={working?motion:undefined} data-mining-stage={stage} data-crack={crack} aria-hidden="true">
+ return <span ref={visual} className={`mining-visual mining-stage-${stage}${obscured?' mining-obscured':''}${blasting?' mining-local-blast':''}`} style={stage==='covered'||stage==='claimed'?undefined:motion} data-mining-stage={stage} data-crack={crack} aria-hidden="true">
   <span className="mining-cavity"/>
   {!obscured&&<>
    {(stage==='covered'||cracking)&&<MinecraftTexture kind={material} asBlock size="100%" className="mining-base"/>}
