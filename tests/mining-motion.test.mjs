@@ -11,7 +11,7 @@ const CRACK_MS=30,ORE_MS=107,BURST_MS=73,STRIKE_MS=330;
 function compile(file){
  const source=readFileSync(new URL(`../components/game/${file}`,import.meta.url),'utf8');
  const {outputText}=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}});
- return new Function('require','exports','requestAnimationFrame','cancelAnimationFrame',outputText);
+ return new Function('require','exports','requestAnimationFrame','cancelAnimationFrame','performance',outputText);
 }
 const visual=compile('MiningTileVisual.tsx'),lock=compile('useMiningLock.ts');
 function mount(t){
