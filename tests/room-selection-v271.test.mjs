@@ -12,7 +12,8 @@ test('room forms use a valid HTML pattern and allow hyphenated codes',()=>{
 });
 
 test('implicit entry upgrades the old public preference without changing the old room',()=>{
- assert.equal(DEFAULT_PUBLIC_ROOM,'v271-public');
+ assert.equal(DEFAULT_PUBLIC_ROOM,'v301-public');
+ assert.equal(selectInitialRoom({savedRoom:'v271-public'}),DEFAULT_PUBLIC_ROOM);
  assert.equal(selectInitialRoom(),DEFAULT_PUBLIC_ROOM);
  assert.equal(selectInitialRoom({savedRoom:'world'}),DEFAULT_PUBLIC_ROOM);
  assert.equal(selectInitialRoom({urlRoom:null,savedRoom:null}),DEFAULT_PUBLIC_ROOM);

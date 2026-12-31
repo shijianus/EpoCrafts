@@ -27,7 +27,7 @@ export default function DownloadsPage(){return <div className="materials-home si
     <div className="download-resource-grid">
       <a href="/downloads/release.json" target="_blank" rel="noreferrer"><h3>文件与版本信息</h3><p>版本号、文件大小与源码包校验值。</p><span>查看发布清单</span></a>
       <a href="/downloads/acceptance.json" target="_blank" rel="noreferrer"><h3>自动化验证记录</h3><p>实际执行的检查及其结果；范围以报告说明为准。</p><span>查看验证报告</span></a>
-      <a href="/downloads/balance.json" target="_blank" rel="noreferrer"><h3>收益与进度分布</h3><p>分开列出既有路线招募和单人开荒，保留入层失败、装备消耗与结算偏差。</p><span>查看本版经济报告</span></a>
+      <a href="/downloads/balance.json" target="_blank" rel="noreferrer"><h3>经济验证范围</h3><p>原采矿政策保留历史样本。新版营地与分工另有回归验证，尚未重新标定完整收益分布。</p><span>查看验证边界</span></a>
       <a href="/downloads/shared-expedition-v271.json" target="_blank" rel="noreferrer"><h3>共享世界的完整账目</h3><p>建路者与后来者逐人记录真实成本和结算；这是顺序回放，不是并发压力测试。</p><span>查看团队回放</span></a>
       <a href="/assets/soundtrack/credits.json" target="_blank" rel="noreferrer"><h3>音乐与环境声来源</h3><p>51 首配乐的作者、时长和来源，包含本版嵌入的 30 首 C418 原曲。</p><span>查看音频清单</span></a>
       <a href="/assets/minecraft/SOURCES.md" target="_blank" rel="noreferrer"><h3>像素素材来源</h3><p>原有纹理、模型与逐文件来源说明。</p><span>查看素材记录</span></a>

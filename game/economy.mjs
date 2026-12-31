@@ -99,7 +99,7 @@ export function finalizeRewardPoints(world,now) {
   if(world.rewardSettlement?.finalizedAt!=null)return world.rewardSettlement;
   if(world.economyPolicyVersion!==ECONOMY_POLICY.version)return finalizeLegacyRewardPoints(world,now);
   const records=world.settlements||[];
-  const qualifies=record=>Number.isSafeInteger(record.mined)&&record.mined>=ECONOMY_POLICY.minMined;
+  const qualifies=record=>Number.isSafeInteger(record.mined)&&record.mined>=ECONOMY_POLICY.minMined||world.participationVersion==='3.0.1'&&record.participationVersion==='3.0.1'&&Number.isSafeInteger(record.contribution?.score)&&record.contribution.score>=10;
   const score=record=>Number.isSafeInteger(record.amount)?Math.max(0,record.amount):0;
   const qualifying=records.filter(qualifies);
   for(const record of records){

@@ -1,5 +1,8 @@
 import {CART_CAPACITY,CART_STEP_MS,CART_CARGO_ITEMS,ITEM_NAMES} from './config.mjs';
 
+import {spendOrigin,normalizeOrigins,recordOrigin,RECYCLE_MATERIALS} from './progression.mjs';
+import {recordContribution} from './contributions.mjs';
+
 const DIRECTIONS={N:[0,-1],E:[1,0],S:[0,1],W:[-1,0]};
 const OPPOSITE={N:'S',E:'W',S:'N',W:'E'};
 const fail=message=>{throw new Error(message);};
@@ -26,11 +29,12 @@ function legacyNext(cart,relative=cart.legacyRoute?.direction||1){
   const point=route.path[next],heading=pointDirection(cart,point);
   return heading?{...point,heading,index:next,direction}:null;
 }
-export const isRail=t=>!!t&&!!t.dug&&!t.bedrock&&!t.portal&&!t.lava&&!['water','lava'].includes(t.revealed?.kind)&&(!t.deployment||t.deployment.kind==='rail')&&(t.deployment?.kind==='rail'||['rail','minecart'].includes(t.scene?.kind)||t.scene?.decoration==='minecart');
+export const isRail=(t,r=null)=>!!t&&!!t.dug&&!t.bedrock&&!t.portal&&!t.lava&&!['water','lava'].includes(t.revealed?.kind)&&(!t.deployment||t.deployment.kind==='rail')&&(r?.railNetwork?.rails?.[`${t.x}:${t.y}`]||t.deployment?.kind==='rail'||['rail','minecart'].includes(t.scene?.kind)||t.scene?.decoration==='minecart');
 export const cartAt=(r,x,y)=>(r.carts||[]).find(c=>c.x===x&&c.y===y);
 export function railConnections(r,t){
-  if(!isRail(t))return [];
-  return Object.entries(DIRECTIONS).filter(([,d])=>isRail(tileAt(r,t.x+d[0],t.y+d[1]))).map(([direction])=>direction);
+  if(!isRail(t,r))return [];
+  const track=r.railNetwork?.rails?.[`${t.x}:${t.y}`];
+  return Object.entries(DIRECTIONS).filter(([direction,d])=>{const next=tileAt(r,t.x+d[0],t.y+d[1]),other=r.railNetwork?.rails?.[`${t.x+d[0]}:${t.y+d[1]}`];return isRail(next,r)&&(!track||track.shape.includes(direction))&&(!other||other.shape.includes(OPPOSITE[direction]));}).map(([direction])=>direction);
 }
 export function railView(r,t,p){
   const connections=railConnections(r,t);
@@ -92,6 +96,7 @@ export function advanceCarts(r,now){
       if(!next){cart.moving=false;cart.status=cart.legacyRoute?'blocked':'end';break;}
       const [dx,dy]=DIRECTIONS[next],x=cart.x+dx,y=cart.y+dy;
       if(cartAt(r,x,y)){cart.moving=false;cart.status='blocked';break;}
+      if(total(cart)>0)cart.freightSteps=(cart.freightSteps||0)+1;
       cart.fromX=cart.x;cart.fromY=cart.y;cart.x=x;cart.y=y;cart.direction=next;cart.lastMovedAt=cart.lastStepAt;cart.status='moving';
       if(legacyStep){cart.legacyRoute.index=legacyStep.index;cart.legacyRoute.direction=legacyStep.direction;}
       if(cart.legacyRoute?.continuous===false&&cart.legacyRoute.stationIndices?.includes(cart.legacyRoute.index)){cart.moving=false;cart.status='station';}
@@ -130,7 +135,8 @@ export function manageCart(w,p,r,a,now){
   ensureTransport(r,now);
   if(a.mode==='place'){
     const t=tileAt(r,a.x,a.y);
-    if(!isRail(t))fail('请把矿车放在已经铺好的铁轨上。');
+    if(!isRail(t,r))fail('请把矿车放在已经铺好的铁轨上。');
+    if(r.railNetwork?.rails?.[`${a.x}:${a.y}`]?.natural)fail('遗迹正线保留自动来车；请另铺自己的货运支线。');
     if(t.lava||t.portal||cartAt(r,a.x,a.y))fail('该段铁轨已有矿车或障碍物。');
     if(count(p.inventory,'minecart')<1)fail('背包没有矿车；5 铁锭可以合成一辆。');
     const cart=newCart(`cart-${++w.sequence}`,a.x,a.y,now,p),options=railConnections(r,t);
@@ -150,12 +156,15 @@ export function manageCart(w,p,r,a,now){
     if(a.mode==='load'){
       if(total(cart)+n>CART_CAPACITY)fail(`矿车最多装 ${CART_CAPACITY} 件物资，当前还可装 ${CART_CAPACITY-total(cart)} 件。`);
       if(count(p.inventory,item)<n)fail(`背包没有足够的${ITEM_NAMES[item]}。`);
+      const origins=spendOrigin(p,item,n);cart.cargoOrigins??={};const owner=cart.cargoOrigins[p.id]??={};const ledger=owner[item]??={};for(const [tier,q]of Object.entries(origins))ledger[tier]=(ledger[tier]||0)+q;
       p.inventory[item]-=n;cargo[item]=count(cargo,item)+n;
       if(cart.cargoByOwner)cart.cargoByOwner[p.id]=cargo;
     }else{
       if(count(cargo,item)<n)fail('矿车里没有足够的属于你的该物资。');
       if(!Number.isSafeInteger(count(p.inventory,item)+n))fail('背包物品总量超出安全范围。');
+      normalizeOrigins(p,item);let left=n;const ledger=cart.cargoOrigins?.[p.id]?.[item]||{};for(const tier of ['shallow','middle','deep','nether','end']){const q=Math.min(left,ledger[tier]||0);if(q){recordOrigin(p,item,q,tier);ledger[tier]-=q;left-=q;}}if(left&&RECYCLE_MATERIALS[item])recordOrigin(p,item,left,'shallow');
       cargo[item]-=n;if(!cargo[item])delete cargo[item];p.inventory[item]=count(p.inventory,item)+n;
+      if(n>=4&&(cart.freightSteps||0)>=2)recordContribution(w,p,`delivery:${cart.id}:${item}`,'logistics',2,now);
       if(cart.cargoByOwner&&!Object.keys(cargo).length)delete cart.cargoByOwner[p.id];
     }
     if(!cart.cargoByOwner){cart.ownerId=p.id;cart.ownerName=p.name;}

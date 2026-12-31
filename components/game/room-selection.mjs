@@ -1,4 +1,4 @@
-export const DEFAULT_PUBLIC_ROOM='v271-public';
+export const DEFAULT_PUBLIC_ROOM='v301-public';
 export const ROOM_CODE_PATTERN=String.raw`[a-z0-9][a-z0-9\-]{2,23}`;
 const roomCodeRegex=new RegExp(`^(?:${ROOM_CODE_PATTERN})$`);
 
@@ -17,5 +17,5 @@ export function selectInitialRoom({urlRoom=null,savedRoom=null}={}){
  const requested=safeRoom(urlRoom);
  if(validRoom(requested))return requested;
  const saved=safeRoom(savedRoom);
- return validRoom(saved)&&saved!=='world'?saved:DEFAULT_PUBLIC_ROOM;
+ return validRoom(saved)&&!['world','v271-public'].includes(saved)?saved:DEFAULT_PUBLIC_ROOM;
 }

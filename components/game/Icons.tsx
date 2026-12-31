@@ -1,6 +1,7 @@
 import type {CSSProperties} from 'react';
 import {MinecraftTexture,MinecraftEntity} from './MinecraftVisuals';
 import {ITEM_NAMES} from '../../game/config.mjs';
+import {CAMP_SYMBOLS} from '../../game/civilization-data.mjs';
 import {ARMOR} from '../../game/armor.mjs';
 export function Icon({name,size=20,...props}:{name:string,size?:number,className?:string,style?:CSSProperties}) {
  const paths:Record<string,any>={
@@ -49,6 +50,7 @@ export const NAMES:Record<string,string>={stick:'木棍',coal:'煤炭',stone:'�
 Object.assign(NAMES,ITEM_NAMES,{copper_block:'铜块',tuff:'凝灰岩',tuff_bricks:'凝灰岩砖',stone_bricks:'石砖',mossy_stone_bricks:'苔石砖',cracked_stone_bricks:'裂纹石砖',bookshelf:'书架',cobblestone:'圆石',mossy_cobblestone:'苔石',oak_planks:'橡木木板',oak_log:'橡木原木',oak_log_top:'橡木端面',rail:'铁轨',rail_corner:'弯曲铁轨',powered_rail:'动力铁轨',minecart:'运输矿车',calcite:'方解石',smooth_basalt:'平滑玄武岩',amethyst_block:'紫水晶块',budding_amethyst:'紫水晶母岩',amethyst_cluster:'紫水晶簇',amethyst_bud:'晶芽',quartz:'下界石英',nether_gold:'下界金粒',gold_nugget:'金粒',ancient_debris:'远古残骸',netherite_scrap:'下界合金碎片',netherite_ingot:'下界合金锭',netherite_pickaxe:'下界合金镐',ender_eye:'末影之眼',end_portal_frame:'末地传送门框',enchanting_table:'附魔台',trial_spawner:'试炼刷怪笼',vault:'宝库',gravel:'砂砾',suspicious_gravel:'可疑砂砾',decorated_pot:'饰纹陶罐',terracotta_orange:'橙色陶瓦',breeze:'旋风人',bogged:'沼骸'});
 const ENTITY_ITEMS=new Set(['creeper','warden','enderman','zombie','skeleton','spider','ghast','blaze','dragon','breeze','bogged','miner','steve','shield']);
 export function Sprite({item,size=24,className='',alt=''}:{item:string,size?:number,className?:string,alt?:string}){
+ if(Object.hasOwn(CAMP_SYMBOLS,item))return <span role="img" aria-label={alt||label(item)} className={`sprite camp-symbol ${className}`} style={{width:size,height:size,fontSize:size*.8}}>{CAMP_SYMBOLS[item as keyof typeof CAMP_SYMBOLS]}</span>;
  if(Object.hasOwn(ARMOR,item))return <img src={`/assets/minecraft/items/${item}.png`} alt={alt||label(item)} draggable={false} className={`sprite mc-texture armor-source-image ${className}`} style={{width:size,height:size,imageRendering:'pixelated'}}/>;
  return ENTITY_ITEMS.has(item)?<MinecraftEntity type={item==='miner'?'steve':item} width={size} height={size} className={`sprite ${className}`} label={alt||label(item)}/>:<MinecraftTexture kind={item} size={size} className={`sprite ${className}`} title={alt}/>;
 }

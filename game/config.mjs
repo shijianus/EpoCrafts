@@ -2,6 +2,7 @@ import {APP_VERSION as VERSION} from './release.mjs';
 import {gameDurationMs} from './time.mjs';
 import {finds} from './finds.mjs';
 import {ARMOR} from './armor.mjs';
+import {CAMP_NAMES} from './civilization-data.mjs';
 /** Shared, public game definitions. Money is integer hundredths of an emerald. */
 export {APP_VERSION as VERSION} from './release.mjs';
 export const WORLD_SCHEMA_VERSION = 11;
@@ -29,6 +30,7 @@ export const CART_CAPACITY = 64;
 export const CART_STEP_MS = gameDurationMs(1200);
 export const END_EYES_REQUIRED = 12;
 export const ITEM_NAMES = {
+  ...CAMP_NAMES,
   ...Object.fromEntries(Object.values(ARMOR).map(piece=>[piece.id,piece.name])),
   ...finds,
   stick:'木棍',coal:'煤炭',stone:'石头',copper:'铜锭',iron:'铁锭',redstone:'红石粉',lapis:'青金石',gold:'金锭',diamond:'钻石',emerald:'绿宝石',
@@ -36,7 +38,7 @@ export const ITEM_NAMES = {
   pearl:'末影珍珠',map:'藏宝图',scope:'望远镜',shield:'盾牌',torch:'火把',bucket:'铁桶',flint:'打火石',obsidian:'黑曜石',trap1:'绊索陷阱',trap2:'红石爆裂陷阱',trap3:'时锁陷阱',
   wood_pickaxe:'木镐',stone_pickaxe:'石镐',copper_pickaxe:'铜镐',iron_pickaxe:'铁镐',gold_pickaxe:'金镐',diamond_pickaxe:'钻石镐',
   tnt:'TNT',creeper:'苦力怕',web:'蜘蛛网',lava:'岩浆',water:'水',chest:'宝箱',empty:'矿物碎屑',warden:'监守者',zombie:'僵尸',skeleton:'骷髅',spider:'蜘蛛',ghast:'恶魂',blaze:'烈焰人',enderman:'末影人',dragon:'末影龙',
-  tuff:'凝灰岩',copper_block:'铜块',stone_bricks:'石砖',mossy_stone_bricks:'苔石砖',bookshelf:'书架',oak_planks:'橡木木板',oak_log:'橡木支架',powered_rail:'动力铁轨',redstone_block:'红石块',detector:'一次性红石探测灯',rail:'铁轨',minecart:'运输矿车',calcite:'方解石',smooth_basalt:'平滑玄武岩',amethyst_block:'紫水晶块',budding_amethyst:'紫水晶母岩',amethyst_cluster:'紫水晶簇',cobblestone:'圆石',mossy_cobblestone:'苔石',end_portal_frame:'末地传送门框架',enchanting_table:'附魔台',quartz:'下界石英',nether_gold:'下界金矿石',ancient_debris:'远古残骸',netherite_scrap:'下界合金碎片',netherite_ingot:'下界合金锭',netherite_pickaxe:'下界合金镐',ender_eye:'末影之眼',breeze:'旋风人',bogged:'沼骸',gravel:'沙砾',decorated_pot:'饰纹陶罐'
+  tuff:'凝灰岩',copper_block:'铜块',stone_bricks:'石砖',mossy_stone_bricks:'苔石砖',bookshelf:'书架',oak_planks:'橡木木板',oak_log:'橡木原木',powered_rail:'动力铁轨',redstone_block:'红石块',detector:'一次性红石探测灯',rail:'铁轨',minecart:'运输矿车',calcite:'方解石',smooth_basalt:'平滑玄武岩',amethyst_block:'紫水晶块',budding_amethyst:'紫水晶母岩',amethyst_cluster:'紫水晶簇',cobblestone:'圆石',mossy_cobblestone:'苔石',end_portal_frame:'末地传送门框架',enchanting_table:'附魔台',quartz:'下界石英',nether_gold:'下界金矿石',ancient_debris:'远古残骸',netherite_scrap:'下界合金碎片',netherite_ingot:'下界合金锭',netherite_pickaxe:'下界合金镐',ender_eye:'末影之眼',breeze:'旋风人',bogged:'沼骸',gravel:'沙砾',decorated_pot:'饰纹陶罐'
 };
 export const PICKS = {
   wood_pickaxe:{id:'wood_pickaxe',name:'木镐',tier:0,durability:2,maxDepth:0,refund:0,nether:false},
@@ -166,10 +168,10 @@ export const RULE_SUMMARY = [
  '木镐仅挖浅层与下界露头。崩坏先补同级，再逐级向上，最后从木镐开始兜底。主世界第四层起可获得钻石并解锁钻石镐。',
  '毒罐立即损毁随机一把镐，接下来两次成功开采各额外损毁一把。睡莲沼泽能解毒灭火，发光浆果会照出邻格危险，滴水石锥会多磨损一次镐。杜鹃花丛补充木棍与火把，紫水晶共鸣能催熟晶簇。',
  '动力轨内置红石且抗爆。矿车 85% 为 TNT、10% 空车、5% 随机物资，最高 50 绿宝石。普通挖格连遇九次 TNT 后下一格免 TNT，矿车无保底。',
- '局内余额为虚拟绿宝石；V2.7.1新局以固定1:1转为结算钻石奖励。至少开采10格才纳入奖励核定；200钻石为兑换资格线，演示未连接外部兑换服务。',
+ '局内余额为虚拟绿宝石；V2.7.1新局以固定1:1转为结算钻石奖励。V3.0.1新局开采10格或累计10点有效贡献即可纳入奖励核定；200钻石为兑换资格线，演示未连接外部兑换服务。',
  '第1层为浅层、第2–3层为中层、第4层及以下为深层。单个矿区沿用原格数；四人以内建议5层×6列，每增加4名参与矿工推荐深度加1、宽度加2。',
  '推荐范围不是边界；外围首颗末影珍珠需要更多有效开采，之后2.4%基础出现率也随范围降低。人数增加会放宽推荐范围。',
- '普通方块可以回收为对应层级或维度的补给券，购买已解锁镐子；补给券不可兑换绿宝石或钻石。最后一把镐耗尽即结算，请提前补充。',
+ '普通方块可以回收为对应层级或维度的补给券，购买已解锁镐子；补给券不可兑换绿宝石或钻石。V3.0.1新局工具耗尽后仍可经营营地与补给；历史矿局仅在无可用补给时结算。',
  '初始仅显示木镐、石镐和火把配方。发现材料并进入相应矿层后解锁更多配方；首次挖到岩浆或进入下界后解锁打火石。',
  '首座下界门框建成前，岩浆只从第3层出现、黑曜石从第4层出现；建成后新区域分别放宽至第2层和第3层。原有矿格不会重掷。',
  '铁桶收取可见水或岩浆后，该格液体消失；每桶只能装一份液体，水火接触在允许的矿层生成一块黑曜石。',
@@ -178,7 +180,7 @@ export const RULE_SUMMARY = [
  '浅／中／深／下界／末地单格基础奖励上限为5／6／7／9／11；结构、等级与时运全部加成合计至多20%，加成后上限6／7.2／8.4／10.8／13.2。天然绿宝石矿另有稀有大奖，单格总计最多25。',
  'TNT取触发余额14%–23%与分层底扣6／7.50／9／10.50／12中的较高值；爆炸保护再减30%，盾牌可挡一次。退出不能取消已触发的爆炸。',
  '下界门最小3×4、最大5×5；最小门需10块黑曜石，四角完整。每门最多接纳4名不同玩家，每人一次往返。',
- '下界首颗末影之眼在第12–18次共同开采发现，以后每14–20次一颗；集齐12颗并实际开采3个不同下界矿区后才能开启要塞末地门。',
+ 'V3.0.1可用交易珍珠与烈焰粉合成末影之眼；原有下界开采首颗在第12–18次发现，以后每14–20次一颗；集齐12颗并实际开采3个不同下界矿区后才能开启要塞末地门。',
  '进入下界解锁武器，进入末地解锁附魔。附魔只能在末地或要塞图书馆进行；首次主动击杀才开启个人等级。',
  '各地形固定一首区域原声，普通陷阱、爆炸与低余额不换曲；真实交战可短暂进入战斗音乐，结束后续播地区原声。',
  '本局满24游戏小时、屠龙后完成固定5%收尾目标、或屠龙后新玩家超过老玩家时结束。主动退出、余额归零、且无补给的工具耗尽也可结算。',

@@ -14,6 +14,10 @@ RELEASES.mkdir(parents=True, exist_ok=True)
 ZIP = RELEASES / 'deep-delvers-source.zip'
 PART_BYTES = 24 * 1024 * 1024
 VERSION = json.loads((ROOT/'package.json').read_text())['version']
+if VERSION == '3.0.1':
+    import runpy
+    runpy.run_path(str(ROOT/'scripts/package-v301.py'),run_name='__main__')
+    sys.exit(0)
 assert re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+', VERSION), 'A stable application version is required for a release archive'
 BROWSER_REPORT_RELATIVE = f"tests/browser-v{VERSION.replace('.', '')}-report.json"
 BALANCE_REPORT_RELATIVE = 'tests/balance-v271-report.json'

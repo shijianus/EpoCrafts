@@ -61,7 +61,7 @@ function covered(r,x,y,outcome){const t=r.tiles[y*r.size+x];Object.assign(t,{dug
 /** Teaching fixtures borrow resources; subsequent actions and time always use
  * the production engine. No network, localStorage or production room writes. */
 export function createPracticeScenario(requested,now=Date.now(),options={}){
- const kind=practiceKind(requested),world=createWorld({now,seed:options.seed||275519,id:`practice-${kind}-${now}`});
+ const kind=practiceKind(requested),world=createWorld({now,civilization:false,seed:options.seed||275519,id:`practice-${kind}-${now}`});
  const p=join(world,{id:'practice-miner',name:'练习矿工'},now),peer=join(world,{id:'practice-peer',name:'练习同伴'},now);
  let r=world.regions[p.regionId];if(kind!=='free')clear(r,now);
  p.inventory={obsidian:10,flint:1,rail:24,detector:2,stone:40,coal:12,iron:64,gold:64,diamond:64,stick:32,torch:4,bucket:1,scope:8,map:1,redstone:16,amethyst:2,copper:12};

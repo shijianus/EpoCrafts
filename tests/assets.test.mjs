@@ -6,6 +6,7 @@ import {inflateSync} from 'node:zlib';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {findTexture} from '../game/finds.mjs';
+import {CAMP_SYMBOLS} from '../game/civilization-data.mjs';
 import {ITEM_NAMES,BIOMES,PICKS,WEAPONS} from '../game/config.mjs';
 
 const root=fileURLToPath(new URL('../public/assets/minecraft/',import.meta.url));
@@ -86,6 +87,7 @@ test('every recorded source or derived file exists and matches its exact size an
 test('all gameplay textures resolve to licensed sources or original expedition artwork',async()=>{
  const keys=new Set(['clock',...Object.keys(ITEM_NAMES),...Object.keys(PICKS),...WEAPONS.map(v=>v.id),...Object.values(BIOMES).flat().flatMap(v=>v.materials||[v.material]).filter(Boolean)]);
  for(const key of keys){
+  if(Object.hasOwn(CAMP_SYMBOLS,key)){assert.equal(typeof CAMP_SYMBOLS[key],'string');assert.ok(CAMP_SYMBOLS[key].length>0);continue;}
   const art=findTexture(key);
   if(art){
    const svg=await readFile(path.join(root,'..','finds',key+'.svg'),'utf8');

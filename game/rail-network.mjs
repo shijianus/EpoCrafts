@@ -89,6 +89,7 @@ function take(p,item,n){if(count(p,item)<n)fail('材料不足');p.inventory[item
 function give(p,item,n){if(!Number.isSafeInteger(count(p,item)+n))fail('物品數量超限');p.inventory[item]=count(p,item)+n;}
 function checkTime(s,now){if(!Number.isFinite(now)||now<0)fail('Invalid server time');return Math.max(now,s.lastTime);}
 export function refreshRoute(s,now){
+ if(s.freightOnly){s.route=null;s.nextDepartureAt=null;return;}
  const route=findRoute(s),same=JSON.stringify(route)===JSON.stringify(s.route);if(same)return;
  s.route=route;s.routeRevision++;
  if(route){for(const q of route)s.rails[key(q.x,q.y)].locked=true;
@@ -285,4 +286,4 @@ export function applyRailAction(s,p,a,now,{random=Math.random,canPlace=()=>true,
  default:fail('未知操作');
  }
 }
-export function publicRail(s){return {version:s.version,size:s.size,entry:s.entry,exit:s.exit,rails:s.rails,burnedPoweredRails:s.burnedPoweredRails||{},blocks:s.blocks,devices:s.devices,route:s.route,routeRevision:s.routeRevision,dispatchCount:s.dispatchCount,nextDepartureAt:s.nextDepartureAt,cart:s.cart?{id:s.cart.id,appearance:s.cart.appearance,claimed:s.cart.claimed,trajectory:s.cart.trajectory}:null,events:s.events};}
+export function publicRail(s){return {version:s.version,freightOnly:!!s.freightOnly,size:s.size,entry:s.entry,exit:s.exit,rails:s.rails,burnedPoweredRails:s.burnedPoweredRails||{},blocks:s.blocks,devices:s.devices,route:s.route,routeRevision:s.routeRevision,dispatchCount:s.dispatchCount,nextDepartureAt:s.nextDepartureAt,cart:s.cart?{id:s.cart.id,appearance:s.cart.appearance,claimed:s.cart.claimed,trajectory:s.cart.trajectory}:null,events:s.events};}

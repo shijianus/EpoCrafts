@@ -1,15 +1,20 @@
 /** Product release history reconstructed from the published v2.5.2 source.
  * Earlier entries are source milestones, not invented platform release dates. */
-export const APP_VERSION = '2.8.3';
-export const RELEASE_NAME = '矿格聚焦';
-export const RELEASE_DATE = '2026-12-15';
+export const APP_VERSION = '3.0.1';
+export const RELEASE_NAME = '从矿洞到文明';
+export const RELEASE_DATE = '2026-12-31';
 export const GAMEPLAY_VERSION = APP_VERSION;
 export const SOURCE_BASELINE = 'https://deep-delvers-2d-kit.lauraevuh.chatgpt.site/';
 export const RELEASES = [
   {version:APP_VERSION,title:RELEASE_NAME,date:RELEASE_DATE,status:'当前构建',changes:[
+    '共享地表营地支持建筑、种植、林业、钓鱼、食物补给、熔炉加工、铁砧修补与漏斗仓储。',
+    '有效收成、生产、公共设施使用、货运及战斗计入多元贡献；新局累计十点即可取得结算资格。',
+    '工程开拓支持主动选择方向，矿区耗尽后免费应急开路；玩家矿车接通现行铁轨。',
+    '村民有限物资交换和公共委托连接农业、林业、加工与远征；豬布林交易与烈焰粉提供另一条末影之眼路线。',
     '每次点击只挥一镐，镐子固定在选中的格子。四段裂纹依次加深，再露矿、碎裂并留下领取记录。',
     '等待服务器时停在第四段裂纹。结算和冷却结束后即可点下一格，不用等上一格碎完。本人引信未结清时不能开采，提前点击不排队。'
-  ],evidence:'scripts/check-mining-cadence.mjs'},
+  ],evidence:'tests/civilization-v301.test.mjs · tests/civilization-api-v301.test.mjs · tests/browser-v301-report.json'},
+  {version:'2.8.3',title:'矿格聚焦',date:'2026-12-15',status:'历史构建',changes:['每次点击只挥一镐，服务器结算后可点下一格；提前点击不排队。'],evidence:'scripts/check-mining-cadence.mjs · tests/browser-v283-report.json'},
   {version:'2.8.2',title:'顺滑开采',date:'2026-12-15',status:'历史构建',changes:[
     '矿镐挥动即时响应。快速点击按顺序排队，每格动画和结算完成后继续开采。',
     '排队矿格有明确标记；蛛网、背包操作和游戏规则继续适用。'

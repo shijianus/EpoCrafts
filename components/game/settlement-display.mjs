@@ -13,7 +13,7 @@ export function settlementRewardText(record={},round={}){
   const value=(Number(record.rewardPoints)/100).toFixed(2);
   return `${value} ${fixed?'钻石':'奖励值'}`;
  }
- if(record?.payoutStatus==='no_qualifying_mines')return '开采不足 10 格';
+ if(record?.payoutStatus==='no_qualifying_mines')return record.participationVersion==='3.0.1'?'开采与有效贡献尚未达标':'开采不足 10 格';
  if(record?.payoutStatus==='zero_median')return '旧规则 · 中位数为零';
  return fixed?'本局结束后按 1:1 核定':'旧规则 · 本局结束后核定';
 }

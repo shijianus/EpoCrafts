@@ -13,6 +13,7 @@ import "./cave-atmosphere.css";
 import "./minecraft-polish-v264.css";
 import "./progression-v271.css";
 import "./expedition-v278.css";
+import "./civilization.css";
 
 export const metadata: Metadata = {
   title: `深矿小队 · ${RELEASE_NAME} v${APP_VERSION}`,

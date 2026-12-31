@@ -30,6 +30,6 @@ export function HistoryModal({rounds,world,self,room,loading,onRetry,onClose}:{r
     </div>
    </details>;
   })}</div>:<div className="empty-state"><Icon name="book" size={35}/><strong>{loading?'矿洞档案正在送来':'这一座矿洞的故事，刚刚开始。'}</strong><p>还没有已结算记录。主动离场或矿局结束后，收益会保存在这里。</p></div>}
-  <div className="history-note"><Icon name="info" size={16}/><p>V2.7.1 新矿局：有效开采至少 10 格，结算绿宝石与钻石奖励固定 1:1，达到 200 钻石可获得兑换资格。旧矿局保留创建时的奖励规则与原始记录。实际兑换服务尚未接入；两项记录均不会带入下一局。</p></div>
+  <div className="history-note"><Icon name="info" size={16}/><p>V3.0.1 新矿局：有效开采至少 10 格或累计 10 点有效贡献，结算绿宝石与钻石奖励固定 1:1，达到 200 钻石可获得兑换资格。旧矿局保留创建时的奖励规则与原始记录。实际兑换服务尚未接入；两项记录均不会带入下一局。</p></div>
  </Modal>;
 }
